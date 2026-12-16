@@ -40,6 +40,7 @@ export function loc(o) {
 // School level names differ by country (UK years run one ahead).
 export function lvShort(code) {
   const r = regionId(), g = /^G(\d+)$/.exec(code);
+  if (code === 'AD') return 'Adult';
   if (r === 'us') return code === 'JK' ? 'Pre-K' : code === 'SK' ? 'K' : code;
   if (r === 'uk') return code === 'JK' ? 'Nursery' : code === 'SK' ? 'Reception' : g ? `Y${+g[1] + 1}` : code;
   return code;
@@ -47,7 +48,7 @@ export function lvShort(code) {
 export function lvLong(code) {
   const r = regionId(), g = /^G(\d+)$/.exec(code);
   const early = { india: ['Junior KG', 'Senior KG'], canada: ['Junior Kindergarten', 'Senior Kindergarten'], us: ['Pre-K', 'Kindergarten'], uk: ['Nursery', 'Reception'] }[r];
-  if (code === 'JK') return early[0]; if (code === 'SK') return early[1];
+  if (code === 'JK') return early[0]; if (code === 'SK') return early[1]; if (code === 'AD') return 'Adults';
   if (g) return r === 'uk' ? `Year ${+g[1] + 1}` : `Grade ${g[1]}`;
   return code;
 }

@@ -8,16 +8,20 @@ import { status, pct, nextSkill } from './core/mastery.js';
 import { PIP, ICON, badge, sticker } from './core/art.js';
 import { playSkill } from './engine/player.js';
 import { EXPLAINERS } from './content/explainers.js';
+import { LEARN } from './content/learn.js';
 import { signedIn, syncNow, onStatus, checkSession, isAdmin, isAdminCached } from './core/cloud.js';
 import { loc, lvShort, lvLong } from './core/region.js';
 
 const app = $('#app');
 let RAW = [], content = { skills: [], explainers: EXPLAINERS }, tab = null, lastOpen = 0, leaving = false;
 // Little Learners see phonics first; older learners see their own tracks first, with phonics after ("Starting out").
-const TRACKS_LL = ['sounds', 'reading', 'tricky', 'words', 'stories'], TRACKS_EX = ['spelling', 'grammar', 'vocab', 'comp', 'sentences'];
-const tracksFor = mode => mode === 'little' ? [...TRACKS_LL, ...TRACKS_EX] : [...TRACKS_EX, ...TRACKS_LL];
-const groupFor = mode => mode === 'little' ? 'll' : 'ex';
-const LEVELS = ['JK', 'SK', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'G11', 'G12'];
+// Adults see Workplace English first; teens see it last.
+const TRACKS_LL = ['sounds', 'reading', 'tricky', 'words', 'stories'], TRACKS_EX = ['spelling', 'grammar', 'vocab', 'comp', 'writing', 'lit', 'sentences', 'exam'];
+const tracksFor = mode => mode === 'little' ? [...TRACKS_LL, ...TRACKS_EX] : mode === 'adult' ? ['work', ...TRACKS_EX, ...TRACKS_LL] : mode === 'achieve' ? [...TRACKS_EX, 'work', ...TRACKS_LL] : [...TRACKS_EX, ...TRACKS_LL];
+const groupFor = mode => ({ little: 'll', explore: 'ex', achieve: 'ac', adult: 'ad' })[mode] || 'ex';
+const LEVELS = ['JK', 'SK', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'G11', 'G12', 'AD'];
+// The learner's own level: from age, and "Adults" for adults (or anyone set to Adults mode).
+const ownLevel = p => effectiveMode(p) === 'adult' || p.age >= 19 ? LEVELS.length - 1 : Math.max(0, Math.min(13, p.age - 4));
 const openLevels = new Map();
 const mount = el => { app.replaceChildren(el); window.scrollTo(0, 0); };
 const applyMode = () => { const p = profile(); document.documentElement.dataset.mode = p ? effectiveMode(p) : 'little'; };
@@ -39,6 +43,8 @@ async function boot() {
   document.addEventListener('pointerdown', unlockAudio, { once: true });
   if (!signedIn()) return toHub('#signin');
   try { RAW = (await fetch('content/skills.json').then(r => r.json())).skills; } catch (e) { app.innerHTML = '<p class="err">Could not load lessons. Please reload the page.</p>'; return; }
+  // "Learn first" explainers for Grades 2 and up, built when opened so the wording follows the learner's country.
+  RAW.forEach(k => { if (!k.intro && LEARN[k.id]) { k.intro = 'L-' + k.id; Object.defineProperty(EXPLAINERS, k.intro, { get: () => loc(LEARN[k.id]()), enumerable: true, configurable: true }); } });
   applyRegion();
   onStatus(() => { if (!signedIn()) toHub('#signin-again'); });
   window.addEventListener('storage', e => { if (e.key === null || /^(pipmaths\.(session|v1)|uplore\.english\.(v1|synced))$/.test(e.key)) otherTab(); });
@@ -60,7 +66,7 @@ function afterSync() {
 // ---------- Home ----------
 const skillsFor = () => content.skills;
 function byAge(p, list) {
-  const target = Math.max(0, Math.min(13, p.age - 4)), idx = s => { const i = LEVELS.indexOf(s.level); return i < 0 ? target : i; };
+  const target = ownLevel(p), idx = s => { const i = LEVELS.indexOf(s.level); return i < 0 ? target : i; };
   return [...list].sort((a, b) => Math.abs(idx(a) - target) - Math.abs(idx(b) - target) || LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
 }
 function home() {
@@ -76,7 +82,7 @@ function home() {
   const up = nextSkill(p, mode === 'little' ? pool.slice().sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)) : byAge(p, pool));
   const shown = list.filter(s => s.track === tab);
   const groups = LEVELS.map(lv => [lv, shown.filter(s => s.level === lv)]).filter(([, l]) => l.length);
-  const own = LEVELS[Math.max(0, Math.min(13, p.age - 4))], key = p.id + '|' + tab;
+  const own = LEVELS[ownLevel(p)], key = p.id + '|' + tab;
   if (!openLevels.has(key)) { const have = groups.map(g => g[0]); openLevels.set(key, new Set(groups.length <= 1 ? have : [have.includes(own) ? own : have[have.length - 1]])); }
   const opened = openLevels.get(key);
   const stat = mode === 'little' ? `<button class="pill book" aria-label="${t('book.title')}">${sticker('⭐', 0)}<b>${p.stickers.length}</b></button>`
@@ -87,7 +93,6 @@ function home() {
       <span class="modechip">${t('mode.' + mode)}</span>${stat}<button class="btn grownbtn progbtn" aria-label="${t('g.progress')}">${ICON.chart}<span>${t('g.progress')}</span></button><button class="btn grownbtn gear" aria-label="${t('ui.settings')}">${ICON.gear}<span>${t('ui.settings')}</span></button></header>
     <div class="hero">${mode !== 'adult' ? `<div class="hpip">${PIP()}</div>` : ''}
       <button class="upnext" data-id="${up.id}"><span class="ic">${badge(up.icon)}</span><span class="ut"><small>${t('ui.upNext')}</small><b>${esc(tr(up.title))}</b><em>${esc(lvShort(up.level))} · ${esc(up.strand)}</em></span><span class="go">${ICON.play}</span></button></div>
-    ${mode === 'achieve' || mode === 'adult' ? `<p class="note enmore">${t('home.more')}</p>` : ''}
     <nav class="tabs" role="tablist">${tracks.map(tk => `<button role="tab" class="tab${tk === tab ? ' on' : ''}" aria-selected="${tk === tab}" data-t="${tk}">${t('track.' + tk)}</button>`).join('')}</nav>
     ${groups.map(([lv, l]) => `<details class="lvl" data-lv="${lv}"${opened.has(lv) ? ' open' : ''}><summary class="lvlh"><span class="lvn">${lvLong(lv)}</span>${lv === own ? `<span class="you">${t('lvl.yours')}</span>` : ''}<small>${l.filter(s => status(p.progress[s.id]) === 'mastered').length}/${l.length}</small><span class="chev" aria-hidden="true"></span></summary><div class="skills">${l.map(s => card(p, s, mode)).join('')}</div></details>`).join('')}
   </section>`);

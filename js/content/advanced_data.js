@@ -1,0 +1,478 @@
+// Data for Grades 5–12 extensions, Adults and practice tests. All sentences and passages are original.
+// Multiple-choice sets: { ask, hint, items: [[question or sentence with ___, right, [wrong, …], why]] }.
+// When a set has an ask, the item is shown on a card under it; otherwise the item itself is the question.
+
+export const MCQ = {
+  // ================= Grammar, Grades 9–12 =================
+  clause: { ask: 'Which part is the subordinate clause (it cannot stand alone)?', hint: 'A subordinate clause often starts with when, if, because, although, while, since or who.', items: [
+    ['Although the road was icy, the bus arrived on time.', 'Although the road was icy', ['the bus arrived on time', 'on time'], '"Although the road was icy" does not make sense on its own.'],
+    ['We stayed indoors because the air was smoky.', 'because the air was smoky', ['We stayed indoors', 'We stayed'], 'It gives the reason and cannot stand alone.'],
+    ['The scientist who found the fossil gave a talk.', 'who found the fossil', ['The scientist gave a talk', 'gave a talk'], 'A relative clause is a kind of subordinate clause.'],
+    ['If the alarm rings, leave the building.', 'If the alarm rings', ['leave the building', 'the building'], '"If the alarm rings" needs the rest of the sentence.'],
+    ['She kept practising until her fingers ached.', 'until her fingers ached', ['She kept practising', 'She kept'], '"until…" is a time clause.'],
+    ['While the others slept, Kiran read by torchlight.', 'While the others slept', ['Kiran read by torchlight', 'by torchlight'], 'It starts with "while" and depends on the main clause.'],
+    ['The match was cancelled since nobody had a ball.', 'since nobody had a ball', ['The match was cancelled', 'was cancelled'], '"since" here means because.']] },
+  relative: { ask: 'Choose the word that fits.', hint: 'who = people; which = things; that = people or things (no commas); whose = belonging to.', items: [
+    ['The girl ___ won the race is my cousin.', 'who', ['which', 'whose'], 'who for a person.'],
+    ['The phone, ___ was brand new, stopped working.', 'which', ['that', 'who'], 'Inside commas (extra information), use which, not that.'],
+    ['The author ___ book I borrowed is visiting our school.', 'whose', ['who', 'which'], 'whose = belonging to the author.'],
+    ['This is the cake ___ my grandfather baked.', 'that', ['who', 'whose'], 'that for a thing, with no commas.'],
+    ['My uncle, ___ lives in Pune, is a pilot.', 'who', ['which', 'that'], 'A person, and extra information in commas: who.'],
+    ['The river, ___ floods every spring, is rising.', 'which', ['who', 'whose'], 'A thing, with commas: which.'],
+    ['Is there anyone ___ can help me?', 'who', ['which', 'whose'], 'anyone = a person.'],
+    ['The tree ___ branches fell is being removed.', 'whose', ['which', 'that'], 'The branches belong to the tree: whose.']] },
+  agree2: { ask: 'Choose the verb that agrees with the subject.', hint: 'Find the real subject. Ignore phrases like "of the books" or "along with".', items: [
+    ['Each of the players ___ a medal.', 'gets', ['get'], 'Each = one, so gets.'],
+    ['The box of chocolates ___ on the table.', 'is', ['are'], 'The subject is "box", not "chocolates".'],
+    ['Neither Ravi nor his sisters ___ coming.', 'are', ['is'], 'With neither…nor, the verb agrees with the nearer subject: sisters.'],
+    ['Neither the teachers nor the principal ___ happy.', 'is', ['are'], 'The nearer subject is "principal": is.'],
+    ['The captain, along with her players, ___ arrived.', 'has', ['have'], '"along with" does not make the subject plural.'],
+    ['Everyone in the two classes ___ invited.', 'is', ['are'], 'Everyone is singular.'],
+    ['There ___ several reasons for the delay.', 'are', ['is'], 'The subject comes after: several reasons.'],
+    ['Mathematics ___ my favourite subject.', 'is', ['are'], 'Subjects like mathematics and physics are singular.'],
+    ['A number of students ___ absent today.', 'are', ['is'], '"A number of" means many: plural. ("The number of…" is singular.)']] },
+  runon: { ask: 'Which version is correctly punctuated?', hint: 'Two full sentences cannot be joined by a comma alone. Use a full stop, a semicolon, or a comma + and/but/so.', items: [
+    ['', 'It was late; we went home.', ['It was late, we went home.', 'It was late we went home.'], 'A semicolon can join two linked sentences.'],
+    ['', 'The power went out, so we lit candles.', ['The power went out, we lit candles.', 'The power went out we lit candles.'], 'comma + so is fine.'],
+    ['', 'I love this song. It reminds me of summer.', ['I love this song, it reminds me of summer.', 'I love this song it reminds me of summer.'], 'Two sentences: use a full stop.'],
+    ['', 'She studied hard; however, the test was tricky.', ['She studied hard, however, the test was tricky.', 'She studied hard however the test was tricky.'], '"however" between two sentences needs a semicolon (or full stop) before it.'],
+    ['', 'The shop was closed, but the café was open.', ['The shop was closed, the café was open.', 'The shop was closed the café was open.'], 'comma + but joins them.'],
+    ['', 'We missed the train. The next one was an hour later.', ['We missed the train, the next one was an hour later.', 'We missed the train the next one was an hour later.'], 'Full stop between two complete sentences.']] },
+  dash: { ask: 'Which is punctuated correctly?', hint: 'Hyphens join words (well-known). Dashes add a dramatic pause or an aside. Brackets hold extra information.', items: [
+    ['', 'She is a well-known author.', ['She is a well known-author.', 'She is a well – known author.'], 'A hyphen joins "well-known" before a noun.'],
+    ['', 'There was only one thing left to do – run!', ['There was only one-thing left to do run!', 'There was only one thing left to do (run)'], 'A dash adds a dramatic pause.'],
+    ['', 'My sister (who is twelve) plays the drums.', ['My sister who is (twelve) plays the drums.', 'My sister (who is twelve plays the drums.'], 'Brackets go around the whole extra part.'],
+    ['', 'We need a twenty-minute break.', ['We need a twenty minute-break.', 'We need a twenty – minute break.'], '"twenty-minute" describes the break.'],
+    ['', 'Three friends – Ana, Ben and Chen – came along.', ['Three friends – Ana, Ben and Chen came along.', 'Three friends Ana, Ben – and Chen came along.'], 'A pair of dashes goes around the aside.']] },
+  modal: { ask: 'Choose the best word.', hint: 'must = necessary or certain; should = good advice; might / may = possible; could = possible or able; can\'t = certain it is not true.', items: [
+    ['You ___ wear a helmet when you cycle. It is the law here.', 'must', ['might', 'could'], 'A rule: must.'],
+    ['Take an umbrella. It ___ rain later.', 'might', ['must', 'should'], 'Possible but not certain: might.'],
+    ['The lights are off. They ___ be at home.', "can't", ['must', 'should'], 'We are sure it is not true: can\'t.'],
+    ['You look tired. You ___ go to bed early.', 'should', ['must', "can't"], 'Advice: should.'],
+    ['She has studied all week, so she ___ be ready.', 'must', ['might not', "can't"], 'Logical certainty: must.'],
+    ['When I was five, I ___ swim.', 'could', ['can', 'must'], 'Past ability: could.'],
+    ['I missed the bus. I ___ have left earlier.', 'should', ['must', 'can'], '"should have" = it would have been a good idea.'],
+    ['He ___ have taken your book. He was here all morning.', 'might', ['must not', 'should'], 'A possibility about the past.']] },
+  parallel: { ask: 'Which sentence is balanced (parallel)?', hint: 'Items in a list or pair should have the same form: all -ing, all "to …", or all nouns.', items: [
+    ['', 'I like swimming, cycling and running.', ['I like swimming, cycling and to run.', 'I like to swim, cycling and running.'], 'All three end in -ing.'],
+    ['', 'The job needs patience, skill and energy.', ['The job needs patience, skill and to be energetic.', 'The job needs being patient, skill and energy.'], 'Three nouns.'],
+    ['', 'She wants to travel, to learn and to grow.', ['She wants to travel, learning and to grow.', 'She wants travelling, to learn and grow.'], 'All "to …" forms.'],
+    ['', 'He spoke clearly and confidently.', ['He spoke clearly and with confidence.', 'He spoke clear and confidently.'], 'Two adverbs.'],
+    ['', 'It is better to try and fail than not to try at all.', ['It is better to try and fail than not trying at all.', 'Trying and failing is better than not to try at all.'], 'Both sides use "to …".'],
+    ['', 'Not only is it cheap, but it is also fast.', ['Not only is it cheap, but also fast it is.', 'Not only it is cheap, but also is fast.'], 'Both halves have the same shape.']] },
+  modifier: { ask: 'Which sentence is clear and correct?', hint: 'A describing phrase must sit next to the thing it describes.', items: [
+    ['', 'Walking to school, I saw a rainbow.', ['Walking to school, a rainbow appeared.', 'A rainbow, walking to school, I saw.'], 'The rainbow was not walking: "I" must come straight after the opening phrase.'],
+    ['', 'Having finished her homework, Priya watched TV.', ['Having finished her homework, the TV was switched on.', 'Having finished her homework, TV was watched.'], 'Priya finished the homework, so Priya comes next.'],
+    ['', 'She served sandwiches on paper plates to the guests.', ['She served sandwiches to the guests on paper plates.', 'On paper plates she served the guests sandwiches to.'], 'In the second version the guests seem to be on the plates.'],
+    ['', 'While I was cooking dinner, the smoke alarm went off.', ['While cooking dinner, the smoke alarm went off.', 'Cooking dinner, the alarm of smoke went off.'], 'The alarm was not cooking.'],
+    ['', 'Covered in mud, the dog ran into the kitchen.', ['Covered in mud, the kitchen was where the dog ran.', 'The dog ran into the kitchen, covered in mud it was.'], 'The dog was covered in mud.']] },
+  mood: { ask: 'Choose the correct form.', hint: 'For wishes and imagined situations, use "were" for every person. After "suggest / insist / recommend that", use the base verb.', items: [
+    ['If I ___ you, I would apologise.', 'were', ['was', 'am'], 'Imagined: If I were you.'],
+    ['I wish it ___ the weekend.', 'were', ['is', 'will be'], 'A wish about now: were.'],
+    ['The doctor recommends that he ___ more water.', 'drink', ['drinks', 'drank'], 'After "recommends that", use the base form: drink.'],
+    ['It is essential that every student ___ on time.', 'be', ['is', 'was'], 'Formal: "that every student be".'],
+    ['She talks as if she ___ the boss.', 'were', ['is being', 'be'], 'Not true, imagined: as if she were.'],
+    ['I insist that she ___ the prize.', 'accept', ['accepts', 'accepted'], 'After "insist that": base form.'],
+    ['If only I ___ more time!', 'had', ['have', 'will have'], 'A wish about now uses the past form.']] },
+  case: { ask: 'Choose the correct word.', hint: 'Take away the other person: "between you and me", "she and I went". who = he/she; whom = him/her.', items: [
+    ['Ravi and ___ went to the cinema.', 'I', ['me', 'myself'], '"I went", so "Ravi and I went".'],
+    ['The teacher gave the books to Asha and ___.', 'me', ['I', 'myself'], '"gave the books to me".'],
+    ['Between you and ___, this is a secret.', 'me', ['I', 'myself'], 'After a preposition (between), use me.'],
+    ['___ is calling, please?', 'Who', ['Whom', 'Whose'], '"He is calling" → who.'],
+    ['To ___ should I address the letter?', 'whom', ['who', 'whose'], '"address it to him" → whom.'],
+    ['She is taller than ___.', 'I', ['me', 'myself'], 'Formal: "taller than I (am)". In speech "than me" is common too.'],
+    ['Please send the report to ___.', 'me', ['myself', 'I'], 'Do not use myself unless you are also the subject.'],
+    ['The prize goes to ___ finishes first.', 'whoever', ['whomever', 'whom'], '"whoever finishes" (he finishes).']] },
+  advpunct: { ask: 'Which is punctuated correctly?', hint: 'Check apostrophes, commas around extra information, and colons before lists.', items: [
+    ['', "The company changed its logo.", ["The company changed it's logo.", "The company changed its' logo."], 'its = belonging to it.'],
+    ['', 'My brother, a keen cook, made dinner.', ['My brother a keen cook, made dinner.', 'My brother, a keen cook made dinner.'], 'Commas go on both sides of the extra information.'],
+    ['', 'You will need the following: a torch, a map and water.', ['You will need: the following a torch, a map and water.', 'You will need the following; a torch, a map and water.'], 'A colon introduces the list after a complete sentence.'],
+    ['', "The children's coats were wet.", ["The childrens' coats were wet.", 'The childrens coats were wet.'], "children is plural without s: children's."],
+    ['', 'However, the results were surprising.', ['However the results, were surprising.', 'However; the results were surprising.'], 'A comma after an opening "However".'],
+    ['', 'The 1990s were a decade of change.', ["The 1990's were a decade of change.", "The 1990s' were a decade of change."], 'No apostrophe for plural years.'],
+    ['', '"Are you coming?" she asked.', ['"Are you coming"? she asked.', '"Are you coming?", she asked.'], 'The question mark goes inside, and no comma after it.']] },
+
+  // ================= Vocabulary, Grades 9–12 =================
+  roots: { ask: 'What does the word root mean?', hint: 'Think of other words that use the same root.', items: [
+    ['<b>bio</b> (biology, biography)', 'life', ['water', 'sound'], 'bio = life.'],
+    ['<b>tele</b> (telephone, telescope)', 'far', ['near', 'write'], 'tele = far.'],
+    ['<b>graph</b> (autograph, paragraph)', 'write', ['see', 'carry'], 'graph = write.'],
+    ['<b>port</b> (transport, portable)', 'carry', ['break', 'look'], 'port = carry.'],
+    ['<b>spect</b> (inspect, spectator)', 'look', ['hear', 'build'], 'spect = look.'],
+    ['<b>aud</b> (audience, audible)', 'hear', ['speak', 'run'], 'aud = hear.'],
+    ['<b>dict</b> (predict, dictionary)', 'say', ['take', 'lead'], 'dict = say.'],
+    ['<b>rupt</b> (erupt, interrupt)', 'break', ['carry', 'look'], 'rupt = break.'],
+    ['<b>chron</b> (chronic, chronology)', 'time', ['colour', 'light'], 'chron = time.'],
+    ['<b>bene</b> (benefit, benevolent)', 'good', ['bad', 'small'], 'bene = good; mal = bad.'],
+    ['<b>photo</b> (photograph, photosynthesis)', 'light', ['picture', 'plant'], 'photo = light.'],
+    ['<b>geo</b> (geography, geology)', 'earth', ['sky', 'number'], 'geo = earth.']] },
+  connote: { ask: 'Which word gives the most positive feeling?', hint: 'Words can mean nearly the same thing but feel different: slim (positive) vs skinny (negative).', items: [
+    ['Describing someone careful with money', 'thrifty', ['stingy', 'mean'], 'thrifty sounds wise; stingy and mean sound unkind.'],
+    ['Describing someone who does not give up', 'determined', ['stubborn', 'pig-headed'], 'determined is positive.'],
+    ['Describing a small home', 'cosy', ['cramped', 'poky'], 'cosy is warm and positive.'],
+    ['Describing an old building', 'historic', ['ancient', 'crumbling'], 'historic suggests value.'],
+    ['Describing someone who is curious', 'inquisitive', ['nosy', 'prying'], 'inquisitive is positive; nosy is not.'],
+    ['Describing a confident person', 'self-assured', ['arrogant', 'cocky'], 'self-assured is positive.'],
+    ['Describing a cheap product', 'affordable', ['cheap', 'flimsy'], 'affordable sounds good value.'],
+    ['Describing someone who talks a lot', 'chatty', ['gossipy', 'mouthy'], 'chatty is friendly.']] },
+  confused2: { ask: 'Choose the correct word.', hint: 'affect (verb) / effect (noun); complement (complete) / compliment (praise); principal (main, head) / principle (a rule or belief).', items: [
+    ['The cold weather will ___ the crops.', 'affect', ['effect'], 'affect is the verb.'],
+    ['The new law had a big ___ on traffic.', 'effect', ['affect'], 'effect is the noun (the result).'],
+    ['She paid me a lovely ___ on my essay.', 'compliment', ['complement'], 'compliment = praise.'],
+    ['The red scarf will ___ your coat.', 'complement', ['compliment'], 'complement = go well with, complete.'],
+    ['The school ___ gave a speech.', 'principal', ['principle'], 'principal = head of a school.'],
+    ['Honesty is an important ___.', 'principle', ['principal'], 'principle = a belief or rule.'],
+    ['Please keep the noise down; I need ___.', 'quiet', ['quite'], 'quiet = no noise.'],
+    ['We need to buy ___ for the printer.', 'stationery', ['stationary'], 'stationery = paper and pens; stationary = not moving.'],
+    ['The car was ___ at the lights.', 'stationary', ['stationery'], 'stationary = not moving.'],
+    ['I would ___ you to check the details.', 'advise', ['advice'], 'advise is the verb; advice is the noun.'],
+    ['The judge will ___ the evidence.', 'weigh', ['way', 'whey'], 'weigh = consider carefully.']] },
+  academic: { ask: 'Choose the word that best fits.', hint: 'Academic words are precise. Read the whole sentence before you choose.', items: [
+    ['The results ___ that the new method works better.', 'indicate', ['ignore', 'invent'], 'indicate = show or suggest.'],
+    ['Please ___ the main causes of the war.', 'analyse', ['decorate', 'guess'], 'analyse = examine in detail.'],
+    ['There was a ___ increase in sales: they doubled.', 'significant', ['slight', 'secret'], 'significant = large or important.'],
+    ['We need to ___ both sides of the argument.', 'evaluate', ['evaporate', 'elevate'], 'evaluate = judge the value of.'],
+    ['The experiment was repeated to ___ the result.', 'verify', ['vary', 'vanish'], 'verify = check that it is true.'],
+    ['Her argument was ___: it made sense at every step.', 'coherent', ['confusing', 'careless'], 'coherent = clear and logical.'],
+    ['The author ___ the city to a living creature.', 'compares', ['competes', 'complains'], 'compares A to B.'],
+    ['Water is ___ for all known forms of life.', 'essential', ['optional', 'harmful'], 'essential = absolutely needed.'],
+    ['The data ___ the theory: it proves it right.', 'supports', ['opposes', 'hides'], 'supports = gives evidence for.']] },
+  tonewords: { ask: 'Which word best describes the tone?', hint: 'Tone is the writer\'s attitude. Look at the word choices and punctuation.', items: [
+    ['"Oh, wonderful. Another meeting about meetings."', 'sarcastic', ['joyful', 'solemn'], 'It says "wonderful" but means the opposite.'],
+    ['"I still remember the smell of rain on the old porch, and I miss it."', 'nostalgic', ['angry', 'humorous'], 'Fond longing for the past.'],
+    ['"This is unacceptable. I expect a full refund by Friday."', 'indignant', ['playful', 'hesitant'], 'Strong annoyance at unfairness.'],
+    ['"We gather today to honour those we have lost."', 'solemn', ['flippant', 'excited'], 'Serious and respectful.'],
+    ['"Who knows? Maybe it will work. Maybe it won\'t."', 'uncertain', ['confident', 'furious'], 'Doubtful, unsure.'],
+    ['"Together, we can and we will build a better future!"', 'optimistic', ['bitter', 'gloomy'], 'Hopeful and positive.'],
+    ['"Sure, because cleaning my room is SO much fun."', 'ironic', ['sincere', 'grateful'], 'Says the opposite of what is meant.'],
+    ['"Each autumn the trees let go, and the year grows quiet."', 'reflective', ['urgent', 'angry'], 'Calm and thoughtful.']] },
+  advvocab: { ask: 'What does the word in bold mean?', hint: 'Use the rest of the sentence as a clue.', items: [
+    ['Her <b>meticulous</b> notes recorded every detail.', 'very careful and precise', ['messy', 'short'], 'meticulous = extremely careful.'],
+    ['The <b>ambiguous</b> sign could mean either road.', 'unclear, with more than one meaning', ['brightly lit', 'very old'], 'ambiguous = open to more than one meaning.'],
+    ['He was <b>reluctant</b> to leave the party.', 'unwilling', ['eager', 'proud'], 'reluctant = not wanting to.'],
+    ['Phones have become <b>ubiquitous</b>: they are everywhere.', 'found everywhere', ['very expensive', 'out of date'], 'ubiquitous = everywhere.'],
+    ['The speech was <b>concise</b>, lasting just two minutes.', 'short and clear', ['long and boring', 'loud'], 'concise = brief but complete.'],
+    ['The plan was <b>feasible</b>, so the council approved it.', 'possible and practical', ['dangerous', 'secret'], 'feasible = can be done.'],
+    ['The storm was <b>imminent</b>; dark clouds were overhead.', 'about to happen', ['already over', 'unlikely'], 'imminent = about to happen.'],
+    ['Her <b>candid</b> reply surprised everyone with its honesty.', 'honest and direct', ['rude', 'hidden'], 'candid = frank.'],
+    ['The <b>diligent</b> student revised every evening.', 'hard-working', ['lazy', 'lucky'], 'diligent = careful and hard-working.'],
+    ['The old bridge was in a <b>precarious</b> state.', 'unsafe, likely to fall', ['brand new', 'beautiful'], 'precarious = not secure.']] },
+
+  // ================= Literature and figurative language =================
+  simile: { ask: 'Is this a simile or a metaphor?', hint: 'A simile compares using "like" or "as". A metaphor says something IS something else.', items: [
+    ['Her smile was as bright as the sun.', 'simile', ['metaphor'], 'It uses "as … as".'],
+    ['The classroom was a zoo.', 'metaphor', ['simile'], 'It says the room IS a zoo.'],
+    ['He ran like the wind.', 'simile', ['metaphor'], 'It uses "like".'],
+    ['Time is a thief.', 'metaphor', ['simile'], 'Time IS a thief.'],
+    ['The snow was a white blanket over the town.', 'metaphor', ['simile'], 'The snow IS a blanket.'],
+    ['She was as quiet as a mouse.', 'simile', ['metaphor'], '"as … as".'],
+    ['The stars were diamonds in the sky.', 'metaphor', ['simile'], 'No like or as.'],
+    ['His voice was like thunder.', 'simile', ['metaphor'], 'like = simile.']] },
+  sounddev: { ask: 'Which technique is used?', hint: 'Alliteration repeats the first sound. Onomatopoeia sounds like what it means.', items: [
+    ['<i>Silly snakes slide silently.</i>', 'alliteration', ['onomatopoeia', 'simile'], 'The s sound repeats at the start of words.'],
+    ['<i>The bees buzzed in the garden.</i>', 'onomatopoeia', ['metaphor', 'personification'], '"buzzed" sounds like the noise.'],
+    ['<i>Crash! The plates hit the floor.</i>', 'onomatopoeia', ['alliteration', 'simile'], '"Crash" sounds like the noise.'],
+    ['<i>Big brown bears bounce on beds.</i>', 'alliteration', ['onomatopoeia', 'hyperbole'], 'Repeated b sound.'],
+    ['<i>The fire crackled and hissed.</i>', 'onomatopoeia', ['alliteration', 'metaphor'], 'crackled, hissed: sound words.'],
+    ['<i>Peter picked a peck of peppers.</i>', 'alliteration', ['onomatopoeia', 'simile'], 'Repeated p sound.']] },
+  person: { ask: 'Which technique is used?', hint: 'Personification gives human qualities to things. Hyperbole is huge exaggeration.', items: [
+    ['<i>The wind whispered through the trees.</i>', 'personification', ['hyperbole', 'simile'], 'Wind cannot really whisper.'],
+    ['<i>I have told you a million times!</i>', 'hyperbole', ['personification', 'metaphor'], 'Exaggeration.'],
+    ['<i>The old car groaned up the hill.</i>', 'personification', ['hyperbole', 'onomatopoeia'], 'A car groaning like a person.'],
+    ['<i>This bag weighs a tonne.</i>', 'hyperbole', ['personification', 'simile'], 'Exaggeration.'],
+    ['<i>The sun smiled down on us.</i>', 'personification', ['hyperbole', 'alliteration'], 'The sun cannot smile.'],
+    ['<i>I am so hungry I could eat a horse.</i>', 'hyperbole', ['personification', 'metaphor'], 'Exaggeration.'],
+    ['<i>The flowers danced in the breeze.</i>', 'personification', ['simile', 'hyperbole'], 'Flowers dancing like people.']] },
+  devices: { ask: 'Which technique is used?', hint: 'like/as → simile; is → metaphor; human action → personification; exaggeration → hyperbole; sound word → onomatopoeia; repeated first sound → alliteration.', items: [
+    ['<i>The moon was a silver coin.</i>', 'metaphor', ['simile', 'hyperbole'], 'The moon IS a coin.'],
+    ['<i>The kettle sang on the stove.</i>', 'personification', ['onomatopoeia', 'simile'], 'Kettles cannot sing.'],
+    ['<i>Her hands were as cold as ice.</i>', 'simile', ['metaphor', 'hyperbole'], 'as … as.'],
+    ['<i>The door creaked open.</i>', 'onomatopoeia', ['alliteration', 'personification'], 'creaked sounds like the noise.'],
+    ['<i>I waited for ages and ages, forever!</i>', 'hyperbole', ['metaphor', 'simile'], 'Exaggeration.'],
+    ['<i>Wild winds whipped the waves.</i>', 'alliteration', ['onomatopoeia', 'simile'], 'Repeated w sound.'],
+    ['<i>Her words were daggers.</i>', 'metaphor', ['simile', 'personification'], 'Words ARE daggers.'],
+    ['<i>The city never sleeps.</i>', 'personification', ['hyperbole', 'simile'], 'A city sleeping like a person.']] },
+  tone: { ask: 'What is the mood of this passage?', hint: 'Mood is how the reader is made to feel. Look at the setting, the weather and the describing words.', items: [
+    ['<i>Shadows crept across the empty hall. Somewhere, a door slammed, and the candle flickered out.</i>', 'tense and eerie', ['calm and cheerful', 'funny'], 'Shadows, slamming, darkness → eerie.'],
+    ['<i>Sunlight spilled over the meadow, and children laughed as they chased butterflies.</i>', 'joyful and peaceful', ['gloomy', 'tense'], 'Sunlight and laughter → joyful.'],
+    ['<i>The rain fell without end on the grey town. Nobody came to the station any more.</i>', 'gloomy and lonely', ['exciting', 'hopeful'], 'Grey, endless rain, nobody → gloomy.'],
+    ['<i>The crowd held its breath. Three seconds left. The ball spun towards the hoop…</i>', 'suspenseful', ['relaxed', 'sad'], 'Short sentences, a countdown → suspense.'],
+    ['<i>Grandpa\'s chair still sits by the window, his reading glasses folded on the arm.</i>', 'sad and wistful', ['angry', 'comic'], 'Hints of loss and memory.'],
+    ['<i>"Run!" The ground shook. Smoke poured from the hill as everyone scrambled for the boats.</i>', 'urgent and frightening', ['calm', 'romantic'], 'Commands, danger, speed → urgent.']] },
+  poetry: { ask: 'Choose the right term.', hint: 'stanza = a verse; rhyme scheme = pattern of end rhymes (ABAB); enjambment = a sentence running over the line end; refrain = repeated line.', items: [
+    ['A group of lines in a poem, like a paragraph', 'stanza', ['refrain', 'couplet'], 'A stanza is a verse.'],
+    ['Two lines in a row that rhyme', 'couplet', ['stanza', 'sonnet'], 'A couplet is a rhyming pair.'],
+    ['A line or phrase repeated through a poem', 'refrain', ['enjambment', 'metre'], 'A refrain repeats.'],
+    ['A sentence that runs on from one line into the next, without a pause', 'enjambment', ['caesura', 'refrain'], 'Enjambment = run-on line.'],
+    ['A poem of 14 lines, often about love', 'sonnet', ['haiku', 'limerick'], 'Sonnets have 14 lines.'],
+    ['A three-line poem of 5, 7 and 5 syllables', 'haiku', ['limerick', 'couplet'], 'Haiku: 5-7-5.'],
+    ['Lines end: day / night / play / light. The rhyme scheme is', 'ABAB', ['AABB', 'ABBA'], 'day–play (A), night–light (B).'],
+    ['A funny five-line poem with the pattern AABBA', 'limerick', ['sonnet', 'haiku'], 'Limericks are comic, AABBA.'],
+    ['The beat or rhythm pattern of a line', 'metre', ['stanza', 'refrain'], 'Metre is the rhythm.']] },
+  irony: { ask: 'Which technique is this?', hint: 'Irony: the opposite of what is expected. Symbolism: an object stands for an idea. Foreshadowing: a hint of what will happen later.', items: [
+    ['A fire station burns down.', 'situational irony', ['foreshadowing', 'symbolism'], 'The opposite of what you would expect.'],
+    ['Early in the story, the hero notices a loose rope on the bridge. Later, the bridge collapses.', 'foreshadowing', ['irony', 'symbolism'], 'The loose rope hints at what is coming.'],
+    ['A white dove appears whenever the two nations make peace.', 'symbolism', ['foreshadowing', 'hyperbole'], 'The dove stands for peace.'],
+    ['The audience knows the cake is poisoned, but the character happily eats it.', 'dramatic irony', ['situational irony', 'symbolism'], 'The audience knows more than the character.'],
+    ['Dark clouds gather as the travellers set out.', 'foreshadowing', ['dramatic irony', 'personification'], 'A hint that trouble is coming.'],
+    ['A locked gate keeps appearing in a story about a girl who feels trapped.', 'symbolism', ['irony', 'onomatopoeia'], 'The gate stands for being trapped.'],
+    ['"What lovely weather," he said, as the hail smashed his windscreen.', 'verbal irony', ['symbolism', 'foreshadowing'], 'He says the opposite of what he means.']] },
+  rhetoric: { ask: 'Which technique is the speaker using?', hint: 'ethos = trust in the speaker; pathos = feelings; logos = facts and logic; rhetorical question = asked for effect; rule of three = three items for impact.', items: [
+    ['"As a doctor with twenty years of experience, I can tell you this works."', 'ethos (credibility)', ['pathos (emotion)', 'logos (logic)'], 'The speaker uses their expertise.'],
+    ['"Imagine a child, cold and hungry, waiting alone tonight."', 'pathos (emotion)', ['logos (logic)', 'ethos (credibility)'], 'It appeals to feelings.'],
+    ['"80% of accidents happen within five miles of home."', 'logos (logic)', ['pathos (emotion)', 'ethos (credibility)'], 'Facts and numbers.'],
+    ['"Do we really want our rivers full of plastic?"', 'rhetorical question', ['rule of three', 'ethos (credibility)'], 'No answer is expected.'],
+    ['"We need courage, we need unity, and we need action."', 'rule of three', ['rhetorical question', 'logos (logic)'], 'Three items give rhythm.'],
+    ['"Our planet, our future, our responsibility."', 'rule of three', ['pathos (emotion)', 'rhetorical question'], 'Three parallel phrases.'],
+    ['"Studies from three universities show the same result."', 'logos (logic)', ['pathos (emotion)', 'rule of three'], 'Evidence.']] },
+
+  // ================= Reading skills =================
+  bias: { ask: 'Choose the best answer.', hint: 'Bias means only showing one side. Look for loaded words and missing information.', items: [
+    ['"The reckless, greedy developers want to destroy our beloved park." The writer is', 'biased against the developers', ['neutral', 'biased in favour of the developers'], 'Loaded words: reckless, greedy, destroy.'],
+    ['Which sentence is the most neutral?', 'The council will vote on the plan on Monday.', ['The council will finally vote on the ridiculous plan.', 'The brave council will save us on Monday.'], 'It only states facts.'],
+    ['An advert for sugary drinks says "Scientists agree!" but does not name them. This is', 'an unsupported claim', ['strong evidence', 'a fact'], 'We cannot check who the scientists are.'],
+    ['Which source is most reliable for facts about a vaccine?', 'a health department report', ['a celebrity\'s social media post', 'an anonymous forum'], 'It is official and checked.'],
+    ['"Some people say homework is useful, but they are wrong." What is missing?', 'reasons and evidence', ['an opinion', 'a topic'], 'It gives an opinion without support.'],
+    ['A report on a new factory only interviews the factory owner. The report is', 'one-sided', ['balanced', 'neutral'], 'Only one view is given.']] },
+
+  // ================= Writing =================
+  para: { ask: 'Choose the best answer.', hint: 'A topic sentence tells the reader what the paragraph is about. Start a new paragraph for a new time, place, topic or speaker.', items: [
+    ['Which is the best topic sentence for a paragraph about why dogs make good pets?', 'Dogs make loyal and loving pets.', ['My dog is called Max.', 'Some people have cats.'], 'It states the main idea.'],
+    ['Which sentence does NOT belong in a paragraph about healthy breakfasts?', 'My cousin lives in Canada.', ['Oats give you energy all morning.', 'Fruit adds vitamins.'], 'It is off topic.'],
+    ['When should you start a new paragraph?', 'when the topic, time or place changes', ['after every sentence', 'only at the end'], 'New idea → new paragraph.'],
+    ['Which is the best closing sentence for a paragraph about recycling?', 'Small actions like these add up to a big difference.', ['Paper is made from trees.', 'Next, I will talk about cars.'], 'It sums up the paragraph.'],
+    ['In a story, when someone new speaks, you should', 'start a new line', ['use a colon', 'keep the same line'], 'New speaker, new line.'],
+    ['Which is the best order? A) Finally, we ate. B) First, we cooked. C) Then, we set the table.', 'B, C, A', ['A, B, C', 'C, A, B'], 'First, then, finally.']] },
+  linking: { ask: 'Choose the best linking word.', hint: 'however = contrast; therefore = result; moreover / in addition = adding; for example = giving an example; meanwhile = at the same time.', items: [
+    ['The plan is cheap. ___, it is quick to set up.', 'Moreover', ['However', 'Therefore'], 'Adding another point.'],
+    ['The plan is cheap. ___, it may not last long.', 'However', ['Moreover', 'For example'], 'A contrast.'],
+    ['It rained for a week. ___, the river flooded.', 'As a result', ['For example', 'In contrast'], 'A result.'],
+    ['Many fruits are rich in vitamin C. ___, oranges and kiwis.', 'For example', ['However', 'Therefore'], 'Giving examples.'],
+    ['The car is fast. ___, the bike is slow but cheap.', 'In contrast', ['Therefore', 'Similarly'], 'Comparing differences.'],
+    ['All the evidence points one way. ___, we should act now.', 'Therefore', ['Meanwhile', 'Although'], 'A conclusion.'],
+    ['___ it was raining, the match went ahead.', 'Although', ['Because', 'Therefore'], 'Concession: although.'],
+    ['Cats sleep a lot. ___, lions rest for up to 20 hours a day.', 'Similarly', ['However', 'Otherwise'], 'A similar point.']] },
+  persuade: { ask: 'Which persuasive technique is used?', hint: 'Look for: questions, facts and numbers, emotive words, direct address (you), repetition, expert opinion.', items: [
+    ['"Don\'t you want a cleaner, safer town?"', 'rhetorical question', ['statistics', 'expert opinion'], 'A question that does not need an answer.'],
+    ['"9 out of 10 dentists recommend it."', 'statistics', ['emotive language', 'repetition'], 'Numbers to persuade.'],
+    ['"Helpless puppies are left shivering in the cold."', 'emotive language', ['statistics', 'rhetorical question'], 'Words chosen to make you feel.'],
+    ['"You can make a difference. You can start today."', 'direct address and repetition', ['statistics', 'expert opinion'], '"You" and repetition.'],
+    ['"Professor Rao, a climate expert, says we must act now."', 'expert opinion', ['emotive language', 'repetition'], 'Quoting an expert.'],
+    ['"Join thousands of happy customers today!"', 'bandwagon (everyone is doing it)', ['statistics', 'rhetorical question'], 'It suggests you should join the crowd.']] },
+  letter: { ask: 'Choose the best option for a formal letter.', hint: 'Dear Sir or Madam → Yours faithfully. Dear Ms Rao → Yours sincerely. Avoid slang and contractions.', items: [
+    ['You do not know the name of the person. You start:', 'Dear Sir or Madam,', ['Hi there,', 'Hey!'], 'Formal and polite.'],
+    ['You started "Dear Sir or Madam". You end:', 'Yours faithfully,', ['Yours sincerely,', 'Cheers,'], 'Unknown name → faithfully (UK and India).'],
+    ['You started "Dear Mr Khan". You end:', 'Yours sincerely,', ['Yours faithfully,', 'Love,'], 'Known name → sincerely.'],
+    ['Which is the best opening line?', 'I am writing to complain about the late delivery of my order.', ['Your delivery was rubbish.', 'So, about my order…'], 'States the purpose clearly and politely.'],
+    ['Which is the best closing line?', 'I look forward to your reply.', ['Write back soon, yeah?', 'Bye for now!'], 'Formal and polite.'],
+    ['Which is most formal?', 'I would be grateful if you could refund my money.', ["I'd like my money back.", 'Give me my money back.'], 'Polite request, full words.']] },
+  concise: { ask: 'Which is the clearest and most concise?', hint: 'Cut words that repeat an idea (free gift, past history) and long phrases (due to the fact that = because).', items: [
+    ['', 'We cancelled the match because it rained.', ['We made the decision to cancel the match due to the fact that it rained.', 'Due to the fact of rain, the match was cancelled by us.'], 'Shorter, same meaning.'],
+    ['', 'Please reply by Friday.', ['Please could you reply back to us at your earliest convenience by Friday.', 'Reply back by Friday please, if possible, thanks.'], 'Short and polite.'],
+    ['', 'In my opinion, the book is too long.', ['In my personal opinion, I think that the book is too long.', 'I personally think, in my opinion, the book is too lengthy and long.'], 'No repeated ideas.'],
+    ['', 'The meeting is at 3 pm.', ['The meeting is at 3 pm in the afternoon.', 'The meeting will take place at the time of 3 pm in the afternoon.'], 'pm already means afternoon.'],
+    ['', 'Every student must bring a pen.', ['Each and every single student must bring a pen with them.', 'All of the students, every one, must bring a pen.'], 'No extra words.'],
+    ['', 'We need to plan ahead.', ['We need to plan ahead in advance for the future.', 'We need to make plans in advance ahead of time.'], '"plan ahead" already means in advance.']] },
+  thesis: { ask: 'Which is the strongest thesis statement?', hint: 'A good thesis is a clear, arguable claim with a reason. It is not a fact or a question.', items: [
+    ['Essay: school uniforms', 'Schools should keep uniforms because they reduce pressure to buy expensive clothes.', ['This essay is about school uniforms.', 'Many schools have uniforms.'], 'A clear claim with a reason.'],
+    ['Essay: social media', 'Social media harms teenagers\' sleep, so phones should leave bedrooms at night.', ['Social media is popular.', 'What is social media?'], 'Arguable, specific, gives a reason.'],
+    ['Essay: a novel', 'In the novel, the storm reflects the hero\'s growing anger.', ['The novel has a storm in it.', 'I liked the novel a lot.'], 'An interpretation that can be argued.'],
+    ['Essay: city cycling', 'Cities should build protected cycle lanes to cut traffic and pollution.', ['Bikes have two wheels.', 'Some people cycle.'], 'A specific claim.'],
+    ['Essay: homework', 'Homework in primary school should be limited to reading, as it builds habits without stress.', ['Homework exists in many countries.', 'This essay will talk about homework.'], 'Claim + reason.']] },
+  summary: { ask: 'Choose the best summary.', hint: 'A summary keeps the main idea, uses your own words, and leaves out small details and opinions.', items: [
+    ['<i>Bees pollinate a third of the food we eat. Their numbers are falling because of pesticides and loss of habitat. Planting wildflowers and cutting pesticide use can help.</i>', 'Bees, vital for our food, are declining, but we can help by planting flowers and using fewer pesticides.', ['Bees are yellow and black and some people are scared of them.', 'Pesticides are chemicals.'], 'Main idea + cause + solution.'],
+    ['<i>The town library will close for three weeks in June for repairs to its roof. Books can be returned to the sports centre. The library will reopen on 1 July.</i>', 'The library closes for roof repairs in June, reopening on 1 July; returns go to the sports centre.', ['The library has a roof.', 'I think the library should never close.'], 'All key facts, no opinion.'],
+    ['<i>Walking for 30 minutes a day can improve heart health, mood and sleep. It needs no equipment and can be done almost anywhere.</i>', 'A daily 30-minute walk is an easy, free way to boost health, mood and sleep.', ['Walking needs shoes.', 'Running is better than walking.'], 'Short and complete.'],
+    ['What should you leave OUT of a summary?', 'your own opinion and small details', ['the main idea', 'key facts'], 'Summaries are neutral and brief.']] },
+  essay: { ask: 'Choose the best answer.', hint: 'Introduction → body paragraphs (Point, Evidence, Explain) → conclusion.', items: [
+    ['In a PEE paragraph, what does the second E stand for?', 'Explain', ['Example', 'End'], 'Point, Evidence, Explain.'],
+    ['Where does the thesis statement usually go?', 'at the end of the introduction', ['in the middle of the conclusion', 'in the title'], 'It sets up the essay.'],
+    ['What should a conclusion NOT do?', 'add a brand new argument', ['sum up the main points', 'link back to the thesis'], 'No new arguments in the conclusion.'],
+    ['Which is the best way to use evidence?', 'Quote a short phrase and explain what it shows.', ['Copy a whole page.', 'Say "it is obvious".'], 'Short quote + explanation.'],
+    ['A counter-argument is', 'the other side\'s view, which you then answer', ['your main point', 'a list of sources'], 'Answering it makes your case stronger.'],
+    ['Which sentence best explains a quote?', 'The word "trapped" suggests she feels she has no choice.', ['This quote is good.', 'Here is a quote.'], 'It analyses a specific word.']] },
+
+  // ================= Spelling and sentences, Grades 9–12 =================
+  ible: { ask: 'Choose the correct spelling.', hint: 'If you can remove -able and still have a full word, it is usually -able (accept → acceptable). -ance / -ence: just learn them, or think of related words (confident → confidence).', items: [
+    ['', 'comfortable', ['comfortible'], 'comfort is a word → -able.'],
+    ['', 'visible', ['visable'], 'vis- is not a word on its own → -ible.'],
+    ['', 'reliable', ['relible', 'reliible'], 'rely → reliable (y changes to i).'],
+    ['', 'possible', ['possable'], 'poss- is not a word → -ible.'],
+    ['', 'independence', ['independance'], 'independent → independence.'],
+    ['', 'appearance', ['appearence'], 'appear → appearance.'],
+    ['', 'responsible', ['responsable'], 'A common one: -ible.'],
+    ['', 'excellence', ['excellance'], 'excellent → excellence.'],
+    ['', 'irresistible', ['irresistable'], '-ible.'],
+    ['', 'noticeable', ['noticable'], 'Keep the e to keep the c soft: noticeable.']] },
+  combine: { ask: 'Which is the best way to combine the sentences?', hint: 'Use a relative clause (who, which), a time clause (when, after) or a reason (because) to avoid repeating.', items: [
+    ['<i>My aunt is a pilot. She lives in Delhi.</i>', 'My aunt, who lives in Delhi, is a pilot.', ['My aunt is a pilot, she lives in Delhi.', 'My aunt is a pilot and my aunt lives in Delhi.'], 'A relative clause avoids repetition.'],
+    ['<i>The bell rang. The students left.</i>', 'When the bell rang, the students left.', ['The bell rang, the students left.', 'The bell rang the students left.'], 'A time clause links them.'],
+    ['<i>The bridge was closed. It was being repaired.</i>', 'The bridge was closed because it was being repaired.', ['The bridge was closed, it was being repaired.', 'The bridge was closed and the bridge was being repaired.'], 'because gives the reason.'],
+    ['<i>The book is on the shelf. It is very old.</i>', 'The very old book is on the shelf.', ['The book is on the shelf it is very old.', 'The book is on the shelf, it is very old.'], 'Turn one sentence into an adjective.'],
+    ['<i>I finished my homework. Then I went out.</i>', 'After I finished my homework, I went out.', ['I finished my homework, then I went out.', 'I finished my homework I went out.'], 'A time clause.']] },
+  vary: { ask: 'Choose the best answer.', hint: 'Short sentences add tension. Long sentences build detail. Varied openings keep writing interesting.', items: [
+    ['Which opening creates the most tension?', 'Silence. Then a scream.', ['It was a quiet evening and then somebody screamed loudly.', 'There was a scream after some time.'], 'Short sentences build tension.'],
+    ['Which sentence starts with an adverb?', 'Carefully, she opened the box.', ['She opened the box carefully.', 'The box was opened.'], '"Carefully" is the opening adverb.'],
+    ['Which sentence starts with a subordinate clause?', 'Although he was tired, he finished the race.', ['He finished the race although he was tired.', 'He was tired.'], 'Starts with "Although…".'],
+    ['Why might a writer use a one-word sentence like "Gone."?', 'for impact and emphasis', ['because they forgot the rest', 'to give detail'], 'It stands out.'],
+    ['Which version is more varied?', 'The fog rolled in. By noon, the harbour had vanished, and the boats waited, silent and still.', ['The fog came. The harbour went. The boats waited. They were still.', 'The fog came and the harbour went and the boats waited and they were still.'], 'A mix of short and long sentences.']] },
+
+  // ================= Adults: grammar and workplace English =================
+  adulterr: { ask: 'Choose the correct word.', hint: 'fewer = things you can count; less = amounts. lie = recline (lay in the past); lay = put down.', items: [
+    ['There were ___ people at the meeting than last week.', 'fewer', ['less'], 'People can be counted: fewer.'],
+    ['We have ___ time than we thought.', 'less', ['fewer'], 'Time is an amount: less.'],
+    ['I need to ___ down for a while.', 'lie', ['lay'], 'lie = recline.'],
+    ['Please ___ the files on my desk.', 'lay', ['lie'], 'lay = put something down.'],
+    ['The report was written by Arun and ___.', 'me', ['myself', 'I'], 'by me (not myself).'],
+    ['Each department submitted ___ budget.', 'its', ["it's", 'their'], 'Formal: its (one department).'],
+    ['The data ___ been checked.', 'have', ['has'], 'In formal writing, "data" is often plural. (Many now accept "has" too.)'],
+    ['We need to ___ costs this year.', 'reduce', ['reduce down', 'reduce lower'], '"reduce down" repeats itself.'],
+    ['Could you ___ me the document?', 'send', ['revert', 'do the needful'], 'Plain and clear.'],
+    ['I ___ to the office yesterday.', 'went', ['have gone', 'have went'], 'Finished time (yesterday) → past simple.']] },
+  articles: { ask: 'Choose the correct article.', hint: 'a/an = one of many, mentioned for the first time. the = a specific one, already known, or the only one. No article for general plurals and uncountables.', items: [
+    ['I saw ___ interesting film yesterday.', 'an', ['the', '(no article)'], 'First mention, vowel sound: an.'],
+    ['___ film was about a scientist.', 'The', ['A', '(no article)'], 'Now we know which film: the.'],
+    ['She plays ___ piano beautifully.', 'the', ['a', 'an'], 'Musical instruments take "the".'],
+    ['___ honesty is important in business.', '(no article)', ['The', 'An'], 'General uncountable idea: no article.'],
+    ['He is ___ engineer at a large firm.', 'an', ['a', '(no article)'], 'Jobs take a/an.'],
+    ['___ sun rises in the east.', 'The', ['A', '(no article)'], 'Only one sun: the.'],
+    ['I need ___ advice about my CV.', '(no article)', ['an', 'a'], 'advice is uncountable: no a/an. (some advice)'],
+    ['We stayed at ___ Taj Hotel in Mumbai.', 'the', ['a', '(no article)'], 'Many hotel names take "the".'],
+    ['It was ___ honour to meet you.', 'an', ['a', 'the'], 'honour starts with a vowel sound (silent h).'],
+    ['She is ___ university lecturer.', 'a', ['an', 'the'], 'university starts with a "you" sound: a.']] },
+  perfect: { ask: 'Choose the correct form.', hint: 'Past simple for a finished time (yesterday, in 2020, last week). Present perfect for experience or results now, with no finished time (ever, already, yet, since, for).', items: [
+    ['I ___ the report yesterday.', 'sent', ['have sent'], '"yesterday" is a finished time.'],
+    ['I ___ the report, so you can read it now.', 'have sent', ['sent yesterday'], 'Result now: present perfect.'],
+    ['She ___ here since 2019.', 'has worked', ['worked', 'is working'], '"since" with a time still going: present perfect.'],
+    ['___ you ever ___ to Japan?', 'Have … been', ['Did … go', 'Were … been'], 'Life experience: Have you ever been…?'],
+    ['We ___ the contract last month.', 'signed', ['have signed'], '"last month" is finished.'],
+    ['They ___ the project yet.', "haven't finished", ["didn't finish", "don't finish"], '"yet" goes with the present perfect.'],
+    ['When ___ the meeting start?', 'did', ['has', 'have'], 'Questions with "when" use the past simple.'],
+    ['I ___ him for ten years.', 'have known', ['know', 'am knowing'], '"for ten years" up to now: have known.']] },
+  depprep: { ask: 'Choose the preposition.', hint: 'Some words always take the same preposition. Learn them as pairs.', items: [
+    ['She is interested ___ marketing.', 'in', ['on', 'for'], 'interested in.'],
+    ['It depends ___ the budget.', 'on', ['of', 'from'], 'depend on.'],
+    ['I am responsible ___ the team.', 'for', ['of', 'on'], 'responsible for.'],
+    ['We discussed ___ the plan.', '(no preposition)', ['about', 'on'], '"discuss" takes no preposition: discuss the plan.'],
+    ['Please reply ___ this email.', 'to', ['on', 'back'], 'reply to.'],
+    ['He is good ___ negotiating.', 'at', ['in', 'on'], 'good at.'],
+    ['I am looking forward ___ meeting you.', 'to', ['for', 'on'], 'look forward to + -ing.'],
+    ['This is different ___ last year.', 'from', ['than', 'with'], 'different from (UK and India); "different than" is common in the US.'],
+    ['She married ___ a doctor.', '(no preposition)', ['with', 'to'], 'married a doctor (or "got married to").'],
+    ['We arrived ___ the airport early.', 'at', ['to', 'in'], 'arrive at a place (arrive in a city or country).']] },
+  business: { ask: 'Choose the best word.', hint: 'Think about what the sentence is trying to do in a work setting.', items: [
+    ['The project is behind schedule. We need to meet the ___ on Friday.', 'deadline', ['headline', 'lifeline'], 'A deadline is the latest time to finish.'],
+    ['Our ___ is to grow sales by 10% this year.', 'target', ['invoice', 'agenda'], 'A target is a goal.'],
+    ['Please send the ___ so we can pay you.', 'invoice', ['receipt', 'résumé'], 'An invoice asks for payment; a receipt shows you paid.'],
+    ['Here is the ___ for tomorrow\'s meeting: three topics.', 'agenda', ['minutes', 'invoice'], 'The agenda is the list of topics before a meeting.'],
+    ['Who is taking the ___ of the meeting?', 'minutes', ['agenda', 'deadline'], 'Minutes are the written record.'],
+    ['We need all ___ to agree: staff, customers and investors.', 'stakeholders', ['shareholders only', 'bystanders'], 'Stakeholders = everyone affected.'],
+    ['The two teams will ___ on the launch.', 'collaborate', ['compete', 'complain'], 'collaborate = work together.'],
+    ['Can we ___ this task to the new team?', 'delegate', ['delete', 'debate'], 'delegate = give work to someone else.'],
+    ['Let\'s ___ the most urgent tasks first.', 'prioritise', ['postpone', 'prevent'], 'prioritise = put first.']] },
+  email: { ask: 'Choose the best option for a work email.', hint: 'Match the opening and closing to how well you know the reader. Put the purpose in the first line.', items: [
+    ['First email to a client you have not met:', 'Dear Ms Patel,', ['Hey Patel!', 'Yo,'], 'Formal and polite.'],
+    ['Email to a colleague you work with every day:', 'Hi Sam,', ['Dear Sir or Madam,', 'To whom it may concern,'], 'Friendly but professional.'],
+    ['A professional sign-off:', 'Kind regards,', ['Cheers mate,', 'Luv,'], 'Kind regards / Best regards are safe.'],
+    ['The best first line:', 'I am writing to confirm our meeting on Tuesday at 10 am.', ['So, um, about that thing…', 'Hope you are doing good and all is fine at your end and family is good.'], 'State the purpose straight away.'],
+    ['A clear subject line:', 'Invoice 4521: payment due 30 June', ['Hi', 'URGENT!!!! READ NOW'], 'Specific and calm.'],
+    ['Attaching a file:', 'Please find the report attached.', ['PFA.', 'Here is attach.'], 'Full words; "PFA" is unclear to many readers.'],
+    ['Following up politely:', 'I wanted to follow up on my email of 3 May.', ['Why have you not replied??', 'Reply ASAP.'], 'Polite and specific.']] },
+  polite: { ask: 'Which is the most polite and professional?', hint: 'Use could / would, "please", and softeners like "I was wondering if…".', items: [
+    ['', 'Could you send me the figures by Thursday, please?', ['Send me the figures by Thursday.', 'I want the figures Thursday.'], 'A request with "could" and "please".'],
+    ['', 'I am afraid I will not be able to attend.', ['I can\'t come, sorry.', 'Not coming.'], '"I am afraid" softens bad news.'],
+    ['', 'Would it be possible to move the meeting to 3 pm?', ['Move the meeting to 3.', 'Meeting at 3 instead, OK.'], 'A polite suggestion.'],
+    ['', 'I was wondering if you could help me with this.', ['Help me with this.', 'You must help me.'], '"I was wondering if…" is very polite.'],
+    ['', 'I am not sure I agree. Could we look at the numbers again?', ['You are wrong.', 'That is a stupid idea.'], 'Disagree politely, then suggest.'],
+    ['', 'Thank you for your patience.', ['Sorry for the delay, whatever.', 'Stop asking.'], 'Polite thanks.']] },
+  global: { ask: 'Which is clearer for an international reader?', hint: 'Some phrases are common locally but confuse readers elsewhere. Plain English works everywhere.', items: [
+    ['', 'Please do what is needed.', ['Please do the needful.'], '"Do the needful" is not understood everywhere.'],
+    ['', 'Please reply by Monday.', ['Please revert back by Monday.'], '"revert" means go back to an earlier state; "revert back" also repeats itself.'],
+    ['', 'Can we bring the meeting forward to 2 pm?', ['Can we prepone the meeting to 2 pm?'], '"prepone" is used in India but not widely elsewhere.'],
+    ['', 'We discussed the budget.', ['We discussed about the budget.'], '"discuss" takes no "about".'],
+    ['', 'I have a question about the invoice.', ['I have a doubt about the invoice.'], 'Elsewhere, "doubt" suggests you do not believe something.'],
+    ['', 'I will send it this evening.', ['I will send it by today evening.'], 'Say "this evening".'],
+    ['', 'Please find the report attached.', ['PFA the report.'], 'Spell it out: "PFA" is unclear to many readers.'],
+    ['', 'She is my cousin.', ['She is my cousin-sister.'], 'In most places, "cousin" covers both.']] },
+  phrasal: { ask: 'What does the phrasal verb mean?', hint: 'Phrasal verbs are verb + small word. Their meaning is often different from the verb alone.', items: [
+    ['We need to <b>follow up</b> with the client.', 'contact again to continue', ['follow them home', 'forget about'], 'follow up = check back in.'],
+    ['The meeting was <b>called off</b>.', 'cancelled', ['made louder', 'started early'], 'call off = cancel.'],
+    ['Can you <b>look into</b> the problem?', 'investigate', ['ignore', 'fix immediately'], 'look into = investigate.'],
+    ['We need to <b>cut down on</b> costs.', 'reduce', ['increase', 'measure'], 'cut down on = reduce.'],
+    ['Let me <b>run</b> this <b>by</b> my manager.', 'show it to get their opinion', ['send it away', 'hurry'], 'run something by someone = check with them.'],
+    ['The new system will be <b>rolled out</b> next month.', 'introduced', ['removed', 'tested'], 'roll out = launch.'],
+    ['Please <b>fill in</b> the form.', 'complete', ['throw away', 'copy'], 'fill in (or fill out) = complete.'],
+    ['He <b>came up with</b> a great idea.', 'thought of', ['rejected', 'borrowed'], 'come up with = think of.'],
+    ['Can you <b>take over</b> while I am on leave?', 'do my job temporarily', ['take a break', 'take it away'], 'take over = assume responsibility.'],
+    ['Sales have <b>picked up</b> this quarter.', 'improved', ['dropped', 'stayed the same'], 'pick up = improve.']] },
+  colloc: { ask: 'Choose the word that naturally goes with the others.', hint: 'make = create or produce (a decision, a mistake, progress). do = tasks and work (homework, business, a favour).', items: [
+    ['___ a decision', 'make', ['do', 'take part']], ['___ a mistake', 'make', ['do', 'have']], ['___ business', 'do', ['make', 'take']], ['___ me a favour', 'do', ['make', 'give']],
+    ['___ progress', 'make', ['do', 'take']], ['___ a presentation', 'give', ['say', 'do up']], ['___ a meeting', 'have', ['make', 'do up']], ['___ a call', 'make', ['do', 'take part']],
+    ['___ responsibility', 'take', ['make', 'do']], ['___ research', 'do', ['make', 'take']], ['___ an effort', 'make', ['do', 'have']], ['___ a risk', 'take', ['do', 'make']]] },
+  meeting: { ask: 'Choose the best phrase.', hint: 'Meetings have set phrases for each job: starting, interrupting, agreeing, disagreeing and closing.', items: [
+    ['To start a meeting:', "Let's get started. The first item is the budget.", ['OK, shut up now.', 'So yeah, whatever.'], 'Clear and polite.'],
+    ['To interrupt politely:', 'Sorry to interrupt, but could I add something?', ['Stop talking, I have a point.', 'Wait wait wait!'], 'Apologise, then ask.'],
+    ['To agree:', 'That is a good point. I agree.', ['Duh.', 'Obviously, yes, of course.'], 'Positive and clear.'],
+    ['To disagree politely:', 'I see your point, but I have a different view.', ['That is wrong.', 'No way.'], 'Acknowledge, then disagree.'],
+    ['To check you understood:', 'So, if I understand correctly, we are moving the launch to May?', ['What?', 'Huh?'], 'Summarise to check.'],
+    ['On a call, when the line is bad:', 'Sorry, you are breaking up. Could you repeat that?', ['WHAT?!', 'You are not making sense.'], 'Explain the problem and ask.'],
+    ['To close:', "Let's wrap up. I'll send the minutes this afternoon.", ['OK bye.', 'We are done, go.'], 'A clear end with next steps.']] },
+  interview: { ask: 'Choose the strongest answer.', hint: 'Be specific, positive and honest. Use examples: Situation, Task, Action, Result (STAR).', items: [
+    ['"Tell me about yourself."', 'I am a data analyst with four years in retail. Recently I cut reporting time by half by automating our weekly sales report.', ['Well, I was born in 1995 and I like cricket.', 'There is not much to say.'], 'Relevant, specific, with a result.'],
+    ['"What is your biggest weakness?"', 'I used to find public speaking hard, so I joined a speaking club, and now I present to clients monthly.', ['I have no weaknesses.', 'I am always late.'], 'Honest, with what you did about it.'],
+    ['"Why do you want this job?"', 'Your focus on renewable energy matches my experience in solar projects, and I want to grow in that area.', ['I need money.', 'My friend works here.'], 'Shows you know the company.'],
+    ['"Do you have any questions for us?"', 'What would success look like in the first six months?', ['No.', 'How many holidays do I get?'], 'Shows interest in the role.'],
+    ['Which follows the STAR method?', 'Our client was unhappy (S). I had to keep the account (T). I called them weekly and fixed three issues (A). They renewed for two years (R).', ['I am good with clients.', 'Clients like me a lot.'], 'Situation, Task, Action, Result.']] }
+};
+
+// ---------- More reading passages (Grades 7–12 and Adults) ----------
+export const ADV_PASSAGES = {
+  volcano: { title: 'How volcanoes form', pic: '🌋', text: 'Deep beneath our feet, the Earth is hot enough to melt rock. This melted rock, called magma, is lighter than the solid rock around it, so it slowly rises. Where the Earth\'s crust is thin or cracked, often at the edges of the huge plates that make up the surface, magma can force its way out. Once it reaches the surface it is called lava. Over many eruptions, layers of cooled lava and ash build up into a cone-shaped mountain: a volcano. Some volcanoes erupt gently, with rivers of runny lava. Others explode violently, because their thick, sticky magma traps gas until the pressure becomes too great.',
+    qs: [['What is magma called once it reaches the surface?', ['lava', 'ash', 'crust']], ['Why does magma rise?', ['it is lighter than the rock around it', 'the wind pushes it', 'it is cold']], ['Where do volcanoes often form?', ['at the edges of the Earth\'s plates', 'in the middle of oceans only', 'where it rains a lot']], ['Why do some volcanoes explode violently?', ['thick magma traps gas until the pressure is too great', 'they are very old', 'the lava is runny']], ['What does "violently" mean here?', ['with great force', 'quietly', 'slowly']]] },
+  lighthouse: { title: 'The lighthouse keeper', pic: '🗼', text: 'For forty years, Elias had climbed the 112 steps of the lighthouse every evening to light the lamp. The town below had grown, the fishing boats had become fewer, and now a letter lay on his kitchen table: the light would be automatic from next month. Elias read it twice, folded it carefully, and put the kettle on. That night, he climbed the steps more slowly than usual, counting each one aloud. At the top he polished the great glass lens until he could see his own tired face in it. Then he lit the lamp and stood watching its beam sweep across the dark water, as if trying to remember every turn.',
+    qs: [['What was the news in the letter?', ['the light would become automatic', 'Elias had won a prize', 'the lighthouse would be painted']], ['How does Elias probably feel about the news?', ['sad but accepting', 'furious', 'excited']], ['Why does he count the steps aloud?', ['he wants to remember them', 'he is lost', 'he is teaching someone']], ['What does "as if trying to remember every turn" suggest?', ['he knows he will miss it', 'the beam is broken', 'he is confused']], ['Which detail shows the town has changed?', ['the fishing boats had become fewer', 'the lamp was lit', 'he put the kettle on']]] },
+  sleep: { title: 'Teenagers and sleep', pic: '😴', text: 'Most teenagers need eight to ten hours of sleep a night, yet surveys suggest that many get fewer than seven. Part of the problem is biology: during the teenage years, the body releases the sleep hormone melatonin later in the evening, so teenagers naturally feel sleepy later. Early school start times then cut the night short. Screens make things worse, as bright light in the evening can delay sleep even further. The effects are serious. Tired students find it harder to concentrate, remember new information and control their mood. Some schools that moved their start time later have reported better attendance and grades. Critics argue that a later start would cause problems for parents and bus timetables. Even so, the evidence suggests that sleep deserves to be taken far more seriously.',
+    qs: [['How much sleep do most teenagers need?', ['eight to ten hours', 'fewer than seven hours', 'twelve hours']], ['Why do teenagers feel sleepy later?', ['melatonin is released later', 'they drink coffee', 'school starts late']], ['What is the writer\'s view?', ['sleep should be taken more seriously', 'schools should start earlier', 'screens are harmless']], ['What counter-argument does the writer mention?', ['later starts cause problems for parents and buses', 'teenagers are lazy', 'grades would fall']], ['"The effects are serious." What evidence follows?', ['tired students struggle to concentrate and remember', 'schools have buses', 'melatonin is a hormone']]] },
+  market: { title: 'The night market', pic: '🏮', text: 'By eight o\'clock the car park had vanished. In its place stood a maze of stalls, strung with paper lanterns that swayed like slow fireflies. The air was thick with the hiss of frying dough and the sharp sweetness of grilled corn. Meera held her little brother\'s hand tightly; the crowd moved like a river, and she had no intention of letting it carry him away. An old man at a corner stall was folding dumplings so fast his fingers blurred. "Two for luck," he said, pressing a paper bag into her hand, and waved away her coins. She turned to thank him, but the river of people had already closed behind her.',
+    qs: [['What had replaced the car park?', ['a night market', 'a river', 'a festival of lights']], ['"Lanterns that swayed like slow fireflies" is an example of', ['a simile', 'a fact', 'onomatopoeia']], ['Why does Meera hold her brother\'s hand tightly?', ['she does not want to lose him in the crowd', 'he is cold', 'he is crying']], ['What does the crowd being "like a river" suggest?', ['it is large and keeps moving', 'it is wet', 'it is quiet']], ['What does the old man\'s action show about him?', ['he is generous', 'he is rude', 'he is in a hurry to leave']]] },
+  robots: { title: 'Should robots mark homework?', pic: '🤖', text: 'Computer programs can now mark spelling tests and maths worksheets in seconds. Supporters say this frees teachers to spend more time actually teaching, and that pupils get instant feedback instead of waiting a week. A recent trial in one district found that teachers saved around five hours a week. However, critics warn that a program may miss creative answers or misjudge writing that breaks the rules on purpose, such as poetry. They also point out that marking is how teachers learn what each pupil finds difficult. A sensible middle path may be to let programs check simple, right-or-wrong work, while teachers continue to read and respond to longer, creative writing.',
+    qs: [['What is one benefit supporters mention?', ['instant feedback for pupils', 'programs write poems', 'fewer teachers are needed']], ['What did the trial find?', ['teachers saved about five hours a week', 'pupils\' grades fell', 'programs made many mistakes']], ['Why might a program misjudge poetry?', ['poetry may break the rules on purpose', 'poems are too short', 'programs cannot read']], ['What does the writer finally suggest?', ['programs check simple work; teachers read creative writing', 'ban marking programs', 'let programs mark everything']], ['How would you describe this text?', ['a balanced argument', 'a story', 'a set of instructions']]] },
+  memoir: { title: "My grandmother's kitchen", pic: '🍲', text: 'My grandmother never wrote down a recipe. When I asked how much salt, she would cup her palm and say, "This much," as though her hand were a measuring spoon that everyone owned. Her kitchen was small and always too warm, and the radio played old songs she hummed without knowing she was humming. I used to think she was simply stubborn about recipes. Only years later, standing in my own kitchen and failing for the third time to make her lentil soup taste right, did I understand. The recipe had never been in the quantities. It had been in the hours she spent watching, tasting and adjusting, and in the patience I had never had.',
+    qs: [['Why did the grandmother never write recipes down?', ['she cooked by feel and experience', 'she could not write', 'she wanted to keep them secret']], ['What does "as though her hand were a measuring spoon that everyone owned" show?', ['she assumed everyone could measure the way she did', 'she had very large hands', 'she owned many spoons']], ['How have the writer\'s feelings changed?', ['from thinking she was stubborn to understanding her', 'from love to anger', 'from boredom to fear']], ['What is the main idea of the last sentence?', ['skill and patience matter more than exact quantities', 'lentil soup is hard to make', 'recipes should always be written down']], ['What is the tone of the passage?', ['reflective and affectionate', 'angry', 'humorous and silly']]] },
+  notice: { title: 'Notice to all staff', pic: '📋', text: 'From Monday 3 March, the office car park will be closed for resurfacing for approximately two weeks. During this period, staff may park at the Riverside multi-storey car park, where 40 spaces have been reserved for us on Level 2. Please display your staff pass on your dashboard. Parking charges will be covered by the company; keep your tickets and submit them with your monthly expense claim. Staff with accessibility needs should contact Facilities by Friday 28 February so that a space near the main entrance can be arranged. We apologise for any inconvenience.',
+    qs: [['Why is the car park closing?', ['for resurfacing', 'for a staff party', 'because it is full']], ['Where should staff park instead?', ['Level 2 of Riverside car park', 'on the street', 'at home']], ['Who pays for parking?', ['the company, via expense claims', 'each member of staff', 'Riverside car park']], ['What should staff with accessibility needs do?', ['contact Facilities by 28 February', 'park anywhere', 'work from home']], ['How long will the closure last?', ['about two weeks', 'one day', 'three months']]] },
+  ielts: { title: 'Bees in the city', pic: '🐝', text: 'In recent years, beekeeping has become surprisingly popular in large cities. Rooftop hives now sit on office blocks, hotels and even railway stations. Urban beekeepers argue that cities can be good places for bees: parks, gardens and balconies offer a wide variety of flowers, and city centres often use fewer pesticides than farmland. Some studies have found that urban hives produce as much honey as rural ones, or more. However, ecologists have raised concerns. Honey bees are only one of hundreds of bee species, and most wild bees live alone rather than in hives. If too many honey-bee hives are placed in one area, the honey bees may compete with wild bees for limited flowers. Researchers therefore recommend that city planners focus less on adding hives and more on planting a greater number and variety of flowering plants, which benefit all pollinators.',
+    qs: [['According to the passage, why can cities suit bees?', ['varied flowers and fewer pesticides', 'warmer weather only', 'there are no wild bees']], ['What concern do ecologists raise?', ['honey bees may compete with wild bees for flowers', 'city honey is unsafe', 'hives damage roofs']], ['Most wild bees', ['live alone', 'live in rooftop hives', 'produce more honey than honey bees']], ['What do researchers recommend?', ['planting more and varied flowers', 'adding more hives', 'banning beekeeping']], ['TRUE, FALSE or NOT GIVEN: Urban hives always produce more honey than rural hives.', ['FALSE', 'TRUE', 'NOT GIVEN']]] }
+};
+
+// ---------- More hands-on activities ----------
+export const ADV_SORTS = {
+  simmet: { boxes: ['Simile', 'Metaphor'], ask: 'Simile (like / as) or metaphor (is)?', items: {
+    Simile: ['as brave as a lion', 'ran like the wind', 'as cold as ice', 'sang like a bird', 'as light as a feather', 'slept like a log'],
+    Metaphor: ['the classroom was a zoo', 'time is a thief', 'he is a night owl', 'her eyes were stars', 'life is a journey', 'the world is a stage'] } },
+  connote: { boxes: ['Positive', 'Negative'], ask: 'Does the word feel positive or negative?', items: {
+    Positive: ['thrifty', 'determined', 'cosy', 'curious', 'slim', 'confident', 'youthful', 'relaxed'], Negative: ['stingy', 'stubborn', 'cramped', 'nosy', 'skinny', 'arrogant', 'childish', 'lazy'] } },
+  appeals: { boxes: ['Ethos', 'Pathos', 'Logos'], ask: 'Credibility (ethos), emotion (pathos) or logic (logos)?', items: {
+    Ethos: ['As a nurse for 20 years…', 'Experts at the university agree…', 'I have run this charity since 2010…'], Pathos: ['Imagine a child alone tonight…', 'Think of the frightened animals…', 'Your family deserves to feel safe…'],
+    Logos: ['Crime fell by 30% last year.', 'The plan saves 2,000 hours a year.', 'Three studies show the same result.'] } },
+  makedo: { boxes: ['make', 'do'], ask: 'make or do?', items: {
+    make: ['a decision', 'a mistake', 'progress', 'an effort', 'a call', 'a suggestion', 'money', 'a plan'], do: ['business', 'homework', 'a favour', 'research', 'the dishes', 'your best', 'a course', 'damage'] } }
+};
+export const ADV_PAIRS = {
+  roots: [['bio', 'life'], ['tele', 'far'], ['graph', 'write'], ['port', 'carry'], ['spect', 'look'], ['aud', 'hear'], ['dict', 'say'], ['chron', 'time'], ['geo', 'earth'], ['photo', 'light']],
+  phrasal: [['call off', 'cancel'], ['look into', 'investigate'], ['cut down on', 'reduce'], ['come up with', 'think of'], ['roll out', 'launch'], ['fill in', 'complete'], ['take over', 'take charge'], ['pick up', 'improve']],
+  business: [['deadline', 'latest time to finish'], ['agenda', 'list of topics'], ['minutes', 'record of a meeting'], ['invoice', 'request for payment'], ['target', 'goal'], ['delegate', 'give a task to someone'], ['stakeholder', 'anyone affected']]
+};
+export const ADV_PAIRS_ASK = { roots: 'Match each root to its meaning.', phrasal: 'Match each phrasal verb to its meaning.', business: 'Match each word to its meaning.' };
+export const ADV_FIX = {
+  confused: [['The weather will *effect our plans.', 'affect', 'affected'], ['She gave me a nice *complement.', 'compliment', 'complimentary'], ['Our school *principle retired.', 'principal', 'principals'],
+    ['Please keep *quite in the library.', 'quiet', 'quit'], ['I need some *advise.', 'advice', 'advices'], ['Everyone came *accept Leela.', 'except', 'expect'], ['Don\'t *loose your ticket.', 'lose', 'loss'], ['The car was *stationery.', 'stationary', 'station']],
+  adult: [['There were *less people than expected.', 'fewer', 'lesser'], ['Please send it to John or *myself.', 'me', 'I'], ['She is good *in negotiating.', 'at', 'on'], ['I have *went there before.', 'been', 'goed'],
+    ['Each team must submit *their own report.', 'its', "it's"], ['I am looking forward to *meet you.', 'meeting', 'met'], ['He is *more better at sales.', 'much', 'most']]
+};
+// A couple of extra hard spellings for older learners and adults.
+export const ADV_SPOT = {
+  adult: [['accommodation', 'accomodation', 'acommodation'], ['occurred', 'occured', 'ocurred'], ['embarrass', 'embarass', 'embarras'], ['millennium', 'millenium', 'milennium'], ['conscientious', 'consciencious', 'conscientous'],
+    ['questionnaire', 'questionaire', 'questionnair'], ['liaison', 'liason', 'liaisen'], ['guarantee', 'garantee', 'guarentee'], ['entrepreneur', 'entrepeneur', 'entreprenuer'], ['privilege', 'priviledge', 'privelege'],
+    ['recommend', 'reccomend', 'recomend'], ['committee', 'commitee', 'comittee'], ['occasionally', 'occassionally', 'ocasionally'], ['maintenance', 'maintainance', 'maintenence'], ['pronunciation', 'pronounciation', 'pronunciaton'], ['correspondence', 'correspondance', 'corespondence']]
+};

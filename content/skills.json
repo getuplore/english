@@ -1802,6 +1802,1664 @@
    "params": {
     "set": "s3"
    }
+  },
+  {
+   "id": "en-gr-clause",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Grammar",
+   "icon": "🧱",
+   "title": "Main and subordinate clauses",
+   "gen": "mcq",
+   "params": {
+    "set": "clause"
+   }
+  },
+  {
+   "id": "en-gr-relative",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Grammar",
+   "icon": "🔗",
+   "title": "Relative clauses: who, which, that, whose",
+   "gen": "mcq",
+   "params": {
+    "set": "relative"
+   }
+  },
+  {
+   "id": "en-gr-agree2",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Grammar",
+   "icon": "⚖️",
+   "title": "Agreement with tricky subjects",
+   "gen": "mcq",
+   "params": {
+    "set": "agree2"
+   }
+  },
+  {
+   "id": "en-gr-runon",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Punctuation",
+   "icon": "✂️",
+   "title": "Run-ons and comma splices",
+   "gen": "mcq",
+   "params": {
+    "set": "runon"
+   }
+  },
+  {
+   "id": "en-gr-dash",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Punctuation",
+   "icon": "➖",
+   "title": "Dashes, hyphens and brackets",
+   "gen": "mcq",
+   "params": {
+    "set": "dash"
+   }
+  },
+  {
+   "id": "en-gr-modal",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Grammar",
+   "icon": "🤔",
+   "title": "Modal verbs: must, might, should",
+   "gen": "mcq",
+   "params": {
+    "set": "modal"
+   }
+  },
+  {
+   "id": "en-gr-parallel",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Grammar",
+   "icon": "🟰",
+   "title": "Parallel structure",
+   "gen": "mcq",
+   "params": {
+    "set": "parallel"
+   }
+  },
+  {
+   "id": "en-gr-modifier",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G11",
+   "strand": "Grammar",
+   "icon": "🎯",
+   "title": "Misplaced and dangling modifiers",
+   "gen": "mcq",
+   "params": {
+    "set": "modifier"
+   }
+  },
+  {
+   "id": "en-gr-mood",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G11",
+   "strand": "Grammar",
+   "icon": "💭",
+   "title": "If I were: the subjunctive",
+   "gen": "mcq",
+   "params": {
+    "set": "mood"
+   }
+  },
+  {
+   "id": "en-gr-case",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G11",
+   "strand": "Grammar",
+   "icon": "👥",
+   "title": "I or me, who or whom",
+   "gen": "mcq",
+   "params": {
+    "set": "case"
+   }
+  },
+  {
+   "id": "en-gr-advfix",
+   "track": "grammar",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G12",
+   "strand": "Punctuation",
+   "icon": "🔍",
+   "title": "Proofreading: advanced",
+   "mix": [
+    "mcq",
+    "fixIt"
+   ],
+   "params": {
+    "set": "advpunct",
+    "fix": "adult"
+   }
+  },
+  {
+   "id": "en-vo-roots",
+   "track": "vocab",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Vocabulary",
+   "icon": "🌱",
+   "title": "Latin and Greek roots",
+   "mix": [
+    "mcq",
+    "pairsIt"
+   ],
+   "params": {
+    "set": "roots",
+    "pairs": "roots"
+   }
+  },
+  {
+   "id": "en-vo-connote",
+   "track": "vocab",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Vocabulary",
+   "icon": "🎭",
+   "title": "Connotation: positive or negative?",
+   "mix": [
+    "mcq",
+    "sortIt"
+   ],
+   "params": {
+    "set": "connote",
+    "sort": "connote"
+   }
+  },
+  {
+   "id": "en-vo-confused2",
+   "track": "vocab",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Vocabulary",
+   "icon": "🔀",
+   "title": "Affect, effect and other traps",
+   "mix": [
+    "mcq",
+    "fixIt"
+   ],
+   "params": {
+    "set": "confused2",
+    "fix": "confused"
+   }
+  },
+  {
+   "id": "en-vo-academic",
+   "track": "vocab",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Vocabulary",
+   "icon": "🎓",
+   "title": "Academic words",
+   "gen": "mcq",
+   "params": {
+    "set": "academic"
+   }
+  },
+  {
+   "id": "en-vo-tone",
+   "track": "vocab",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G11",
+   "strand": "Vocabulary",
+   "icon": "🎚️",
+   "title": "Words for tone and attitude",
+   "gen": "mcq",
+   "params": {
+    "set": "tonewords"
+   }
+  },
+  {
+   "id": "en-vo-advanced",
+   "track": "vocab",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G12",
+   "strand": "Vocabulary",
+   "icon": "💎",
+   "title": "Advanced words in context",
+   "gen": "mcq",
+   "params": {
+    "set": "advvocab"
+   }
+  },
+  {
+   "id": "en-li-simile",
+   "track": "lit",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G5",
+   "strand": "Figurative language",
+   "icon": "🌟",
+   "title": "Similes and metaphors",
+   "mix": [
+    "mcq",
+    "sortIt"
+   ],
+   "params": {
+    "set": "simile",
+    "sort": "simmet"
+   }
+  },
+  {
+   "id": "en-li-sound",
+   "track": "lit",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G6",
+   "strand": "Figurative language",
+   "icon": "🔔",
+   "title": "Alliteration and onomatopoeia",
+   "gen": "mcq",
+   "params": {
+    "set": "sounddev"
+   }
+  },
+  {
+   "id": "en-li-person",
+   "track": "lit",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G7",
+   "strand": "Figurative language",
+   "icon": "🌬️",
+   "title": "Personification and hyperbole",
+   "gen": "mcq",
+   "params": {
+    "set": "person"
+   }
+  },
+  {
+   "id": "en-li-devices",
+   "track": "lit",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G8",
+   "strand": "Figurative language",
+   "icon": "🎨",
+   "title": "Spot the technique",
+   "gen": "mcq",
+   "params": {
+    "set": "devices"
+   }
+  },
+  {
+   "id": "en-li-tone",
+   "track": "lit",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Literature",
+   "icon": "🌫️",
+   "title": "Tone and mood",
+   "gen": "mcq",
+   "params": {
+    "set": "tone"
+   }
+  },
+  {
+   "id": "en-li-poetry",
+   "track": "lit",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Literature",
+   "icon": "📜",
+   "title": "Poetry terms",
+   "gen": "mcq",
+   "params": {
+    "set": "poetry"
+   }
+  },
+  {
+   "id": "en-li-irony",
+   "track": "lit",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G11",
+   "strand": "Literature",
+   "icon": "🕊️",
+   "title": "Irony, symbolism and foreshadowing",
+   "gen": "mcq",
+   "params": {
+    "set": "irony"
+   }
+  },
+  {
+   "id": "en-li-rhetoric",
+   "track": "lit",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G12",
+   "strand": "Literature",
+   "icon": "🎤",
+   "title": "Rhetoric: ethos, pathos, logos",
+   "mix": [
+    "mcq",
+    "sortIt"
+   ],
+   "params": {
+    "set": "rhetoric",
+    "sort": "appeals"
+   }
+  },
+  {
+   "id": "en-co-volcano",
+   "track": "comp",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G7",
+   "strand": "Reading",
+   "icon": "🌋",
+   "title": "Read: How volcanoes form",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "volcano"
+    ]
+   }
+  },
+  {
+   "id": "en-co-lighthouse",
+   "track": "comp",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G8",
+   "strand": "Reading",
+   "icon": "🗼",
+   "title": "Read: The lighthouse keeper",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "lighthouse"
+    ]
+   }
+  },
+  {
+   "id": "en-co-sleep",
+   "track": "comp",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Reading",
+   "icon": "😴",
+   "title": "Read: Teenagers and sleep",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "sleep"
+    ]
+   }
+  },
+  {
+   "id": "en-co-market",
+   "track": "comp",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Reading",
+   "icon": "🏮",
+   "title": "Read: The night market",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "market"
+    ]
+   }
+  },
+  {
+   "id": "en-co-bias",
+   "track": "comp",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Reading",
+   "icon": "🧐",
+   "title": "Bias and reliable sources",
+   "gen": "mcq",
+   "params": {
+    "set": "bias"
+   }
+  },
+  {
+   "id": "en-co-robots",
+   "track": "comp",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G11",
+   "strand": "Reading",
+   "icon": "🤖",
+   "title": "Read: Should robots mark homework?",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "robots"
+    ]
+   }
+  },
+  {
+   "id": "en-co-memoir",
+   "track": "comp",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G12",
+   "strand": "Reading",
+   "icon": "🍲",
+   "title": "Read: My grandmother's kitchen",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "memoir"
+    ]
+   }
+  },
+  {
+   "id": "en-co-notice",
+   "track": "comp",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Reading",
+   "icon": "📋",
+   "title": "Read: A notice at work",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "notice"
+    ]
+   }
+  },
+  {
+   "id": "en-co-ielts",
+   "track": "comp",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Reading",
+   "icon": "🐝",
+   "title": "Read: Bees in the city (IELTS style)",
+   "gen": "comprehension",
+   "params": {
+    "ids": [
+     "ielts"
+    ]
+   }
+  },
+  {
+   "id": "en-wr-para",
+   "track": "writing",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G5",
+   "strand": "Writing",
+   "icon": "📄",
+   "title": "Paragraphs and topic sentences",
+   "gen": "mcq",
+   "params": {
+    "set": "para"
+   }
+  },
+  {
+   "id": "en-wr-link",
+   "track": "writing",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G6",
+   "strand": "Writing",
+   "icon": "🪢",
+   "title": "Linking words: however, therefore",
+   "gen": "mcq",
+   "params": {
+    "set": "linking"
+   }
+  },
+  {
+   "id": "en-wr-persuade",
+   "track": "writing",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G7",
+   "strand": "Writing",
+   "icon": "📣",
+   "title": "Persuasive techniques",
+   "gen": "mcq",
+   "params": {
+    "set": "persuade"
+   }
+  },
+  {
+   "id": "en-wr-letter",
+   "track": "writing",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G8",
+   "strand": "Writing",
+   "icon": "✉️",
+   "title": "Formal letters",
+   "gen": "mcq",
+   "params": {
+    "set": "letter"
+   }
+  },
+  {
+   "id": "en-wr-concise",
+   "track": "writing",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Writing",
+   "icon": "✂️",
+   "title": "Saying more with fewer words",
+   "gen": "mcq",
+   "params": {
+    "set": "concise"
+   }
+  },
+  {
+   "id": "en-wr-thesis",
+   "track": "writing",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Writing",
+   "icon": "🎯",
+   "title": "Thesis statements",
+   "gen": "mcq",
+   "params": {
+    "set": "thesis"
+   }
+  },
+  {
+   "id": "en-wr-summary",
+   "track": "writing",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G11",
+   "strand": "Writing",
+   "icon": "📝",
+   "title": "Summarising",
+   "gen": "mcq",
+   "params": {
+    "set": "summary"
+   }
+  },
+  {
+   "id": "en-wr-essay",
+   "track": "writing",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G12",
+   "strand": "Writing",
+   "icon": "🏛️",
+   "title": "Essay structure and evidence",
+   "gen": "mcq",
+   "params": {
+    "set": "essay"
+   }
+  },
+  {
+   "id": "en-sp-ible",
+   "track": "spelling",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Spelling",
+   "icon": "🔤",
+   "title": "-able or -ible, -ance or -ence",
+   "gen": "mcq",
+   "params": {
+    "set": "ible"
+   }
+  },
+  {
+   "id": "en-sp-spot3",
+   "track": "spelling",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Spelling",
+   "icon": "🧠",
+   "title": "Spellings that trip up adults",
+   "gen": "spot",
+   "params": {
+    "set": "adult"
+   }
+  },
+  {
+   "id": "en-se-combine",
+   "track": "sentences",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G9",
+   "strand": "Sentences",
+   "icon": "🧩",
+   "title": "Combining sentences with clauses",
+   "gen": "mcq",
+   "params": {
+    "set": "combine"
+   }
+  },
+  {
+   "id": "en-se-vary",
+   "track": "sentences",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Sentences",
+   "icon": "🎢",
+   "title": "Varying sentences for effect",
+   "gen": "mcq",
+   "params": {
+    "set": "vary"
+   }
+  },
+  {
+   "id": "en-gr-adulterr",
+   "track": "grammar",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Grammar",
+   "icon": "⚠️",
+   "title": "Fewer or less, lie or lay",
+   "gen": "mcq",
+   "params": {
+    "set": "adulterr"
+   }
+  },
+  {
+   "id": "en-gr-articles",
+   "track": "grammar",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Grammar",
+   "icon": "📰",
+   "title": "a, an, the: the full rules",
+   "gen": "mcq",
+   "params": {
+    "set": "articles"
+   }
+  },
+  {
+   "id": "en-gr-perfect",
+   "track": "grammar",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Grammar",
+   "icon": "⏳",
+   "title": "Present perfect or past simple?",
+   "gen": "mcq",
+   "params": {
+    "set": "perfect"
+   }
+  },
+  {
+   "id": "en-gr-depprep",
+   "track": "grammar",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Grammar",
+   "icon": "📌",
+   "title": "Words and their prepositions",
+   "gen": "mcq",
+   "params": {
+    "set": "depprep"
+   }
+  },
+  {
+   "id": "en-vo-business",
+   "track": "vocab",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Vocabulary",
+   "icon": "💼",
+   "title": "Business vocabulary",
+   "mix": [
+    "mcq",
+    "pairsIt"
+   ],
+   "params": {
+    "set": "business",
+    "pairs": "business"
+   }
+  },
+  {
+   "id": "en-wk-email",
+   "track": "work",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Workplace",
+   "icon": "📧",
+   "title": "Work emails: openings and closings",
+   "gen": "mcq",
+   "params": {
+    "set": "email"
+   }
+  },
+  {
+   "id": "en-wk-polite",
+   "track": "work",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Workplace",
+   "icon": "🙏",
+   "title": "Polite requests and softening",
+   "gen": "mcq",
+   "params": {
+    "set": "polite"
+   }
+  },
+  {
+   "id": "en-wk-global",
+   "track": "work",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Workplace",
+   "icon": "🌍",
+   "title": "Clear English for global teams",
+   "gen": "mcq",
+   "params": {
+    "set": "global"
+   }
+  },
+  {
+   "id": "en-wk-phrasal",
+   "track": "work",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Workplace",
+   "icon": "🧷",
+   "title": "Phrasal verbs at work",
+   "mix": [
+    "mcq",
+    "pairsIt"
+   ],
+   "params": {
+    "set": "phrasal",
+    "pairs": "phrasal"
+   }
+  },
+  {
+   "id": "en-wk-colloc",
+   "track": "work",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Workplace",
+   "icon": "🤝",
+   "title": "make, do, take, have",
+   "mix": [
+    "mcq",
+    "sortIt"
+   ],
+   "params": {
+    "set": "colloc",
+    "sort": "makedo"
+   }
+  },
+  {
+   "id": "en-wk-meeting",
+   "track": "work",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Workplace",
+   "icon": "🗣️",
+   "title": "Meetings and calls",
+   "gen": "mcq",
+   "params": {
+    "set": "meeting"
+   }
+  },
+  {
+   "id": "en-wk-interview",
+   "track": "work",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Workplace",
+   "icon": "🧑‍💼",
+   "title": "Job interviews",
+   "gen": "mcq",
+   "params": {
+    "set": "interview"
+   }
+  },
+  {
+   "id": "en-x-g23",
+   "track": "exam",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G3",
+   "strand": "Practice test",
+   "icon": "📝",
+   "title": "Practice test · Grades 2–3 (20 questions)",
+   "gen": "paper",
+   "params": {
+    "parts": [
+     [
+      "spot",
+      {
+       "set": "easy"
+      }
+     ],
+     [
+      "homophone",
+      {
+       "set": "h1"
+      }
+     ],
+     [
+      "plural",
+      {
+       "set": "p1"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "endmark"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "article"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "past"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "agree"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "conj"
+      }
+     ],
+     [
+      "opposite",
+      {}
+     ],
+     [
+      "synonym",
+      {}
+     ],
+     [
+      "comprehension",
+      {
+       "ids": [
+        "garden",
+        "trip"
+       ]
+      }
+     ]
+    ]
+   },
+   "items": 20
+  },
+  {
+   "id": "en-x-g45",
+   "track": "exam",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G5",
+   "strand": "Practice test",
+   "icon": "📝",
+   "title": "Practice test · Grades 4–5 (20 questions)",
+   "gen": "paper",
+   "params": {
+    "parts": [
+     [
+      "homophone",
+      {
+       "set": "h2"
+      }
+     ],
+     [
+      "plural",
+      {
+       "set": "p2"
+      }
+     ],
+     [
+      "spot",
+      {
+       "set": "hard"
+      }
+     ],
+     [
+      "suffix",
+      {}
+     ],
+     [
+      "pickOne",
+      {
+       "set": "pronoun"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "prep"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "contract"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "possess"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "tense"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "speech"
+      }
+     ],
+     [
+      "prefix",
+      {}
+     ],
+     [
+      "context",
+      {}
+     ],
+     [
+      "mcq",
+      {
+       "set": "simile"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "para"
+      }
+     ],
+     [
+      "comprehension",
+      {
+       "ids": [
+        "bees",
+        "letter",
+        "storm"
+       ]
+      }
+     ]
+    ]
+   },
+   "items": 20
+  },
+  {
+   "id": "en-x-g68",
+   "track": "exam",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G7",
+   "strand": "Practice test",
+   "icon": "📝",
+   "title": "Practice test · Grades 6–8 (25 questions)",
+   "gen": "paper",
+   "params": {
+    "parts": [
+     [
+      "homophone",
+      {
+       "set": "h3"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "passive"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "reported"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "conditional"
+      }
+     ],
+     [
+      "pickOne",
+      {
+       "set": "colon"
+      }
+     ],
+     [
+      "idiom",
+      {}
+     ],
+     [
+      "family",
+      {}
+     ],
+     [
+      "formal",
+      {}
+     ],
+     [
+      "mcq",
+      {
+       "set": "sounddev"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "person"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "devices"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "linking"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "persuade"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "letter"
+      }
+     ],
+     [
+      "comprehension",
+      {
+       "ids": [
+        "plastic",
+        "volcano",
+        "lighthouse"
+       ]
+      }
+     ]
+    ]
+   },
+   "items": 25
+  },
+  {
+   "id": "en-x-g910",
+   "track": "exam",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G10",
+   "strand": "Practice test",
+   "icon": "📝",
+   "title": "Practice test · Grades 9–10 (25 questions)",
+   "gen": "paper",
+   "params": {
+    "parts": [
+     [
+      "mcq",
+      {
+       "set": "clause"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "relative"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "agree2"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "runon"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "dash"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "modal"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "parallel"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "roots"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "connote"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "confused2"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "academic"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "tone"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "poetry"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "concise"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "thesis"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "ible"
+      }
+     ],
+     [
+      "comprehension",
+      {
+       "ids": [
+        "sleep",
+        "market"
+       ]
+      }
+     ]
+    ]
+   },
+   "items": 25
+  },
+  {
+   "id": "en-x-g1112",
+   "track": "exam",
+   "modes": [
+    "achieve",
+    "adult"
+   ],
+   "group": "ac",
+   "level": "G12",
+   "strand": "Practice test",
+   "icon": "📝",
+   "title": "Practice test · Grades 11–12 (25 questions)",
+   "gen": "paper",
+   "params": {
+    "parts": [
+     [
+      "mcq",
+      {
+       "set": "modifier"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "mood"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "case"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "advpunct"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "tonewords"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "advvocab"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "irony"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "rhetoric"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "bias"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "summary"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "essay"
+      }
+     ],
+     [
+      "spot",
+      {
+       "set": "adult"
+      }
+     ],
+     [
+      "comprehension",
+      {
+       "ids": [
+        "robots",
+        "memoir"
+       ]
+      }
+     ]
+    ]
+   },
+   "items": 25
+  },
+  {
+   "id": "en-x-adult",
+   "track": "exam",
+   "modes": [
+    "adult"
+   ],
+   "group": "ad",
+   "level": "AD",
+   "strand": "Practice test",
+   "icon": "📝",
+   "title": "Workplace English check (20 questions)",
+   "gen": "paper",
+   "params": {
+    "parts": [
+     [
+      "mcq",
+      {
+       "set": "adulterr"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "articles"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "perfect"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "depprep"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "business"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "email"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "polite"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "global"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "phrasal"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "colloc"
+      }
+     ],
+     [
+      "mcq",
+      {
+       "set": "meeting"
+      }
+     ],
+     [
+      "spot",
+      {
+       "set": "adult"
+      }
+     ],
+     [
+      "comprehension",
+      {
+       "ids": [
+        "notice",
+        "ielts"
+       ]
+      }
+     ]
+    ]
+   },
+   "items": 20
   }
  ]
 }
