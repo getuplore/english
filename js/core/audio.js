@@ -41,19 +41,38 @@ export const sfx = {
 let voices = [];
 function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch (e) {} }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+// Pick the most natural voice the device has for the learner's country. Built-in voices vary a lot:
+// network and "natural/neural/enhanced" voices sound far better than the robotic defaults, so they win.
+const GOOD = /natural|neural|online|enhanced|premium|siri|google|samantha|daniel|karen|moira|serena|rishi|veena|aria|jenny|libby|sonia|neerja|prabhat|clara|liam/i;
+const POOR = /compact|espeak|zira|hazel|mark\b|novelty|whisper|bad news|bells|boing|bubbles|cellos|deranged|hysterical|organ|trinoids|zarvox|albert|jester|wobble|superstar|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+let chosen = null, chosenFor = '';
 function voiceFor(l) {
   const tag = R().voice || VOICE_LANG[l] || 'en-IN', base = tag.slice(0, 2);
-  return voices.find(v => (v.lang || '').replace('_', '-') === tag) || voices.find(v => (v.lang || '').replace('_', '-').startsWith(base)) || (l === 'mr' ? voices.find(v => v.lang?.startsWith('hi')) : null) || voices.find(v => v.lang?.startsWith('en')) || null;
+  if (chosen && chosenFor === tag + voices.length) return chosen;
+  const norm = v => (v.lang || '').replace('_', '-');
+  const score = v => (norm(v) === tag ? 40 : norm(v).startsWith(base) ? 20 : -100) + (GOOD.test(v.name) ? 25 : 0) - (POOR.test(v.name) ? 60 : 0) + (v.localService === false ? 6 : 0) + (v.default ? 2 : 0);
+  const best = voices.slice().sort((a, b) => score(b) - score(a))[0] || null;
+  chosen = best && score(best) > -50 ? best : null; chosenFor = tag + voices.length;
+  return chosen;
 }
-export function say(text, queue = false) {
-  if (!settings().voice || !('speechSynthesis' in window) || !text) return;
+// Speed and pitch suit the age group: slower and brighter for little ones, natural for teens and adults.
+const TUNE = { little: [.88, 1.15], explore: [.95, 1.06], achieve: [1, 1], adult: [1.02, 1] };
+const talking = on => { try { document.documentElement.classList.toggle('talking', on); } catch (e) {} };
+// say(text) speaks; opts.onWord(charIndex) follows along word by word where the device reports it; opts.onEnd() when done.
+export function say(text, queue = false, opts = {}) {
+  if (!settings().voice || !('speechSynthesis' in window) || !text) { opts.onEnd && opts.onEnd(); return; }
   try {
     const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g, ' '));
     if (!voices.length) loadVoices();
-    const v = voiceFor(lang()); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = R().voice; u.rate = .92; u.pitch = 1.15;
+    const v = voiceFor(lang()); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = R().voice;
+    const [rate, pitch] = TUNE[document.documentElement.dataset.mode] || TUNE.explore; u.rate = rate; u.pitch = pitch;
+    u.onstart = () => { talking(true); opts.onStart && opts.onStart(); };
+    u.onboundary = e => { if (opts.onWord && (e.name === 'word' || e.name === undefined)) opts.onWord(e.charIndex); };
+    u.onend = u.onerror = () => { talking(false); opts.onEnd && opts.onEnd(); };
     // Safari drops speech that starts right after cancel(), so give it a moment when something is still talking.
     if (!queue && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(u), 120); }
     else speechSynthesis.speak(u);
-  } catch (e) {}
+  } catch (e) { opts.onEnd && opts.onEnd(); }
 }
-export function hush() { try { speechSynthesis.cancel(); } catch (e) {} }
+export const speechRate = () => (TUNE[document.documentElement.dataset.mode] || TUNE.explore)[0];
+export function hush() { try { speechSynthesis.cancel(); } catch (e) {} talking(false); }

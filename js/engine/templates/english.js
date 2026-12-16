@@ -3,26 +3,45 @@ import { h, esc, squash, wiggle, popIn, $$ } from '../../core/ui.js';
 import { t } from '../../core/i18n.js';
 import { sfx, say } from '../../core/audio.js';
 import { mouth, ICON } from '../../core/art.js';
+import { wordSpans, readAlong } from '../../core/readalong.js';
 
-function optionsGrid(host, d, ctx, after) {
+function optionsGrid(host, d, ctx, after, wrong) {
   const box = host.querySelector('.opts');
   box.addEventListener('click', e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
     const i = +b.dataset.i;
     if (d.speak) say(d.options[i].label);
     const r = ctx.submit(i);
-    if (r.ok) { b.classList.add('ok'); squash(b); after && after(); } else { b.classList.add('bad'); b.disabled = true; wiggle(b); }
+    if (r.ok) { b.classList.add('ok'); squash(b); after && after(i); } else if (b.isConnected) { b.classList.add('bad'); b.disabled = true; wiggle(b); wrong && wrong(i); }
   });
   $$('.opt', host).forEach((b, i) => popIn(b, i * 70));
   return { hint(l, answer) { if (l < 2) return; const wrong = $$('.opt:not([disabled])', host).filter(b => +b.dataset.i !== answer); if (wrong.length > 1) { wrong[0].disabled = true; wrong[0].classList.add('dim'); } } };
 }
 const opts = d => `<div class="opts n${d.options.length}">${d.options.map((o, i) => `<button class="opt" data-i="${i}" aria-label="${esc(o.label)}">${o.html}</button>`).join('')}</div>`;
 
+// A sentence card: tap any word to hear it, or the speaker to hear the whole sentence read along.
+function liveCard(host) {
+  const q = host.querySelector('.qcard'); if (!q) return null;
+  const spans = wordSpans(q);
+  q.insertAdjacentHTML('beforeend', `<button class="qsay" aria-label="Read it to me">${ICON.speak}</button>`);
+  q.addEventListener('click', e => {
+    if (e.target.closest('.qsay')) { readAlong(wordSpans(q)); return; }
+    const w = e.target.closest('.raw'); if (w) { say(w.textContent.replace(/[^\w'’-]/g, ' ')); squash(w); }
+  });
+  return { q, spans };
+}
+// The chosen word drops into the gap: it stays when right, and bounces out when wrong.
+function fillGap(card, text, ok) {
+  const g = card && card.q.querySelector('.gap'); if (!g) return;
+  g.textContent = text; g.classList.remove('gok', 'gbad'); void g.offsetWidth; g.classList.add(ok ? 'gok' : 'gbad');
+  if (!ok) setTimeout(() => { if (g.classList.contains('gbad')) { g.textContent = '___'; g.classList.remove('gbad'); } }, 900);
+}
 export const choose = {
   render(host, act, ctx) {
     const d = act.data;
     host.innerHTML = `<div class="t-choose${d.letters ? ' letters' : ''}${d.words ? ' words' : ''}${d.pics ? ' pics' : ''}${d.long ? ' long' : ''}">${d.show ? `<div class="show">${d.show}</div>` : ''}${opts(d)}</div>`;
-    const g = optionsGrid(host, d, ctx);
+    const card = liveCard(host);
+    const g = optionsGrid(host, d, ctx, i => fillGap(card, d.options[i].label, true), i => fillGap(card, d.options[i].label, false));
     return { hint: l => g.hint(l, act.answer) };
   }
 };
@@ -67,7 +86,8 @@ export const story = {
     const words = st.text.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<button class="wd" data-w="${esc(w.replace(/[^A-Za-z'-]/g, ''))}">${esc(w)}</button>`).join('');
     host.innerHTML = `<div class="t-story"><article class="storycard"><div class="stop"><span class="pic">${st.pic}</span><h3>${esc(st.title)}</h3><button class="btn readme">${ICON.speak}<span>Read to me</span></button></div><p class="stext">${words}</p></article>${opts(d)}</div>`;
     host.querySelector('.stext').addEventListener('click', e => { const b = e.target.closest(".wd"); if (b && b.dataset.w) { say(b.dataset.w); squash(b); } });
-    host.querySelector('.readme').onclick = () => say(st.text);
+    host.querySelector('.readme').onclick = e => { const b = e.currentTarget; b.classList.add('on'); readAlong([...host.querySelectorAll('.stext .wd')], { onEnd: () => b.classList.remove('on') }); };
+    ctx.onCleanup(() => readAlong([]));
     const g = optionsGrid(host, d, ctx);
     return { hint: l => g.hint(l, act.answer) };
   }

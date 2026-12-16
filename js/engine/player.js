@@ -24,7 +24,7 @@ export async function playSkill(skill, content, { mount, onExit, mode: forced, l
   const root = h(`<section class="player">
     <header class="ptop"><button class="icon pclose" aria-label="${t('ui.close')}">${ICON.close}</button>
       <div class="pbar" role="progressbar" aria-label="Progress"><i></i></div>
-      ${mode === 'little' ? `<div class="pipmini">${PIP()}</div>` : ''}
+      <span class="streak" aria-live="polite" hidden>🔥<b>0</b></span>${mode !== 'adult' ? `<div class="pipmini">${PIP()}</div>` : ''}
       ${skill.intro && content.explainers[skill.intro] ? `<button class="btn plearn" aria-label="${t('ui.learn')}">📖<span>${t('ui.learn')}</span></button>` : ''}<button class="icon pspeak" aria-label="${t('ui.listen')}">${ICON.speak}</button></header>
     <div class="ptitle">${esc(tr(skill.title))}</div>
     <main class="stage"><div class="prompt"></div><div class="host"></div><div class="solution"></div></main>
@@ -48,6 +48,10 @@ export async function playSkill(skill, content, { mount, onExit, mode: forced, l
   const burst = () => { if (RM || mode === 'adult') return; const f = $('.fb'), r = f.getBoundingClientRect();
     for (let k = 0; k < 10; k++) { const s = h(`<i class="burst">${['★', '✦', '●'][k % 3]}</i>`); s.style.left = (r.left + 30 + Math.random() * Math.min(160, r.width)) + 'px'; s.style.top = (r.top + r.height / 2) + 'px'; s.style.color = ['#ffd23f', '#ff6b4a', '#4dabf7', '#5cc96b', '#9775fa'][k % 5]; document.body.append(s);
       const a = s.animate([{ transform: 'translate(0,0) scale(.6)', opacity: 1 }, { transform: `translate(${Math.random() * 120 - 60}px,${-50 - Math.random() * 80}px) scale(1.2)`, opacity: 0 }], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.3,1)' }); a.onfinish = () => s.remove(); setTimeout(() => s.remove(), 1200); } };
+  // Streak counter in the header, and a little "+5" that floats up on a right first try.
+  const showStreak = () => { const el = $('.streak'); el.hidden = streak < 2; el.querySelector('b').textContent = streak; if (streak >= 2) squash(el); };
+  const floatUp = txt => { if (RM) return; const f = $('.fb'), r = f.getBoundingClientRect(), s = h(`<i class="floatup">${txt}</i>`); s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = r.top + 'px'; document.body.append(s);
+    const a = s.animate([{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-70px)', opacity: 0 }], { duration: 1000, easing: 'ease-out' }); a.onfinish = () => s.remove(); setTimeout(() => s.remove(), 1300); };
   const progress = r => { $('.pbar i').style.width = (r * 100) + '%'; };
 
   // Intro explainer on first visit.
@@ -110,13 +114,14 @@ export async function playSkill(skill, content, { mount, onExit, mode: forced, l
             const steps = mode !== 'little' && act.solution ? act.solution.map(plainText).filter(Boolean) : [];
             const all = steps.join(' · '), why = all.length <= 90 ? all : (steps[steps.length - 1] || '');
             (/in a row/.test(msg) ? sfx.streak : sfx.chime)();
-            setPip('cheer', 1500); feedback(msg, 'ok', why.length <= 90 ? why : ''); burst();
+            setPip('cheer', 1500); feedback(msg, 'ok', why.length <= 90 ? why : ''); burst(); showStreak();
+            if (mode === 'explore' && firstTry) floatUp('+5 🪙');
             if (mode === 'little') say(msg.replace(/[🔥🚀]/g, ''));
             record(p, skill.id, firstTry); save();
             setTimeout(() => resolve(firstTry), mode === 'little' ? 1500 : 1000);
             return { ok: true };
           }
-          tries++; sfx.boing(); setPip('think', 1200);
+          tries++; streak = 0; showStreak(); sfx.boing(); setPip('think', 1200);
           if (tries === 1) { feedback(t('fb.try'), 'bad'); inst.hint?.(1); }
           else if (tries === 2) { feedback(act.hint || t('fb.hint'), 'hint'); inst.hint?.(2); if (mode === 'little' || mode === 'explore') say(act.hint); }
           else { settled = true; record(p, skill.id, false); save(); showSolution(act).then(() => resolve(false)); }
