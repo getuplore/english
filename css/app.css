@@ -878,3 +878,21 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 [data-mode=achieve] .t-ex .frame,[data-mode=adult] .t-ex .frame{padding:32px 28px}
 [data-mode=achieve] .t-ex .frame p,[data-mode=adult] .t-ex .frame p,.t-ex .lex p,.t-ex .lvs p,.t-ex .lrule{font-size:clamp(18px,2.4vw,21px);line-height:1.5}
 .t-ex .ltab{font-size:clamp(17px,2.2vw,20px)}.t-ex .ltab th,.t-ex .ltab td{padding:8px 14px}
+/* One idea per screen: a big focus sound and picture words to tap */
+.t-ex .lfocus{display:flex;flex-direction:column;align-items:center;gap:2px}
+.t-ex .lbig{font:800 clamp(56px,11vw,104px)/1 "Baloo 2",system-ui;color:var(--acc);letter-spacing:.04em}
+.t-ex .lhint{font-weight:800;font-size:clamp(18px,2.6vw,24px);color:var(--muted)}
+.t-ex .lwords{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.lword{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:110px;padding:10px 14px;border-radius:18px;background:var(--surface);border:3px solid var(--line);box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.lword .pic{font-size:clamp(44px,7vw,60px)}.lword .lw{font:700 clamp(26px,4vw,36px)/1.1 "Baloo 2",system-ui}
+.lword mark{padding:0;border-radius:4px}
+.lword.lsaid{border-color:var(--acc)}.lword.lsaid mark{animation:glowm .9s ease}
+@keyframes glowm{0%,100%{background:#ffd23f99}40%{background:#ff8a3d;color:#fff}}
+/* Classroom mode: bigger text, teacher sets the pace, notes for the teacher */
+.pclass[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.classmode .t-ex .frame{min-height:min(62vh,560px)}
+.classmode .t-ex .frame p{font-size:clamp(22px,3vw,30px)}
+.classmode .t-ex .lbig{font-size:clamp(80px,14vw,150px)}
+.classmode .lword .pic{font-size:clamp(60px,9vw,84px)}.classmode .lword .lw{font-size:clamp(32px,5vw,48px)}
+.exnotes{width:min(640px,100%);text-align:left;background:var(--surface);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow)}
+.exnotes summary{font-weight:800;cursor:pointer}.exnotes p,.exnotes li{font-size:16px;margin:4px 0}

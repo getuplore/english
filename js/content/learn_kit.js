@@ -4,7 +4,14 @@
 // F(html, say) is one teaching frame; T(html, right, wrong, why) is one question the learner tries before practice.
 import { shuffle } from '../core/ui.js';
 
-const plain = s => String(s).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+// Spoken text from a frame: highlights inside a word (r<mark>ai</mark>n) must not split it into pieces,
+// table cells and lines get short pauses, and symbols that sound odd aloud are left out.
+const plain = s => String(s)
+  .replace(/<thead>[\s\S]*?<\/thead>/g, '').replace(/_{3,}/g, ' blank ')
+  .replace(/<\/(td|th|li)>/g, ', ').replace(/<\/(p|tr|div|h\d)>|<br\s*\/?>/g, '. ')
+  .replace(/<[^>]*>/g, '')
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+  .replace(/[✓✗→·]/g, ' ').replace(/\s+([,.])/g, '$1').replace(/([,.]\s*){2,}/g, '. ').replace(/\s+/g, ' ').replace(/^[\s.,]+/, '').trim();
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export const F = (html, say) => ({ html, say: say || plain(html) });
@@ -25,3 +32,10 @@ export const table = rows => `<table class="ltab"><thead><tr>${rows[0].map(c => 
 export const chips = ws => `<div class="lchips">${ws.map(w => `<span>${w}</span>`).join('')}</div>`;
 export const p = s => `<p>${s}</p>`;
 export const L = (title, ...frames) => () => ({ title, frames });
+
+// ---- One idea per screen, for young learners and classrooms ----
+// A word card: picture + word with the letters to notice marked. Tap it to hear the word.
+// w is written with the focus letters in [brackets], e.g. 'n[igh]t'.
+export const word = (w, pic) => { const plainW = w.replace(/[[\]]/g, ''); return `<button class="lword" data-say="${plainW}"><span class="pic">${pic}</span><span class="lw">${w.replace(/\[([^\]]+)\]/g, '<mark>$1</mark>')}</span></button>`; };
+// A big focus sound with its picture words.
+export const focus = (letters, hint, words) => `<div class="lfocus"><span class="lbig">${letters}</span>${hint ? `<span class="lhint">${hint}</span>` : ''}</div><div class="lwords">${words.map(([w, pic]) => word(w, pic)).join('')}</div>`;

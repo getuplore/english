@@ -1,14 +1,9 @@
 // "Learn first" explainers for the Explorers lessons (Grades 2–8): spelling, grammar, vocabulary, reading and sentences.
 // Keyed by lesson id. Each one teaches the idea, shows examples, and ends with one question to try.
-import { F, T, L, rule, ex, vs, table, chips, p } from './learn_kit.js';
+import { F, T, L, rule, ex, vs, table, chips, p, focus } from './learn_kit.js';
 
 export const LEARN_EX = {
   // ---------- Spelling ----------
-  'en-sp-teams1': L('Vowel teams: ai, ay, ee, ea, oa, ow',
-    F(`${p('Sometimes <b>two letters work as a team</b> to make one sound.')}${ex('🌧️ r<mark>ai</mark>n: <b>a</b> and <b>i</b> together say "ay"', '🌳 tr<mark>ee</mark>: <b>e</b> and <b>e</b> together say "ee"', '⛵ b<mark>oa</mark>t: <b>o</b> and <b>a</b> together say "oh"')}`, 'Sometimes two letters work as a team to make one sound. In rain, a and i say ay. In tree, e and e say ee. In boat, o and a say oh.'),
-    F(table([['Sound', 'Team', 'Examples'], ['"ay"', 'ai · ay', 'r<mark>ai</mark>n, pl<mark>ay</mark>'], ['"ee"', 'ee · ea', 'tr<mark>ee</mark>, b<mark>ea</mark>ch'], ['"oh"', 'oa · ow', 'b<mark>oa</mark>t, sn<mark>ow</mark>']]), 'Each sound can be spelt two ways. Ay, as in rain and play. Ee, as in tree and beach. Oh, as in boat and snow.'),
-    F(`${rule('<b>ay</b> and <b>ow</b> usually come at the <b>end</b> of a word. <b>ai</b> and <b>oa</b> come in the <b>middle</b>.')}${ex('d<mark>ay</mark>, pl<mark>ay</mark>, sn<mark>ow</mark> (end)', 'tr<mark>ai</mark>n, c<mark>oa</mark>t, s<mark>oa</mark>p (middle)')}`),
-    T(p('Which spelling is right? It is a sunny ___.'), 'day', ['dai', 'dae'], 'ay goes at the end: day.')),
   'en-sp-spot1': L('Checking spellings',
     F(`${p('To check a spelling, <b>say the word slowly</b> and listen for each sound.')}${ex('r · <mark>ai</mark> · n → rain', 'fr · <mark>ie</mark> · n · d → friend (a tricky one!)')}`),
     F(`${p('Then <b>look</b> at it: does it look right? Cover it, write it, and check.')}${rule('Look → Say → Cover → Write → Check')}${chips(['friend', 'said', 'because', 'night'])}`),
@@ -17,10 +12,30 @@ export const LEARN_EX = {
     F(`${p('A <b>plural</b> means more than one. Most words just add <b>-s</b>.')}${ex('one dog → two dog<mark>s</mark>', 'one book → three book<mark>s</mark>')}`),
     F(`${rule('Words ending in <b>s, x, z, sh, ch</b> add <b>-es</b>. You can hear the extra sound: box-<b>es</b>.')}${ex('bus → bus<mark>es</mark>', 'fox → fox<mark>es</mark>', 'dish → dish<mark>es</mark>', 'watch → watch<mark>es</mark>')}`),
     T(p('One brush, two ___'), 'brushes', ['brushs', 'brushies'], 'brush ends in sh, so add -es.')),
-  'en-sp-teams2': L('More vowel teams: igh, oo, ar, or, ou, ir',
-    F(table([['Sound', 'Team', 'Examples'], ['"eye"', 'igh', 'n<mark>igh</mark>t, l<mark>igh</mark>t'], ['oo', 'oo', 'sp<mark>oo</mark>n, b<mark>oo</mark>k'], ['ar', 'ar', 'st<mark>ar</mark>, f<mark>ar</mark>m'], ['or', 'or', 'f<mark>or</mark>k, h<mark>or</mark>se'], ['ow', 'ou · ow', 'h<mark>ou</mark>se, c<mark>ow</mark>'], ['er', 'ir · ur', 'b<mark>ir</mark>d, t<mark>ur</mark>n']])),
-    F(`${p('<b>igh</b> is three letters making one sound. Listen: n-<mark>igh</mark>-t.')}${ex('h<mark>igh</mark>, br<mark>igh</mark>t, fr<mark>igh</mark>t')}`),
-    T(p('Which spelling is right? Switch on the ___.'), 'light', ['lite', 'liet'], 'l-igh-t.')),
+  // One team per screen: the letters, a picture word to tap and hear, then a try. Notes are for the teacher (classroom mode).
+  'en-sp-teams2': () => ({ title: 'More vowel teams',
+    notes: { aim: 'Read and spell words with igh, oo, ar, or, ou/ow and ir/ur.', words: 'vowel team: two or three letters that make one sound',
+      ask: ['Point to the letters that work together. How many letters? How many sounds?', 'Can you think of another word with this sound?', 'Write the word in the air with your finger.'] },
+    frames: [
+      F(`${p('Sometimes <b>letters team up</b> to make <b>one sound</b>.')}${focus('i + g + h', '3 letters, 1 sound', [['n[igh]t', '🌙']])}`, 'Sometimes letters team up to make one sound. I, g and h work together. Listen: night.'),
+      F(focus('igh', 'says "eye"', [['n[igh]t', '🌙'], ['l[igh]t', '💡'], ['h[igh]', '🪁']]), 'i, g, h says eye. Night. Light. High. Tap a picture to hear it.'),
+      F(focus('oo', 'says "oo"', [['sp[oo]n', '🥄'], ['m[oo]n', '🌕'], ['b[oo]k', '📕']]), 'o, o says oo. Spoon. Moon. Book.'),
+      F(focus('ar', 'says "ar"', [['st[ar]', '⭐'], ['c[ar]', '🚗'], ['f[ar]m', '🚜']]), 'a, r says ar. Star. Car. Farm.'),
+      F(focus('or', 'says "or"', [['f[or]k', '🍴'], ['h[or]se', '🐴'], ['c[or]n', '🌽']]), 'o, r says or. Fork. Horse. Corn.'),
+      F(focus('ou · ow', 'say "ow"', [['h[ou]se', '🏠'], ['m[ou]se', '🐭'], ['c[ow]', '🐄']]), 'o, u and o, w both say ow. House. Mouse. Cow.'),
+      F(focus('ir · ur', 'say "er"', [['b[ir]d', '🐦'], ['g[ir]l', '👧'], ['t[ur]tle', '🐢']]), 'i, r and u, r both say er. Bird. Girl. Turtle.'),
+      T(`${p('Which word has the <b>"eye"</b> sound?')}${focus('', '', [['', '💡']])}`, 'light', ['lite', 'lyt'], 'l-igh-t, light.')
+    ] }),
+  'en-sp-teams1': () => ({ title: 'Vowel teams',
+    notes: { aim: 'Read and spell words with ai, ay, ee, ea, oa and ow.', words: 'vowel team: two letters that make one sound',
+      ask: ['Which two letters are working together?', 'ay and ow usually come at the end of a word. Can you find one?', 'Say the word slowly. How many sounds can you hear?'] },
+    frames: [
+      F(`${p('Sometimes <b>two letters team up</b> to make <b>one sound</b>.')}${focus('a + i', '2 letters, 1 sound', [['r[ai]n', '🌧️']])}`, 'Sometimes two letters team up to make one sound. A and i work together. Listen: rain.'),
+      F(focus('ai · ay', 'say "ay"', [['r[ai]n', '🌧️'], ['sn[ai]l', '🐌'], ['pl[ay]', '🛝']]), 'a, i and a, y both say ay. Rain. Snail. Play. A, y comes at the end of a word.'),
+      F(focus('ee · ea', 'say "ee"', [['tr[ee]', '🌳'], ['sh[ee]p', '🐑'], ['b[ea]ch', '🏖️']]), 'e, e and e, a both say ee. Tree. Sheep. Beach.'),
+      F(focus('oa · ow', 'say "oh"', [['b[oa]t', '⛵'], ['c[oa]t', '🧥'], ['sn[ow]', '❄️']]), 'o, a and o, w both say oh. Boat. Coat. Snow. O, w comes at the end of a word.'),
+      T(`${p('It is a sunny ___.')}`, 'day', ['dai', 'dae'], 'ay goes at the end: day.')
+    ] }),
   'en-sp-homo1': L('Sound-alike words',
     F(`${p('<b>Homophones</b> sound the same but have different spellings and meanings.')}${table([['Word', 'Meaning', 'Example'], ['to', 'towards', 'I went <mark>to</mark> school.'], ['two', 'the number 2', 'I have <mark>two</mark> cats.'], ['too', 'also, or very', 'Me <mark>too</mark>! It is <mark>too</mark> hot.']])}`),
     F(`${table([['Word', 'Meaning', 'Example'], ['their', 'belongs to them', '<mark>their</mark> coats'], ['there', 'a place', 'over <mark>there</mark>'], ["they're", 'they are', "<mark>they're</mark> late"]])}${rule("Tip: if you can say <b>they are</b>, write <b>they're</b>.")}`),

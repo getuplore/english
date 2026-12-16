@@ -25,6 +25,7 @@ export async function playSkill(skill, content, { mount, onExit, mode: forced, l
     <header class="ptop"><button class="icon pclose" aria-label="${t('ui.close')}">${ICON.close}</button>
       <div class="pbar" role="progressbar" aria-label="Progress"><i></i></div>
       <span class="streak" aria-live="polite" hidden>🔥<b>0</b></span>${mode !== 'adult' ? `<div class="pipmini">${PIP()}</div>` : ''}
+      <button class="btn pclass" aria-pressed="${document.documentElement.classList.contains('classmode')}" title="Classroom mode: you set the pace">👩‍🏫<span>Class</span></button>
       ${skill.intro && content.explainers[skill.intro] ? `<button class="btn plearn" aria-label="${t('ui.learn')}">📖<span>${t('ui.learn')}</span></button>` : ''}<button class="icon pspeak" aria-label="${t('ui.listen')}">${ICON.speak}</button></header>
     <div class="ptitle">${esc(tr(skill.title))}</div>
     <main class="stage"><div class="prompt"></div><div class="host"></div><div class="solution"></div></main>
@@ -37,6 +38,9 @@ export async function playSkill(skill, content, { mount, onExit, mode: forced, l
   // A running test can ask before it is closed (its answers would be lost).
   let guard = null;
   $('.pclose').onclick = () => { if (guard && guard(exit)) return; exit(); };
+  // Classroom mode on or off (kept on this device); the lesson restarts from its explanation.
+  $('.pclass').onclick = () => { const on = !document.documentElement.classList.contains('classmode'); try { localStorage.setItem('uplore.english.class', on ? '1' : ''); } catch (e) {} document.documentElement.classList.toggle('classmode', on);
+    if (exited) return; exited = true; runCleanups(); hush(); playSkill(skill, content, { mount, onExit, mode: forced, learn: true }); };
   // Watch the lesson again: restart with the explainer.
   if ($('.plearn')) $('.plearn').onclick = () => { if (exited) return; exited = true; runCleanups(); hush(); playSkill(skill, content, { mount, onExit, mode: forced, learn: true }); };
   const pip = $('.pipmini svg');
@@ -98,7 +102,7 @@ export async function playSkill(skill, content, { mount, onExit, mode: forced, l
         say(`${c.textContent} ${act.say || ''}`.trim());
       };
       $('.pspeak').onclick = () => { if (!voiceOn()) toast('Voice is turned off. Turn it on in Grown-ups on the Uplore home page.'); speakIt(); };
-      if (mode === 'little' || mode === 'explore') setTimeout(() => { if (!settled && !exited) speakIt(); }, 300);
+      if ((mode === 'little' || mode === 'explore') && !document.documentElement.classList.contains('classmode')) setTimeout(() => { if (!settled && !exited) speakIt(); }, 300);
       const T = TEMPLATES[act.template];
       const ctx = {
         mode, t, say, sfx, onCleanup: f => cleanups.push(f),
