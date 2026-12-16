@@ -6,11 +6,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const textOpt = x => ({ html: `<span class="word">${esc(x)}</span>`, label: x });
 const placeAnswer = (right, wrong) => { const opts = shuffle([right, ...wrong]); return { options: opts, answer: opts.indexOf(right) }; };
 const gap = s => esc(s).replace('___', '<span class="gap">___</span>');
-const choice = (prompt, show, right, wrong, { hint, solution, say, long } = {}) => {
+export const choice = (prompt, show, right, wrong, { hint, solution, say, long } = {}) => {
   const { options, answer } = placeAnswer(right, wrong);
   return { template: 'choose', prompt, say, answer, data: { show, options: options.map(textOpt), words: true, long: long ?? options.some(o => o.length > 14) }, hint, solution: solution || [`The answer is <b>${esc(right)}</b>.`] };
 };
-const card = html => `<div class="qcard">${html}</div>`;
+export const card = html => `<div class="qcard">${html}</div>`;
 
 // Spell the word you hear (letter tiles), with a sentence for meaning.
 function spellIt({ set }) {

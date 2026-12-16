@@ -90,6 +90,14 @@ def open_skill(p, name):
       if (!b) return false; b.closest('details').open = true; b.click(); return true; }""", name)
     assert ok, 'lesson not found: ' + name
 
+def skip_learn(p, sel):
+    """Wait for the activity; if the "Learn first" explainer comes first, skip it. Returns whether it was shown."""
+    p.wait_for_selector(f'{sel}, .t-ex', timeout=6000)
+    shown = p.is_visible('.t-ex')
+    if shown: p.click('.exskip')
+    p.wait_for_selector(sel, timeout=6000)
+    return shown
+
 def answer_item(p):
     """Answer the current activity correctly using the lesson's own data (#debug exposes it)."""
     a = p.evaluate("window.__act && { t: window.__act.template, a: window.__act.answer, tiles: (window.__act.data || {}).tiles || null }")
@@ -251,8 +259,19 @@ def run(size):
         p.evaluate("location.hash = 'debug'")
         for track, name, sel in (('grammar', 'Verbs', '.t-tapword .tapw, .t-esort .echip'), ('sentences', 'Build a sentence', '.t-order .ot'), ('spelling', 'Spell: ai, ay', '.t-spell .ssent'), ('comp', 'Read: Honey bees', '.t-story .storycard'), ('grammar', 'Speech marks', '.t-choose.long .opt')):
             p.click(f'.tab[data-t="{track}"]'); open_skill(p, name); p.wait_for_selector('.player')
-            if p.is_visible('.t-ex'): p.click('.exskip')
-            p.wait_for_selector(sel, timeout=6000)
+            if name == 'Verbs':
+                # Every Grades 2–8 lesson now teaches first: a rule, examples, and a question to try.
+                p.wait_for_selector('.t-ex .frame')
+                first = p.inner_text('.t-ex .frame')
+                for _ in range(4):
+                    if p.is_visible('.extry'): break
+                    p.click('.exnext'); p.wait_for_timeout(450)
+                tried = p.is_visible('.extry') and p.locator('.exnext').is_disabled()
+                if tried: p.locator('.exopt').nth(p.evaluate("[...document.querySelectorAll('.exopt')].findIndex(b => b.textContent.trim() === 'laughed')")).click()
+                check(tag + 'Explorer Verbs: Learn first explains, then a try-it question unlocks practice', 'verb' in first.lower() and tried and p.locator('.exnext').is_enabled() and 'Yes' in p.inner_text('.exfb'))
+                p.click('.exnext'); p.wait_for_selector(sel, timeout=6000)
+            else:
+                skip_learn(p, sel)
             ov = p.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
             before = p.evaluate("JSON.stringify(window.__act.data)"); answer_item(p)
             p.wait_for_function("(b) => JSON.stringify(window.__act.data) !== b || document.querySelector('.results')", arg=before, timeout=8000)
@@ -260,14 +279,14 @@ def run(size):
             p.click('.pclose'); p.wait_for_selector('.home.en'); p.wait_for_timeout(1600)
         # Hands-on activities: sort, match pairs, spot and fix, punctuate.
         for track, name, sel in (('comp', 'Fact or opinion?', '.t-esort .echip'), ('vocab', 'Compound words', '.t-pairs .pw'), ('grammar', 'Find and fix', '.t-fix .tapw'), ('grammar', 'Commas in lists', '.t-punct .pgap')):
-            p.click(f'.tab[data-t="{track}"]'); open_skill(p, name); p.wait_for_selector('.player'); p.wait_for_selector(sel, timeout=6000)
+            p.click(f'.tab[data-t="{track}"]'); open_skill(p, name); p.wait_for_selector('.player'); skip_learn(p, sel)
             ov = p.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
             before = p.evaluate("JSON.stringify(window.__act.data)"); answer_item(p)
             p.wait_for_function("(b) => document.querySelector('.results') || JSON.stringify(window.__act.data) !== b", arg=before, timeout=8000)
             check(tag + f'hands-on {name}: fits the screen and completes', not ov)
             p.click('.pclose'); p.wait_for_selector('.home.en'); p.wait_for_timeout(1600)
         # Dragging a word into a box works too (not only tapping), and a wrong box sends it back.
-        p.click('.tab[data-t="comp"]'); open_skill(p, 'Fact or opinion?'); p.wait_for_selector('.t-esort .echip')
+        p.click('.tab[data-t="comp"]'); open_skill(p, 'Fact or opinion?'); skip_learn(p, '.t-esort .echip')
         d = p.evaluate("window.__act.data"); w0 = d['words'][0]; right = d['boxes'].index(w0['b']); wrong = 1 - right
         def drag_to(k):
             c = p.locator('.echip[data-i="0"]').bounding_box(); b = p.locator('.sbox').nth(k).bounding_box()
@@ -280,7 +299,7 @@ def run(size):
         p.click('.pclose'); p.wait_for_selector('.home.en'); p.wait_for_timeout(1600)
 
         # A whole lesson to the end: coins for Explorers, progress backed up.
-        p.click('.tab[data-t="grammar"]'); open_skill(p, 'Nouns'); p.wait_for_selector('.t-tapword, .t-esort')
+        p.click('.tab[data-t="grammar"]'); open_skill(p, 'Nouns'); skip_learn(p, '.t-tapword, .t-esort')
         for _ in range(10):
             if p.is_visible('.results'): break
             before = p.evaluate("JSON.stringify(window.__act.data)"); answer_item(p)
@@ -299,6 +318,31 @@ def run(size):
         p.goto(BASE + 'admin/'); p.wait_for_selector('.panel .kpis'); p.click('.tabs button[data-s="english"]'); p.wait_for_selector('.panel h2:has-text("English")'); p.wait_for_selector('.panel .kpis')
         adm = p.inner_text('#main')
         check(tag + 'Admin: English tab shows English figures and lesson names', 'USA' in adm and 'Sounds: s a t p' in adm and p.locator('.tabs button[disabled]').count() == 2)
+
+        # 11. Adults (the owner is 30): Workplace English first, adult lessons up next, teach-first, and a practice test.
+        p.goto(BASE + 'english/'); p.wait_for_selector('.home.en .htop')
+        check(tag + 'Adult: Workplace English tab first', p.evaluate("document.documentElement.dataset.mode") == 'adult' and p.inner_text('.tabs .tab >> nth=0') == 'Workplace English')
+        check(tag + 'Adult: Up next is an Adults lesson', 'Adult' in p.inner_text('.upnext'))
+        check(tag + 'Adult: no "being built" note', p.locator('.enmore').count() == 0)
+        tabs = p.inner_text('.tabs')
+        check(tag + 'Adult: Writing, Literature and Practice tests tabs', all(x in tabs for x in ('Writing', 'Literature', 'Practice tests')))
+        p.evaluate("location.hash = 'debug'")
+        open_skill(p, 'Clear English for global teams'); p.wait_for_selector('.t-ex .frame')
+        check(tag + 'Adult lesson: Learn first shows a table of phrases', p.locator('.t-ex .ltab').count() == 1 and 'do the needful' in p.inner_text('.t-ex .frame'))
+        p.click('.exskip'); p.wait_for_selector('.t-choose .opt')
+        ov = p.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+        before = p.evaluate("JSON.stringify(window.__act.data)"); answer_item(p)
+        p.wait_for_function("(b) => JSON.stringify(window.__act.data) !== b || document.querySelector('.results')", arg=before, timeout=8000)
+        check(tag + 'Adult lesson: fits the screen, right answer accepted', not ov)
+        p.click('.pclose'); p.wait_for_selector('.home.en'); p.wait_for_timeout(1600)
+        p.click('.tab[data-t="exam"]'); open_skill(p, 'Workplace English check'); skip_learn(p, '.t-choose .opt, .t-story .storycard, .t-spell, .t-pairs .pw, .t-esort .echip')
+        for _ in range(3):
+            before = p.evaluate("JSON.stringify(window.__act.data)"); answer_item(p)
+            p.wait_for_function("(b) => JSON.stringify(window.__act.data) !== b || document.querySelector('.results')", arg=before, timeout=8000)
+        check(tag + 'Practice test: 20 questions, answers accepted', p.locator('.pbar i').evaluate("e => e.style.width") == '15%')
+        p.click('.pclose'); p.wait_for_selector('.home.en')
+        p.click('.tab[data-t="grammar"]'); p.wait_for_timeout(300)
+        check(tag + 'Grammar tab runs up to Grades 9–12 and Adults', all(x in p.inner_text('.home.en') for x in ('Grade 12', 'Adults')))
 
         check(tag + 'no script errors', not errors)
         if errors: print(errors[:5])
