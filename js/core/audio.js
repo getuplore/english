@@ -56,7 +56,7 @@ function voiceFor(l) {
   return chosen;
 }
 // Speed and pitch suit the age group: slower and brighter for little ones, natural for teens and adults.
-const TUNE = { little: [.88, 1.15], explore: [.95, 1.06], achieve: [1, 1], adult: [1.02, 1] };
+const TUNE = { little: [.86, 1.12], explore: [.9, 1.05], achieve: [.94, 1], adult: [.96, 1] };
 const talking = on => { try { document.documentElement.classList.toggle('talking', on); } catch (e) {} };
 // say(text) speaks; opts.onWord(charIndex) follows along word by word where the device reports it; opts.onEnd() when done.
 export function say(text, queue = false, opts = {}) {
@@ -70,9 +70,15 @@ export function say(text, queue = false, opts = {}) {
     u.onboundary = e => { if (opts.onWord && (e.name === 'word' || e.name === undefined)) opts.onWord(e.charIndex); };
     u.onend = u.onerror = () => { talking(false); opts.onEnd && opts.onEnd(); };
     // Safari drops speech that starts right after cancel(), so give it a moment when something is still talking.
-    if (!queue && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(u), 120); }
-    else speechSynthesis.speak(u);
+    // Chrome can get stuck paused or silently drop an utterance: resume first, and try once more if nothing starts.
+    let started = false; const start0 = u.onstart; u.onstart = () => { started = true; start0(); };
+    const go = () => { try { speechSynthesis.resume(); } catch (e) {} speechSynthesis.speak(u); };
+    if (!queue && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); setTimeout(go, 120); }
+    else go();
+    if (!queue) setTimeout(() => { if (!started && !speechSynthesis.speaking) { try { speechSynthesis.cancel(); } catch (e) {} setTimeout(go, 80); } }, 1500);
   } catch (e) { opts.onEnd && opts.onEnd(); }
 }
+// Whether spoken words can play at all (the voice can be turned off in Grown-ups on Uplore).
+export const voiceOn = () => !!settings().voice && 'speechSynthesis' in window;
 export const speechRate = () => (TUNE[document.documentElement.dataset.mode] || TUNE.explore)[0];
 export function hush() { try { speechSynthesis.cancel(); } catch (e) {} talking(false); }

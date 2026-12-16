@@ -202,6 +202,8 @@
 .nogap .t-ex .lchips>*{margin:calc(8px / 2)}
 .nogap .exhead>*{margin:calc(10px / 2)}
 .nogap .streak>*{margin:calc(2px / 2)}
+.noclamp [data-mode=achieve] .t-ex .frame p,.noclamp [data-mode=adult] .t-ex .frame p,.noclamp .t-ex .lex p,.noclamp .t-ex .lvs p,.noclamp .t-ex .lrule{font-size:21px}
+.noclamp .t-ex .ltab{font-size:20px}
 .noar .obj{height:calc(clamp(56px,10vw,86px) * 1 / 1)}
 .noar.noclamp .obj{height:calc(86px * 1 / 1)}
 .noar .sil{height:calc(clamp(130px,30vmin,230px) * 1 / 1)}

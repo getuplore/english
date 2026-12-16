@@ -1,7 +1,7 @@
 // Lesson player: runs a skill's activities, applies the hint ladder, records mastery, shows results.
-import { h, esc, wait, squash, popIn, RM } from '../core/ui.js';
+import { h, esc, wait, squash, popIn, RM, toast } from '../core/ui.js';
 import { t, tr } from '../core/i18n.js';
-import { sfx, say, hush } from '../core/audio.js';
+import { sfx, say, hush, voiceOn } from '../core/audio.js';
 import { ICON, PIP, sticker } from '../core/art.js';
 import { record, pct } from '../core/mastery.js';
 import { profile, effectiveMode, save } from '../core/store.js';
@@ -97,7 +97,7 @@ export async function playSkill(skill, content, { mount, onExit, mode: forced, l
         const c = promptEl.cloneNode(true); if (act.say) c.querySelectorAll('.expr').forEach(e => e.remove());
         say(`${c.textContent} ${act.say || ''}`.trim());
       };
-      $('.pspeak').onclick = speakIt;
+      $('.pspeak').onclick = () => { if (!voiceOn()) toast('Voice is turned off. Turn it on in Grown-ups on the Uplore home page.'); speakIt(); };
       if (mode === 'little' || mode === 'explore') setTimeout(() => { if (!settled && !exited) speakIt(); }, 300);
       const T = TEMPLATES[act.template];
       const ctx = {

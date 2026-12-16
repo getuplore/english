@@ -1,10 +1,11 @@
 // Animated "Learn first" introduction: frames with a picture, spoken words, and an optional try-it question.
 // Each frame builds up piece by piece while Pip explains it, so the learner watches the idea come together.
-import { esc, squash, wiggle, popIn, RM } from '../../core/ui.js';
+import { esc, squash, wiggle, popIn, RM, toast } from '../../core/ui.js';
 import { t } from '../../core/i18n.js';
-import { sfx, say, speechRate } from '../../core/audio.js';
+import { sfx, say, speechRate, voiceOn } from '../../core/audio.js';
 import { ICON, PIP } from '../../core/art.js';
 
+const VOICE_OFF = 'Voice is turned off. Turn it on in Grown-ups on the Uplore home page.';
 // The pieces of a frame that appear one after another: lines, table rows, word chips, examples.
 function beatsOf(fr) {
   const out = [];
@@ -74,7 +75,7 @@ export function explainer(host, ex) {
     const finish = () => { clear(); resolve(); };
     host.querySelector('.exnext').onclick = () => { sfx.tap(); if (i < ex.frames.length - 1) { i++; show(); } else finish(); };
     host.querySelector('.exback').onclick = () => { if (i > 0) { i--; show(); } };
-    host.querySelector('.exsay').onclick = () => { revealAll(); say(ex.frames[i].say); };
+    host.querySelector('.exsay').onclick = () => { revealAll(); if (!voiceOn()) toast(VOICE_OFF); say(ex.frames[i].say); };
     host.querySelector('.exskip').onclick = finish;
     show();
   });

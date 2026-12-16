@@ -5,7 +5,8 @@ import { F, T, L, rule, ex, vs, table, chips, p } from './learn_kit.js';
 export const LEARN_EX = {
   // ---------- Spelling ----------
   'en-sp-teams1': L('Vowel teams: ai, ay, ee, ea, oa, ow',
-    F(`${p('Sometimes <b>two letters work as a team</b> to make one sound.')}${table([['Sound', 'Team', 'Examples'], ['long a', 'ai · ay', 'r<mark>ai</mark>n, pl<mark>ay</mark>'], ['long e', 'ee · ea', 'tr<mark>ee</mark>, b<mark>ea</mark>ch'], ['long o', 'oa · ow', 'b<mark>oa</mark>t, sn<mark>ow</mark>']])}`),
+    F(`${p('Sometimes <b>two letters work as a team</b> to make one sound.')}${ex('🌧️ r<mark>ai</mark>n: <b>a</b> and <b>i</b> together say "ay"', '🌳 tr<mark>ee</mark>: <b>e</b> and <b>e</b> together say "ee"', '⛵ b<mark>oa</mark>t: <b>o</b> and <b>a</b> together say "oh"')}`, 'Sometimes two letters work as a team to make one sound. In rain, a and i say ay. In tree, e and e say ee. In boat, o and a say oh.'),
+    F(table([['Sound', 'Team', 'Examples'], ['"ay"', 'ai · ay', 'r<mark>ai</mark>n, pl<mark>ay</mark>'], ['"ee"', 'ee · ea', 'tr<mark>ee</mark>, b<mark>ea</mark>ch'], ['"oh"', 'oa · ow', 'b<mark>oa</mark>t, sn<mark>ow</mark>']]), 'Each sound can be spelt two ways. Ay, as in rain and play. Ee, as in tree and beach. Oh, as in boat and snow.'),
     F(`${rule('<b>ay</b> and <b>ow</b> usually come at the <b>end</b> of a word. <b>ai</b> and <b>oa</b> come in the <b>middle</b>.')}${ex('d<mark>ay</mark>, pl<mark>ay</mark>, sn<mark>ow</mark> (end)', 'tr<mark>ai</mark>n, c<mark>oa</mark>t, s<mark>oa</mark>p (middle)')}`),
     T(p('Which spelling is right? It is a sunny ___.'), 'day', ['dai', 'dae'], 'ay goes at the end: day.')),
   'en-sp-spot1': L('Checking spellings',
@@ -17,7 +18,7 @@ export const LEARN_EX = {
     F(`${rule('Words ending in <b>s, x, z, sh, ch</b> add <b>-es</b>. You can hear the extra sound: box-<b>es</b>.')}${ex('bus → bus<mark>es</mark>', 'fox → fox<mark>es</mark>', 'dish → dish<mark>es</mark>', 'watch → watch<mark>es</mark>')}`),
     T(p('One brush, two ___'), 'brushes', ['brushs', 'brushies'], 'brush ends in sh, so add -es.')),
   'en-sp-teams2': L('More vowel teams: igh, oo, ar, or, ou, ir',
-    F(table([['Sound', 'Team', 'Examples'], ['long i', 'igh', 'n<mark>igh</mark>t, l<mark>igh</mark>t'], ['oo', 'oo', 'sp<mark>oo</mark>n, b<mark>oo</mark>k'], ['ar', 'ar', 'st<mark>ar</mark>, f<mark>ar</mark>m'], ['or', 'or', 'f<mark>or</mark>k, h<mark>or</mark>se'], ['ow', 'ou · ow', 'h<mark>ou</mark>se, c<mark>ow</mark>'], ['er', 'ir · ur', 'b<mark>ir</mark>d, t<mark>ur</mark>n']])),
+    F(table([['Sound', 'Team', 'Examples'], ['"eye"', 'igh', 'n<mark>igh</mark>t, l<mark>igh</mark>t'], ['oo', 'oo', 'sp<mark>oo</mark>n, b<mark>oo</mark>k'], ['ar', 'ar', 'st<mark>ar</mark>, f<mark>ar</mark>m'], ['or', 'or', 'f<mark>or</mark>k, h<mark>or</mark>se'], ['ow', 'ou · ow', 'h<mark>ou</mark>se, c<mark>ow</mark>'], ['er', 'ir · ur', 'b<mark>ir</mark>d, t<mark>ur</mark>n']])),
     F(`${p('<b>igh</b> is three letters making one sound. Listen: n-<mark>igh</mark>-t.')}${ex('h<mark>igh</mark>, br<mark>igh</mark>t, fr<mark>igh</mark>t')}`),
     T(p('Which spelling is right? Switch on the ___.'), 'light', ['lite', 'liet'], 'l-igh-t.')),
   'en-sp-homo1': L('Sound-alike words',

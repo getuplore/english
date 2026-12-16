@@ -855,7 +855,7 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .t-ex .beat.in{opacity:1;transform:none}
 .t-ex tr.beat{transform:none}
 @keyframes hl{from{background-size:0 100%}to{background-size:100% 100%}}
-.t-ex mark{background:linear-gradient(#ffd23f99,#ffd23f99) no-repeat;background-size:100% 100%}
+.t-ex mark{background:linear-gradient(#ffd23f99,#ffd23f99) no-repeat;background-size:100% 100%;padding:0 1px;border-radius:3px}
 .t-ex .beat mark{background-size:0 100%}.t-ex .beat.in mark{animation:hl .7s .25s ease-out forwards}
 .t-ex .frame{cursor:default}
 .raw{border-radius:6px;cursor:pointer;transition:background .15s}
@@ -874,3 +874,7 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .readme.on{background:var(--acc);color:var(--acc-ink)}
 @media (prefers-reduced-motion:reduce){.t-ex .beat{opacity:1;transform:none}.talking .pip .mouth{animation:none}}
 [data-mode=achieve] .pipmini{width:44px}
+/* Bigger, easier-to-read explainers for teens and adults */
+[data-mode=achieve] .t-ex .frame,[data-mode=adult] .t-ex .frame{padding:32px 28px}
+[data-mode=achieve] .t-ex .frame p,[data-mode=adult] .t-ex .frame p,.t-ex .lex p,.t-ex .lvs p,.t-ex .lrule{font-size:clamp(18px,2.4vw,21px);line-height:1.5}
+.t-ex .ltab{font-size:clamp(17px,2.2vw,20px)}.t-ex .ltab th,.t-ex .ltab td{padding:8px 14px}
