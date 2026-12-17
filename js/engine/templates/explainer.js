@@ -53,8 +53,14 @@ export function explainer(host, ex) {
     const revealAll = () => { clear(); fr.querySelectorAll('.beat').forEach(b => b.classList.add('in')); };
     // Tap a picture word to hear it; its team letters light up.
     fr.addEventListener('click', e => {
+      // Tap a picture word: hear the team's sound first (its letters glow), then the whole word.
       const w = e.target.closest('.lword');
-      if (w) { w.classList.remove('lsaid'); void w.offsetWidth; w.classList.add('lsaid'); squash(w); if (w.dataset.say) say(w.dataset.say); return; }
+      if (w) { w.classList.remove('lsaid', 'lsound'); void w.offsetWidth; squash(w);
+        const word = () => { w.classList.remove('lsound'); w.classList.add('lsaid'); if (w.dataset.say) say(w.dataset.say, true); };
+        if (w.dataset.sound) { w.classList.add('lsound'); say(w.dataset.sound, false, { onEnd: () => setTimeout(word, 250) }); } else word();
+        return; }
+      const big = e.target.closest('.lbig');
+      if (big && big.dataset.sound) { squash(big); say(big.dataset.sound); return; }
       if (!classMode && !e.target.closest('.exopt')) revealAll();
     });
     // In classroom mode, Next shows the next piece first, then the next screen.

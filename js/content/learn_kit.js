@@ -36,6 +36,8 @@ export const L = (title, ...frames) => () => ({ title, frames });
 // ---- One idea per screen, for young learners and classrooms ----
 // A word card: picture + word with the letters to notice marked. Tap it to hear the word.
 // w is written with the focus letters in [brackets], e.g. 'n[igh]t'.
-export const word = (w, pic) => { const plainW = w.replace(/[[\]]/g, ''); return `<button class="lword" data-say="${plainW}"><span class="pic">${pic}</span><span class="lw">${w.replace(/\[([^\]]+)\]/g, '<mark>$1</mark>')}</span></button>`; };
+// sound (optional) is how to say the team on its own, e.g. 'eye' for igh: tapping says the sound first, then the word.
+export const word = (w, pic, sound = '') => { const plainW = w.replace(/[[\]]/g, ''); return `<button class="lword" data-say="${plainW}" data-sound="${sound}"><span class="pic">${pic}</span><span class="lw">${w.replace(/\[([^\]]+)\]/g, '<mark>$1</mark>')}</span></button>`; };
 // A big focus sound with its picture words.
-export const focus = (letters, hint, words) => `<div class="lfocus"><span class="lbig">${letters}</span>${hint ? `<span class="lhint">${hint}</span>` : ''}</div><div class="lwords">${words.map(([w, pic]) => word(w, pic)).join('')}</div>`;
+// sound: the team said on its own (tap the big letters to hear it).
+export const focus = (letters, hint, words, sound = '') => `<div class="lfocus">${letters ? `<button class="lbig" data-sound="${sound}">${letters}</button>` : ''}${hint ? `<span class="lhint">${hint}</span>` : ''}</div><div class="lwords">${words.map(([w, pic]) => word(w, pic, sound)).join('')}</div>`;

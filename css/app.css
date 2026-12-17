@@ -896,3 +896,5 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .classmode .lword .pic{font-size:clamp(60px,9vw,84px)}.classmode .lword .lw{font-size:clamp(32px,5vw,48px)}
 .exnotes{width:min(640px,100%);text-align:left;background:var(--surface);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow)}
 .exnotes summary{font-weight:800;cursor:pointer}.exnotes p,.exnotes li{font-size:16px;margin:4px 0}
+.t-ex button.lbig{background:none;border:0;padding:0;cursor:pointer}
+.lword.lsound mark{background:#ff8a3d;color:#fff;animation:none}
