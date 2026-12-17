@@ -53,11 +53,12 @@ export function explainer(host, ex) {
     const revealAll = () => { clear(); fr.querySelectorAll('.beat').forEach(b => b.classList.add('in')); };
     // Tap a picture word to hear it; its team letters light up.
     fr.addEventListener('click', e => {
-      // Tap a picture word: hear the team's sound first (its letters glow), then the whole word.
+      // Tap a picture word to hear it, its team letters glowing. Tap the big letters to hear the sound on its own.
       const w = e.target.closest('.lword');
       if (w) { w.classList.remove('lsaid', 'lsound'); void w.offsetWidth; squash(w);
         const word = () => { w.classList.remove('lsound'); w.classList.add('lsaid'); if (w.dataset.say) say(w.dataset.say, true); };
-        if (w.dataset.sound) { w.classList.add('lsound'); say(w.dataset.sound, false, { onEnd: () => setTimeout(word, 250) }); } else word();
+        // The sound comes first only on the first word tapped on a screen; after that, just the word.
+        if (w.dataset.sound && !fr.dataset.heard) { fr.dataset.heard = '1'; w.classList.add('lsound'); say(w.dataset.sound, false, { onEnd: () => setTimeout(word, 250) }); } else word();
         return; }
       const big = e.target.closest('.lbig');
       if (big && big.dataset.sound) { squash(big); say(big.dataset.sound); return; }
