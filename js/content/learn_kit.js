@@ -41,3 +41,14 @@ export const word = (w, pic, sound = '') => { const plainW = w.replace(/[[\]]/g,
 // A big focus sound with its picture words.
 // sound: the team said on its own (tap the big letters to hear it).
 export const focus = (letters, hint, words, sound = '') => `<div class="lfocus">${letters ? `<button class="lbig" data-sound="${sound}">${letters}</button>` : ''}${hint ? `<span class="lhint">${hint}</span>` : ''}</div><div class="lwords">${words.map(([w, pic]) => word(w, pic, sound)).join('')}</div>`;
+const said = s => String(s).replace(/<[^>]*>/g, '').replace(/[[\]]/g, '').replace(/"/g, '&quot;');
+const marked = s => String(s).replace(/\[([^\]]+)\]/g, '<mark>$1</mark>');
+// A big idea word with a short meaning under it (tap to hear the word).
+export const big = (t, hint) => `<div class="lfocus"><button class="lbig lterm" data-sound="${said(t)}">${marked(t)}</button>${hint ? `<span class="lhint">${hint}</span>` : ''}</div>`;
+// Example cards: [text with [focus] marks, picture]. Tap to hear.
+export const cards = items => `<div class="lwords">${items.map(([t, pic]) => `<button class="lword" data-say="${said(t)}">${pic ? `<span class="pic">${pic}</span>` : ''}<span class="lw">${marked(t)}</span></button>`).join('')}</div>`;
+// Example sentences, one per big card. Tap to hear. Right/wrong pairs use ok('…') and no('…').
+export const sent = (...rows) => `<div class="lsents">${rows.map(r => { const bad = r.startsWith('✗'); const text = r.replace(/^[✓✗]\s*/, '');
+  return `<button class="lword lsent${bad ? ' bad' : r.startsWith('✓') ? ' good' : ''}" data-say="${bad ? '' : said(text)}">${bad ? '<b>✗</b> ' : r.startsWith('✓') ? '<b>✓</b> ' : ''}<span class="lw">${marked(text)}</span></button>`; }).join('')}</div>`;
+// A lesson: title, teacher notes { aim, words, ask: [...] }, then its screens.
+export const lesson = (title, notes, ...frames) => () => ({ title, notes, frames });

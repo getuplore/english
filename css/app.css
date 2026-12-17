@@ -898,3 +898,9 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .exnotes summary{font-weight:800;cursor:pointer}.exnotes p,.exnotes li{font-size:16px;margin:4px 0}
 .t-ex button.lbig{background:none;border:0;padding:0;cursor:pointer}
 .lword.lsound mark{background:#ff8a3d;color:#fff;animation:none}
+.t-ex .lbig.lterm{font-size:clamp(40px,8vw,76px)}
+.t-ex .lsents{display:grid;gap:10px;width:min(560px,100%)}
+.lword.lsent{flex-direction:row;justify-content:center;gap:8px;min-width:0;padding:10px 16px}.lword.lsent .lw{font:700 clamp(20px,3vw,28px)/1.35 "Baloo 2",system-ui}
+.lword.lsent.good{border-color:var(--ok)}.lword.lsent.good b{color:var(--ok)}
+.lword.lsent.bad{border-style:dashed;opacity:.75;cursor:default}.lword.lsent.bad b{color:var(--bad)}.lword.lsent.bad .lw{text-decoration:line-through;text-decoration-color:var(--bad)}
+.classmode .lword.lsent .lw{font-size:clamp(26px,4vw,40px)}
