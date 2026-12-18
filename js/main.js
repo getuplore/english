@@ -43,7 +43,7 @@ async function boot() {
   window.__enStarted = true;
   document.addEventListener('pointerdown', unlockAudio, { once: true });
   if (!signedIn()) return toHub('#signin');
-  try { RAW = (await fetch('content/skills.json').then(r => r.json())).skills; } catch (e) { app.innerHTML = '<p class="err">Could not load lessons. Please reload the page.</p>'; return; }
+  try { RAW = (await fetch('content/skills.json?v=' + (typeof BUILD_V === 'string' ? BUILD_V : Date.now())).then(r => r.json())).skills; } catch (e) { app.innerHTML = '<p class="err">Could not load lessons. Please reload the page.</p>'; return; }
   // "Learn first" explainers for Grades 2 and up, built when opened so the wording follows the learner's country.
   RAW.forEach(k => { if (!k.intro && LEARN[k.id]) { k.intro = 'L-' + k.id; Object.defineProperty(EXPLAINERS, k.intro, { get: () => loc(LEARN[k.id]()), enumerable: true, configurable: true }); } });
   applyRegion();
@@ -95,12 +95,19 @@ function home() {
     <div class="hero">${mode !== 'adult' ? `<div class="hpip">${PIP()}</div>` : ''}
       <button class="upnext" data-id="${up.id}"><span class="ic">${badge(up.icon)}</span><span class="ut"><small>${t('ui.upNext')}</small><b>${esc(tr(up.title))}</b><em>${esc(lvShort(up.level))} · ${esc(up.strand)}</em></span><span class="go">${ICON.play}</span></button></div>
     <nav class="tabs" role="tablist">${tracks.map(tk => `<button role="tab" class="tab${tk === tab ? ' on' : ''}" aria-selected="${tk === tab}" data-t="${tk}">${t('track.' + tk)}</button>`).join('')}</nav>
+    ${groups.length > 1 ? `<div class="lvlbar" role="group" aria-label="Levels"><button class="lvc all${opened.size === groups.length ? ' on' : ''}" data-lv="*">All levels</button>${groups.map(([lv]) => `<button class="lvc${opened.size === 1 && opened.has(lv) ? ' on' : ''}${lv === own ? ' mine' : ''}" data-lv="${lv}">${esc(lvShort(lv))}</button>`).join('')}</div>` : ''}
     ${groups.map(([lv, l]) => `<details class="lvl" data-lv="${lv}"${opened.has(lv) ? ' open' : ''}><summary class="lvlh"><span class="lvn">${lvLong(lv)}</span>${lv === own ? `<span class="you">${t('lvl.yours')}</span>` : ''}<small>${l.filter(s => status(p.progress[s.id]) === 'mastered').length}/${l.length}</small><span class="chev" aria-hidden="true"></span></summary><div class="skills">${l.map(s => card(p, s, mode)).join('')}</div></details>`).join('')}
   </section>`);
   mount(el);
   $$('details[open] .skill', el).forEach((c, i) => popIn(c, i * 40));
   $$('details.lvl', el).forEach(d => d.addEventListener('toggle', () => { d.open ? opened.add(d.dataset.lv) : opened.delete(d.dataset.lv); if (d.open) { sfx.tap(); $$('.skill', d).forEach((c, i) => popIn(c, i * 30)); } }));
   $$('.tab', el).forEach(b => b.onclick = () => { tab = b.dataset.t; sfx.tap(); home(); });
+  // Level chips: jump to one level, or open every level at once.
+  $$('.lvc', el).forEach(b => b.onclick = () => {
+    const lv = b.dataset.lv; sfx.tap(); opened.clear();
+    groups.forEach(([g]) => { if (lv === '*' || g === lv) opened.add(g); });
+    home(); const d = document.querySelector(`details.lvl[data-lv="${lv === '*' ? groups[0][0] : lv}"]`); if (d) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
   const open = id => { if (Date.now() - lastOpen < 1500) return; lastOpen = Date.now(); const s = content.skills.find(x => x.id === id); if (mode === 'little') say(tr(s.title).replace(/^\w+:\s*/, '')); sfx.pop(); setTimeout(() => playSkill(s, content, { mount, onExit: home }), mode === 'little' ? 500 : 0); };
   $$('[data-id]', el).forEach(b => b.onclick = () => open(b.dataset.id));
   if ($('.pill.book', el)) $('.pill.book', el).onclick = () => { sfx.pop(); stickerBook(); };
