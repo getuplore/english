@@ -3,6 +3,7 @@ import { pick, shuffle } from '../core/ui.js';
 import { mouth, MOUTH_TIP, mouthShape } from '../core/art.js';
 import { GEN_EX } from './explore.js';
 import { GEN_ADV } from './advanced.js';
+import { GEN_SOUNDS } from './sounds.js';
 import { GROUPS, lettersUpTo, START, ENDS, CVC, sounds, decodable, TRICKY, RHYMES, RHYMES_EASY, VOCAB, COLOURS, STORIES } from './words.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -89,6 +90,6 @@ function story({ ids }) {
     hint: 'Read the story again. Tap any word to hear it.', solution: [`The answer is <b>${esc(right)}</b>.`] };
 }
 
-export const GEN = { soundPic, firstLetter, blend, spellWord, tricky, rhyme, vocab, story, ...GEN_EX, ...GEN_ADV };
+export const GEN = { soundPic, firstLetter, blend, spellWord, tricky, rhyme, vocab, story, ...GEN_EX, ...GEN_ADV, ...GEN_SOUNDS };
 // Practice test: each question comes from a random part of the paper. parts: [[question maker, its settings], …]
 GEN.paper = ({ parts }) => { const [g, params] = pick(parts); return GEN[g](params || {}); };

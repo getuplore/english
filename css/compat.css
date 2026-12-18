@@ -218,6 +218,7 @@
 .noclamp .t-ex .lbig.lterm{font-size:76px}
 .noclamp .lword.lsent .lw{font:700 28px/1.35 "Baloo 2",system-ui}
 .noclamp .classmode .lword.lsent .lw{font-size:40px}
+.nogap .lsnd>*{margin:calc(14px / 2)}
 .noar .obj{height:calc(clamp(56px,10vw,86px) * 1 / 1)}
 .noar.noclamp .obj{height:calc(86px * 1 / 1)}
 .noar .sil{height:calc(clamp(130px,30vmin,230px) * 1 / 1)}

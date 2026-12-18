@@ -1,6 +1,7 @@
 // "Learn first" introductions, shown the first time a lesson is opened (and from the Learn button).
 import { GROUPS, START, ENDS, TRICKY, CVC, sounds } from './words.js';
 import { mouth, MOUTH_TIP, mouthShape } from '../core/art.js';
+import { SOUND_INTROS } from './sounds.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const row = ws => `<div class="exwords">${ws.map(([w, e]) => `<span><span class="pic">${e}</span><b>${esc(w)}</b></span>`).join('')}</div>`;
@@ -34,6 +35,6 @@ const rhymeIntro = { title: 'Rhyming words', frames: [
     try: { options: ['<span class="pic">🐸</span> frog', '<span class="pic">🐱</span> cat'], answer: 0, right: 'Yes! Dog and frog rhyme.', wrong: 'Listen: dog, frog. They end the same.' } }] };
 
 export const EXPLAINERS = {
-  s1: soundsIntro('s1'), s2: soundsIntro('s2'), s3: soundsIntro('s3'), s4: soundsIntro('s4'), s5: soundsIntro('s5'), s6: soundsIntro('s6'),
+  ...SOUND_INTROS,
   blend: blendIntro, spell: spellIntro, t1: trickyIntro('t1'), t2: trickyIntro('t2'), t3: trickyIntro('t3'), rhyme: rhymeIntro
 };
