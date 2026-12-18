@@ -200,6 +200,24 @@
 .nogap .marks>*{margin:calc(12px / 2)}
 .noclamp .psent{font:700 30px/2.1 var(--font)}
 .nogap .t-ex .lchips>*{margin:calc(8px / 2)}
+.nogap .exhead>*{margin:calc(10px / 2)}
+.nogap .streak>*{margin:calc(2px / 2)}
+.noclamp [data-mode=achieve] .t-ex .frame p,.noclamp [data-mode=adult] .t-ex .frame p,.noclamp .t-ex .lex p,.noclamp .t-ex .lvs p,.noclamp .t-ex .lrule{font-size:21px}
+.noclamp .t-ex .ltab{font-size:20px}
+.nogap .t-ex .lfocus>*{margin:calc(2px / 2)}
+.noclamp .t-ex .lbig{font:800 104px/1 "Baloo 2",system-ui}
+.noclamp .t-ex .lhint{font-size:24px}
+.nogap .t-ex .lwords>*{margin:calc(14px / 2)}
+.nogap .lword>*{margin:calc(2px / 2)}
+.noclamp .lword .pic{font-size:60px}
+.noclamp .lword .lw{font:700 36px/1.1 "Baloo 2",system-ui}
+.noclamp .classmode .t-ex .frame p{font-size:30px}
+.noclamp .classmode .t-ex .lbig{font-size:150px}
+.noclamp .classmode .lword .pic{font-size:84px}
+.noclamp .classmode .lword .lw{font-size:48px}
+.noclamp .t-ex .lbig.lterm{font-size:76px}
+.noclamp .lword.lsent .lw{font:700 28px/1.35 "Baloo 2",system-ui}
+.noclamp .classmode .lword.lsent .lw{font-size:40px}
 .noar .obj{height:calc(clamp(56px,10vw,86px) * 1 / 1)}
 .noar.noclamp .obj{height:calc(86px * 1 / 1)}
 .noar .sil{height:calc(clamp(130px,30vmin,230px) * 1 / 1)}

@@ -846,3 +846,61 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .t-ex .ltab{border-collapse:collapse;font-size:17px;text-align:left;max-width:100%}.t-ex .ltab th,.t-ex .ltab td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}.t-ex .ltab th{background:var(--line)}
 .t-ex .lchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.t-ex .lchips span{background:#4dabf72e;border-radius:999px;padding:4px 12px;font-weight:700}
 .exopt .exw{font-size:17px;font-weight:700;line-height:1.3}.exopt .exw{display:block;max-width:34ch}
+/* ---- Lively lessons: Pip talks, explainers build up, read-along, gap filling ---- */
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+.pip .mouth{transform-box:fill-box;transform-origin:center}
+.talking .pip .mouth{animation:talk .18s ease-in-out infinite alternate}
+.exhead{display:flex;align-items:center;gap:10px;justify-content:center}.expip{width:64px;flex:none}.expip .pip{width:100%;height:auto}
+.t-ex .beat{opacity:0;transform:translateY(10px) scale(.98);transition:opacity .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.t-ex .beat.in{opacity:1;transform:none}
+.t-ex tr.beat{transform:none}
+@keyframes hl{from{background-size:0 100%}to{background-size:100% 100%}}
+.t-ex mark{background:linear-gradient(#ffd23f99,#ffd23f99) no-repeat;background-size:100% 100%;padding:0 1px;border-radius:3px}
+.t-ex .beat mark{background-size:0 100%}.t-ex .beat.in mark{animation:hl .7s .25s ease-out forwards}
+.t-ex .frame{cursor:default}
+.raw{border-radius:6px;cursor:pointer;transition:background .15s}
+.raw.ra-on,.wd.ra-on{background:#ffd23f;color:#1d2b53;box-shadow:0 0 0 3px #ffd23f}
+.wd.ra-read{color:var(--ink)}
+.qcard{position:relative}
+.qsay{display:inline-flex;vertical-align:middle;margin-left:8px;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:var(--acc);color:var(--acc-ink);border:0}.qsay svg{width:20px;height:20px}
+.gap.gok,.gap.gbad{color:inherit;border-bottom-color:var(--ok);padding:0 4px;border-radius:6px}
+.gap.gok{background:#2f9e4426;animation:gapin .45s cubic-bezier(.34,1.56,.64,1)}
+.gap.gbad{border-bottom-color:var(--bad);background:#e8590c22;color:var(--bad);animation:gapout .6s ease}
+@keyframes gapin{from{transform:translateY(-18px) scale(1.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes gapout{0%{transform:translateY(-14px);opacity:0}30%{transform:none;opacity:1}55%{transform:translateX(-6px)}75%{transform:translateX(6px)}100%{transform:none}}
+.streak{display:inline-flex;align-items:center;gap:2px;font-weight:800;background:var(--surface);border-radius:99px;padding:2px 10px;box-shadow:var(--shadow)}
+.streak[hidden]{display:none}
+.floatup{position:fixed;z-index:60;font:800 22px/1 var(--font);color:#f08c00;pointer-events:none;text-shadow:0 1px 0 #fff}
+.readme.on{background:var(--acc);color:var(--acc-ink)}
+@media (prefers-reduced-motion:reduce){.t-ex .beat{opacity:1;transform:none}.talking .pip .mouth{animation:none}}
+[data-mode=achieve] .pipmini{width:44px}
+/* Bigger, easier-to-read explainers for teens and adults */
+[data-mode=achieve] .t-ex .frame,[data-mode=adult] .t-ex .frame{padding:32px 28px}
+[data-mode=achieve] .t-ex .frame p,[data-mode=adult] .t-ex .frame p,.t-ex .lex p,.t-ex .lvs p,.t-ex .lrule{font-size:clamp(18px,2.4vw,21px);line-height:1.5}
+.t-ex .ltab{font-size:clamp(17px,2.2vw,20px)}.t-ex .ltab th,.t-ex .ltab td{padding:8px 14px}
+/* One idea per screen: a big focus sound and picture words to tap */
+.t-ex .lfocus{display:flex;flex-direction:column;align-items:center;gap:2px}
+.t-ex .lbig{font:800 clamp(56px,11vw,104px)/1 "Baloo 2",system-ui;color:var(--acc);letter-spacing:.04em}
+.t-ex .lhint{font-weight:800;font-size:clamp(18px,2.6vw,24px);color:var(--muted)}
+.t-ex .lwords{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.lword{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:110px;padding:10px 14px;border-radius:18px;background:var(--surface);border:3px solid var(--line);box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.lword .pic{font-size:clamp(44px,7vw,60px)}.lword .lw{font:700 clamp(26px,4vw,36px)/1.1 "Baloo 2",system-ui}
+.lword mark{padding:0;border-radius:4px}
+.lword.lsaid{border-color:var(--acc)}.lword.lsaid mark{animation:glowm .9s ease}
+@keyframes glowm{0%,100%{background:#ffd23f99}40%{background:#ff8a3d;color:#fff}}
+/* Classroom mode: bigger text, teacher sets the pace, notes for the teacher */
+.pclass[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.classmode .t-ex .frame{min-height:min(62vh,560px)}
+.classmode .t-ex .frame p{font-size:clamp(22px,3vw,30px)}
+.classmode .t-ex .lbig{font-size:clamp(80px,14vw,150px)}
+.classmode .lword .pic{font-size:clamp(60px,9vw,84px)}.classmode .lword .lw{font-size:clamp(32px,5vw,48px)}
+.exnotes{width:min(640px,100%);text-align:left;background:var(--surface);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow)}
+.exnotes summary{font-weight:800;cursor:pointer}.exnotes p,.exnotes li{font-size:16px;margin:4px 0}
+.t-ex button.lbig{background:none;border:0;padding:0;cursor:pointer}
+.lword.lsound mark{background:#ff8a3d;color:#fff;animation:none}
+.t-ex .lbig.lterm{font-size:clamp(40px,8vw,76px)}
+.t-ex .lsents{display:grid;gap:10px;width:min(560px,100%)}
+.lword.lsent{flex-direction:row;justify-content:center;gap:8px;min-width:0;padding:10px 16px}.lword.lsent .lw{font:700 clamp(20px,3vw,28px)/1.35 "Baloo 2",system-ui}
+.lword.lsent.good{border-color:var(--ok)}.lword.lsent.good b{color:var(--ok)}
+.lword.lsent.bad{border-style:dashed;opacity:.75;cursor:default}.lword.lsent.bad b{color:var(--bad)}.lword.lsent.bad .lw{text-decoration:line-through;text-decoration-color:var(--bad)}
+.classmode .lword.lsent .lw{font-size:clamp(26px,4vw,40px)}

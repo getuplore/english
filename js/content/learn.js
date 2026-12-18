@@ -2,4 +2,4 @@
 import { LEARN_EX } from './learn_explore.js';
 import { LEARN_ADV } from './learn_advanced.js';
 
-export const LEARN = { ...LEARN_EX, ...LEARN_ADV };
+export const LEARN = { ...LEARN_ADV, ...LEARN_EX };

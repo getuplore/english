@@ -24,7 +24,8 @@ const LEVELS = ['JK', 'SK', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9'
 const ownLevel = p => effectiveMode(p) === 'adult' || p.age >= 19 ? LEVELS.length - 1 : Math.max(0, Math.min(13, p.age - 4));
 const openLevels = new Map();
 const mount = el => { app.replaceChildren(el); window.scrollTo(0, 0); };
-const applyMode = () => { const p = profile(); document.documentElement.dataset.mode = p ? effectiveMode(p) : 'little'; };
+const applyMode = () => { const p = profile(); document.documentElement.dataset.mode = p ? effectiveMode(p) : 'little';
+  try { document.documentElement.classList.toggle('classmode', localStorage.getItem('uplore.english.class') === '1'); } catch (e) {} };
 const applyRegion = () => { content.skills = RAW.map(s => loc({ ...s })); };
 const UPLORE = `<a class="btn grownbtn uplink" href="../" aria-label="Uplore home">← Uplore</a>`;
 
