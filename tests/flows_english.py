@@ -178,19 +178,19 @@ def run(size):
         p.evaluate("location.hash = 'debug'")
         p.click('.tab[data-t="sounds"]')
         open_skill(p, 'Sounds: s a t p'); p.wait_for_selector('.t-ex', timeout=6000)
-        check(tag + 'Learn first: the sounds intro shows a letter with its mouth picture', p.locator('.t-ex .exsound .mth').count() == 1 and p.locator('.t-ex .exwords .pic').count() == 3)
+        check(tag + 'Learn first: the sounds intro shows a letter, its mouth picture and a 3-line chant', p.locator('.t-ex .lbig').count() == 1 and p.locator('.t-ex .lfocus .mth').count() == 1 and p.locator('.t-ex .lchant').count() == 3)
         p.click('.exskip')
         for _ in range(8):
             if p.is_visible('.results'): break
-            p.wait_for_function("window.__act && document.querySelector('.host .opts, .host .tiles')", timeout=6000)
-            before = p.evaluate("JSON.stringify(window.__act.data.options || window.__act.data.tiles)")
+            p.wait_for_function("window.__act && document.querySelector('.host .opts, .host .tiles, .host .echips')", timeout=6000)
+            before = p.evaluate("JSON.stringify(window.__act.data.options || window.__act.data.tiles || window.__act.data.words)")
             if p.locator('.t-choose .show .mth').count(): check(tag + 'sound question shows the mouth picture', True)
             answer_item(p)
-            p.wait_for_function("(b) => document.querySelector('.results') || JSON.stringify((window.__act||{}).data && (window.__act.data.options || window.__act.data.tiles)) !== b", arg=before, timeout=8000)
+            p.wait_for_function("(b) => document.querySelector('.results') || JSON.stringify((window.__act||{}).data && (window.__act.data.options || window.__act.data.tiles || window.__act.data.words)) !== b", arg=before, timeout=8000)
         p.wait_for_selector('.results', timeout=8000)
         check(tag + 'lesson finished: 5 of 5 and a sticker', '5 of 5' in p.inner_text('.results') and p.locator('.results .rsticker').count() == 1)
         for _ in range(40):
-            if 'pK' in F.english['u1']: break
+            if F.english['u1'].get('pK', {}).get('stickers'): break  # progress and the sticker can arrive in separate saves
             p.wait_for_timeout(250)
         ek = F.english['u1'].get('pK', {})
         check(tag + 'progress backed up to the English tables', 'en-s1' in ek.get('progress', {}) and len(ek.get('stickers', [])) == 1)

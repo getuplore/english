@@ -15,7 +15,10 @@
    "title": "Sounds: s a t p",
    "mix": [
     "soundPic",
-    "firstLetter",
+    "mysteryBox",
+    "soundSort",
+    "makeWord",
+    "mysteryBox",
     "soundPic"
    ],
    "params": {
@@ -40,7 +43,10 @@
    "title": "Sounds: i n m d",
    "mix": [
     "soundPic",
-    "firstLetter",
+    "mysteryBox",
+    "soundSort",
+    "makeWord",
+    "mysteryBox",
     "soundPic"
    ],
    "params": {
@@ -68,7 +74,10 @@
    "title": "Sounds: g o c k",
    "mix": [
     "soundPic",
-    "firstLetter",
+    "mysteryBox",
+    "soundSort",
+    "makeWord",
+    "mysteryBox",
     "soundPic"
    ],
    "params": {
@@ -96,7 +105,10 @@
    "title": "Sounds: e u r h ck",
    "mix": [
     "soundPic",
-    "firstLetter",
+    "mysteryBox",
+    "soundSort",
+    "makeWord",
+    "mysteryBox",
     "soundPic"
    ],
    "params": {
@@ -124,7 +136,10 @@
    "title": "Sounds: b f l j",
    "mix": [
     "soundPic",
-    "firstLetter",
+    "mysteryBox",
+    "soundSort",
+    "makeWord",
+    "mysteryBox",
     "soundPic"
    ],
    "params": {
@@ -152,7 +167,10 @@
    "title": "Sounds: v w x y z qu",
    "mix": [
     "soundPic",
-    "firstLetter",
+    "mysteryBox",
+    "soundSort",
+    "makeWord",
+    "mysteryBox",
     "soundPic"
    ],
    "params": {
