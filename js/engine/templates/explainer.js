@@ -4,6 +4,7 @@ import { esc, squash, wiggle, popIn, RM, toast } from '../../core/ui.js';
 import { t } from '../../core/i18n.js';
 import { sfx, say, speechRate, voiceOn } from '../../core/audio.js';
 import { ICON, PIP } from '../../core/art.js';
+import { sortit, spell } from './english.js';
 
 const VOICE_OFF = 'Voice is turned off. Turn it on in Grown-ups on the Uplore home page.';
 // The pieces of a frame that appear one after another: lines, table rows, word chips, examples.
@@ -86,6 +87,22 @@ export function explainer(host, ex) {
           tr.done = true; nx.disabled = false;
         });
       } else if (pip) pip.classList.remove('think');
+      // A "sort it" frame: move each picture into its basket. Next waits until all are in.
+      const so = ex.frames[i].sort;
+      if (so) {
+        nx.disabled = !so.done;
+        const box = document.createElement('div'); box.className = 'exsort'; fr.append(box);
+        sortit.render(box, { data: { boxes: so.boxes, words: so.words, big: true } }, { submit: () => { so.done = true; nx.disabled = false; cheer(); sfx.chime(); if (so.right) { box.insertAdjacentHTML('beforeend', `<p class="exfb ok" role="status">${esc(so.right)}</p>`); say(so.right); } return { ok: true }; } });
+      }
+      // A "build it" frame: tap the letters in order to make the word.
+      const bu = ex.frames[i].build;
+      if (bu) {
+        nx.disabled = !bu.done;
+        const box = document.createElement('div'); box.className = 'exbuild'; fr.append(box);
+        spell.render(box, { answer: bu.word, data: { word: bu.word, pic: bu.pic, tiles: bu.tiles, n: bu.word.length } }, { submit: a => {
+          if (a !== bu.word) { sfx.boing(); say(bu.wrong || 'Try again.'); return { ok: false }; }
+          bu.done = true; nx.disabled = false; cheer(); sfx.chime(); stars(box.querySelector('.slots')); const ok = bu.right || `Yes! ${bu.word}!`; box.insertAdjacentHTML('beforeend', `<p class="exfb ok" role="status">${esc(ok)}</p>`); say(ok); return { ok: true }; } });
+      }
       host.querySelectorAll('.exdots i').forEach((d, k) => d.classList.toggle('on', k <= i));
       host.querySelector('.exback').disabled = i === 0;
       host.querySelector('.exnext').textContent = i === ex.frames.length - 1 ? t('ex.start') : t('ui.next');
