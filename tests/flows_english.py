@@ -178,7 +178,7 @@ def run(size):
         p.evaluate("location.hash = 'debug'")
         p.click('.tab[data-t="sounds"]')
         open_skill(p, 'Sounds: s a t p'); p.wait_for_selector('.t-ex', timeout=6000)
-        check(tag + 'Learn first: the sounds intro shows a letter, its mouth picture and a 3-line chant', p.locator('.t-ex .lbig').count() == 1 and p.locator('.t-ex .lfocus .mth').count() == 1 and p.locator('.t-ex .lchant').count() == 3)
+        check(tag + 'Learn first: the sounds tour starts by meeting all 4 sounds, each with a picture word', p.locator('.t-ex .lmeetc .lbig').count() == 4 and p.locator('.t-ex .lmeetc .lword .pic').count() == 4)
         p.click('.exskip')
         for _ in range(8):
             if p.is_visible('.results'): break

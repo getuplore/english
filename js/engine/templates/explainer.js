@@ -12,7 +12,7 @@ function beatsOf(fr) {
   [...fr.children].forEach(c => {
     if (c.matches('.lex, .lvs')) out.push(...c.children);
     else if (c.matches('.ltab')) { c.classList.add('beat-host'); out.push(...c.querySelectorAll('tr')); }
-    else if (c.matches('.lchips, .exwords, .exblend, .lwords, .lsents')) out.push(...c.children);
+    else if (c.matches('.lchips, .exwords, .exblend, .lwords, .lsents, .lmeet, .lbaskets')) out.push(...c.children);
     else if (!c.matches('.extry')) out.push(c);
   });
   return out;

@@ -220,6 +220,14 @@
 .noclamp .classmode .lword.lsent .lw{font-size:40px}
 .nogap .lsnd>*{margin:calc(14px / 2)}
 .nogap .lvlbar>*{margin:calc(8px / 2)}
+.nogap .lmeetc>*{margin:calc(6px / 2)}
+.noclamp .lmeetc .lbig{font-size:64px}
+.noclamp .lmeetc .lword .pic{font-size:48px}
+.noclamp .lmeetc .lword .lw{font-size:26px}
+.nogap .lbasket>*{margin:calc(6px / 2)}
+.noclamp .lbasket>b{font:800 44px/1 "Baloo 2",system-ui}
+.nogap .lbasket .lwords>*{margin:calc(6px / 2)}
+.noclamp .lbasket .lword .lw{font-size:24px}
 .noar .obj{height:calc(clamp(56px,10vw,86px) * 1 / 1)}
 .noar.noclamp .obj{height:calc(86px * 1 / 1)}
 .noar .sil{height:calc(clamp(130px,30vmin,230px) * 1 / 1)}

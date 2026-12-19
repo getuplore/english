@@ -933,3 +933,15 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .lvlbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .lvc{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 15px/1.2 "Baloo 2",system-ui;cursor:pointer;min-height:40px}
 .lvc.mine{border-color:var(--acc)}.lvc.on{background:var(--acc);border-color:var(--acc);color:#fff}
+/* Letter sounds tour: meet the sounds, and the sound baskets */
+.lmeet{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;width:min(620px,100%)}
+.lmeetc{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lmeetc .lbig{font-size:clamp(44px,8vw,64px);min-width:0;padding:0 14px}
+.lmeetc .lword{min-width:0;width:100%;padding:8px}
+.lmeetc .lword .pic{font-size:clamp(36px,6vw,48px)}.lmeetc .lword .lw{font-size:clamp(20px,3vw,26px)}
+.lbaskets{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(620px,100%)}
+.lbasket{border:3px dashed var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lbasket>b{font:800 clamp(30px,6vw,44px)/1 "Baloo 2",system-ui;color:var(--acc)}
+.lbasket .lwords{display:flex;flex-direction:column;gap:6px;width:100%}
+.lbasket .lword{min-width:0;width:100%;flex-direction:row;justify-content:center;gap:6px;padding:6px}
+.lbasket .lword .pic{font-size:30px}.lbasket .lword .lw{font-size:clamp(18px,3vw,24px)}

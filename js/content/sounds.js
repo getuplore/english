@@ -2,7 +2,6 @@
 // Learn first: a chant for each sound, then the sounds blend into a word.
 // Practice: hear-and-pick, a mystery box, sorting pictures into sound baskets, and making words from the sounds.
 import { pick, shuffle } from '../core/ui.js';
-import { mouth, MOUTH_TIP, mouthShape } from '../core/art.js';
 import { GROUPS, ORDER, lettersUpTo, START, ENDS, CVC, sounds, decodable } from './words.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -23,42 +22,50 @@ const BUILD = { s1: [['sat', '🪑'], ['tap', '🚰'], ['pat', '🐶'], ['at', '
 // A word with its sound marked: [s]un, bo[x].
 const markIn = (w, l) => { const i = ENDS.has(l) ? w.lastIndexOf(l) : w.indexOf(l); return i < 0 ? esc(w) : `${esc(w.slice(0, i))}<mark>${esc(l)}</mark>${esc(w.slice(i + l.length))}`; };
 
-// One chant line, "s, s, sun": tap it to hear it.
-const chantLine = (l, [w, e]) => `<button class="lword lchant" data-say="${snd(l)}, ${snd(l)}, ${esc(w)}"><span class="pic">${e}</span><span class="lw"><i>${esc(l)}</i> <i>${esc(l)}</i> ${markIn(w, l)}</span></button>`;
+// A picture word card: tap it to hear the sound first, then the word.
+const card = (l, [w, e]) => `<button class="lword" data-say="${esc(w)}" data-sound="${snd(l)}"><span class="pic">${e}</span><span class="lw">${markIn(w, l)}</span></button>`;
 
+// Learn first is a short tour of the ways this lesson teaches the sounds, one activity per screen:
+// meet the sounds, the mystery box, the sound baskets, and making a word.
 function intro(g) {
-  const letters = GROUPS[g];
-  const frames = letters.map(l => {
-    const ws = START[l], end = ENDS.has(l);
-    return {
-      html: `<div class="lfocus"><div class="lsnd"><button class="lbig" data-sound="${snd(l)}">${esc(l)}</button>${mouth(l)}</div><span class="lhint">${MOUTH_TIP[mouthShape(l)]}</span></div>
-        <div class="lsents lchants">${ws.map(x => chantLine(l, x)).join('')}</div>${end ? '<p class="exnote">Listen to the end of each word.</p>' : ''}`,
-      say: `${snd(l)}. ${ws.map(([w]) => `${snd(l)}, ${snd(l)}, ${w}.`).join(' ')}`
-    };
-  });
-  const [fw, fe] = FIRST_WORD[g], fs = sounds(fw);
+  const letters = GROUPS[g], heads = letters.filter(x => !ENDS.has(x));
+  const frames = [];
+  // 1. Meet the sounds: each letter, its sound and one picture word. Tap a letter or a picture to hear it.
   frames.push({
-    html: `<p class="extip">Push the sounds together to make a word.</p><div class="exblend mkword">${fs.map((s, i) => `<span style="--i:${i}">${esc(s)}</span>`).join('')}</div>
-      <div class="lsents"><button class="lword lsent good" data-say="${fw}"><span class="pic">${fe}</span> <span class="lw">${esc(fw)}</span></button></div>`,
-    say: `${fs.map(snd).join(', ')}. ${fs.map(snd).join(' ')}. ${fw}!`
+    html: `<p class="extip">Meet the sounds. Tap each one to hear it.</p><div class="lmeet">${letters.map(l => `<div class="lmeetc"><button class="lbig" data-sound="${snd(l)}">${esc(l)}</button>${card(l, START[l][0])}</div>`).join('')}</div>`,
+    say: letters.map(l => `${l} says ${snd(l)}, as in ${START[l][0][0]}.`).join(' ')
   });
-  const l = letters.find(x => !ENDS.has(x)), right = START[l][0];
+  // 2. Mystery box: what pops out, and which sound does it start with?
+  const l0 = heads[0], right = START[l0][1] || START[l0][0];
   const other = START[GROUPS[ORDER[(ORDER.indexOf(g) + 1) % ORDER.length]][0]][0];
   const opts = shuffle([right, other]);
   frames.push({
-    html: `<div class="mbox open"><span class="mlid">🎁</span><span class="pic mpic">❓</span></div><p class="extip">Mystery box! Which one starts with <b>${esc(l)}</b>?</p>`,
-    say: `Mystery box! Which one starts with ${snd(l)}?`,
-    try: { options: opts.map(([w, e]) => `<span class="pic">${e}</span> ${esc(w)}`), answer: opts.indexOf(right), right: `Yes! ${right[0]} starts with ${snd(l)}.`, wrong: `Listen: ${snd(l)}, ${right[0]}.` }
+    html: `<div class="mbox open"><span class="mlid">🎁</span><span class="pic mpic">❓</span></div><p class="extip">Mystery box! Which one starts with <b>${esc(l0)}</b>?</p>`,
+    say: `Mystery box! Which one starts with ${snd(l0)}?`,
+    try: { options: opts.map(([w, e]) => `<span class="pic">${e}</span> ${esc(w)}`), answer: opts.indexOf(right), right: `Yes! ${right[0]} starts with ${snd(l0)}.`, wrong: `Listen: ${snd(l0)}, ${right[0]}.` }
+  });
+  // 3. Sound baskets: pictures sorted by their first sound.
+  const two = heads.slice(0, 2);
+  frames.push({
+    html: `<p class="extip">Sound baskets: each picture goes in the basket of its first sound.</p><div class="lbaskets">${two.map(b => `<div class="lbasket"><b>🧺 ${esc(b)}</b><div class="lwords">${START[b].map(x => card(b, x)).join('')}</div></div>`).join('')}</div>`,
+    say: two.map(b => `${START[b].map(x => x[0]).join(', ')} go in the ${snd(b)} basket.`).join(' ')
+  });
+  // 4. Make a word: push the sounds together.
+  const [fw, fe] = FIRST_WORD[g], fs = sounds(fw);
+  frames.push({
+    html: `<p class="extip">Make a word: push the sounds together.</p><div class="exblend mkword">${fs.map((s, i) => `<span style="--i:${i}">${esc(s)}</span>`).join('')}</div>
+      <div class="lsents"><button class="lword lsent good" data-say="${fw}"><span class="pic">${fe}</span> <span class="lw">${esc(fw)}</span></button></div>`,
+    say: `${fs.map(snd).join(', ')}. ${fs.map(snd).join(' ')}. ${fw}!`
   });
   return {
     title: `Sounds: ${letters.join(' ')}`,
     notes: {
       aim: `Hear, say and recognise the sounds ${letters.join(', ')}, and blend them into a word.`,
       words: 'sound: what a letter says (s says "sss", not "ess") · blend: push sounds together to read a word',
-      ask: [`Chant it together and clap on each word: ${snd(letters[0])}, ${snd(letters[0])}, ${START[letters[0]][0][0]}!`,
-        `Look around the room. What can you find that starts with ${letters[0]}?`,
-        `Say ${fs.join('-')} slowly, then faster. What word is it?`,
-        'Mystery box: hide an object in a bag, pull it out, and ask for its first sound.']
+      ask: [`Say each sound together, then a word: ${letters.map(l => `${snd(l)}, ${START[l][0][0]}`).join('; ')}.`,
+        'Mystery box: hide an object in a bag, pull it out, and ask for its first sound.',
+        `Baskets: put two boxes on the table, marked ${two.join(' and ')}. Children sort objects or pictures into them.`,
+        `Say ${fs.join('-')} slowly, then faster. What word is it?`]
     },
     frames
   };
