@@ -8,7 +8,7 @@ English for the whole family, part of [Uplore](https://getuplore.github.io/). Pi
 
 - **Sign-in and learners** come from the Uplore home page (same web address, shared storage `pipmaths.v1` and `pipmaths.session`). English opens straight into the learner chosen on Uplore; with no sign-in or no chosen learner it goes back to Uplore.
 - **English progress** is kept per learner in `uplore.english.v1` on the device and backed up to the Supabase table `English_schema.progress` (one row per learner).
-- **Grown-ups** (learners, country, sound, family account, Admin) are on the Uplore home page. English settings (behind the grown-ups sum) has Progress, Reset English progress and a link to Grown-ups.
+- **Grown-ups** (learners, country, sound, family account) are on the Uplore home page, with an Admin button beside them for admin accounts. English settings (behind the grown-ups sum) has Progress, Reset English progress and a link to Grown-ups.
 
 ## Supabase (once)
 
