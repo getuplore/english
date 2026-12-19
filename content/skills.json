@@ -2480,6 +2480,24 @@
    }
   },
   {
+   "id": "en-se-fronted",
+   "track": "sentences",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G6",
+   "strand": "Sentences",
+   "icon": "⏰",
+   "title": "Starting sentences in different ways",
+   "gen": "mcq",
+   "params": {
+    "set": "fronted"
+   }
+  },
+  {
    "id": "en-wr-persuade",
    "track": "writing",
    "modes": [
@@ -2513,6 +2531,42 @@
    "gen": "mcq",
    "params": {
     "set": "letter"
+   }
+  },
+  {
+   "id": "en-sp-double",
+   "track": "spelling",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G8",
+   "strand": "Spelling",
+   "icon": "✌️",
+   "title": "Doubling letters: beginning or visited?",
+   "gen": "mcq",
+   "params": {
+    "set": "double"
+   }
+  },
+  {
+   "id": "en-se-parenth",
+   "track": "sentences",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G8",
+   "strand": "Sentences",
+   "icon": "➕",
+   "title": "Adding extra detail with commas",
+   "gen": "mcq",
+   "params": {
+    "set": "parenth"
    }
   },
   {
@@ -3155,6 +3209,42 @@
     ]
    },
    "items": 25
+  },
+  {
+   "id": "en-sp-tion",
+   "track": "spelling",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G7",
+   "strand": "Spelling",
+   "icon": "🎻",
+   "title": "Word endings: -tion, -sion, -cian",
+   "gen": "mcq",
+   "params": {
+    "set": "tion"
+   }
+  },
+  {
+   "id": "en-se-fragment",
+   "track": "sentences",
+   "modes": [
+    "explore",
+    "achieve",
+    "adult"
+   ],
+   "group": "ex",
+   "level": "G7",
+   "strand": "Sentences",
+   "icon": "🧩",
+   "title": "Complete sentences, not fragments",
+   "gen": "mcq",
+   "params": {
+    "set": "fragment"
+   }
   },
   {
    "id": "en-x-g910",
