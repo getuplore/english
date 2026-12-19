@@ -4,6 +4,9 @@ import { mouth, MOUTH_TIP, mouthShape } from '../core/art.js';
 import { GEN_EX } from './explore.js';
 import { GEN_ADV } from './advanced.js';
 import { GEN_SOUNDS } from './sounds.js';
+import { GEN_BLEND } from './blending.js';
+import { GEN_LITTLE } from './littlewords.js';
+import { GEN_LITTLE_MORE } from './littlemore.js';
 import { GROUPS, lettersUpTo, START, ENDS, CVC, sounds, decodable, TRICKY, RHYMES, RHYMES_EASY, VOCAB, COLOURS, STORIES } from './words.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -41,7 +44,7 @@ function blend({ upTo }) {
   const wrong = take(CVC.filter(([x]) => x !== w && x[0] !== w[0]), 2);
   const { options, answer } = placeAnswer([w, e], wrong);
   const s = sounds(w);
-  return { template: 'blend', prompt: 'Say each sound, blend them, then find the picture.', answer,
+  return { template: 'blend', prompt: 'Tap each letter and say its sound. Push them together. Which picture is it?', answer,
     data: { sounds: s, word: w, options: options.map(o => picOpt(o, false)) },
     hint: `Tap each letter and say its sound, then say them faster and faster: ${s.join(' - ')}.`, solution: [`${s.map(esc).join(' - ')} makes <b>${esc(w)}</b>.`] };
 }
@@ -78,7 +81,7 @@ function vocab({ set, read }) {
   const { options, answer } = placeAnswer(item, wrong);
   const opt = x => set === 'colours' ? { html: `<span class="swatch" style="background:${x[1]}"></span>`, label: x[0] } : picOpt(x, false);
   return { template: 'choose', prompt: read ? `Find the <b>${esc(item[0])}</b>.` : 'Tap the one you hear.', say: read ? '' : item[0], answer,
-    data: { show: read ? '' : '<div class="bigear" aria-hidden="true">👂</div>', options: options.map(opt), speak: !read, pics: true },
+    data: { show: read ? '' : '<div class="bigear" aria-hidden="true">🔊</div>', options: options.map(opt), speak: !read, pics: true },
     hint: `Listen again: "${item[0]}".`, solution: [`That is the <b>${esc(item[0])}</b>.`] };
 }
 // Story questions: read (or listen to) the story, then answer.
@@ -90,6 +93,6 @@ function story({ ids }) {
     hint: 'Read the story again. Tap any word to hear it.', solution: [`The answer is <b>${esc(right)}</b>.`] };
 }
 
-export const GEN = { soundPic, firstLetter, blend, spellWord, tricky, rhyme, vocab, story, ...GEN_EX, ...GEN_ADV, ...GEN_SOUNDS };
+export const GEN = { soundPic, firstLetter, blend, spellWord, tricky, rhyme, vocab, story, ...GEN_EX, ...GEN_ADV, ...GEN_SOUNDS, ...GEN_BLEND, ...GEN_LITTLE, ...GEN_LITTLE_MORE };
 // Practice test: each question comes from a random part of the paper. parts: [[question maker, its settings], …]
 GEN.paper = ({ parts }) => { const [g, params] = pick(parts); return GEN[g](params || {}); };

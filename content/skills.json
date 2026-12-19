@@ -196,15 +196,22 @@
    "strand": "Blending",
    "icon": "📌",
    "title": "Read words: s a t p i n m d",
-   "gen": "blend",
    "params": {
     "upTo": "s2"
    },
-   "intro": "blend",
+   "intro": "blend-s2",
    "prereq": [
     "en-s2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend2",
@@ -219,15 +226,22 @@
    "strand": "Blending",
    "icon": "🐶",
    "title": "Read words: up to g o c k",
-   "gen": "blend",
    "params": {
     "upTo": "s3"
    },
-   "intro": "blend",
+   "intro": "blend-s3",
    "prereq": [
     "en-blend1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend3",
@@ -242,15 +256,22 @@
    "strand": "Blending",
    "icon": "🐔",
    "title": "Read words: up to e u r h",
-   "gen": "blend",
    "params": {
     "upTo": "s4"
    },
-   "intro": "blend",
+   "intro": "blend-s4",
    "prereq": [
     "en-blend2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend4",
@@ -265,15 +286,22 @@
    "strand": "Blending",
    "icon": "🦊",
    "title": "Read words: all the sounds",
-   "gen": "blend",
    "params": {
     "upTo": "s6"
    },
-   "intro": "blend",
+   "intro": "blend-s6",
    "prereq": [
     "en-blend3"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-spell1",
@@ -288,15 +316,22 @@
    "strand": "Spelling",
    "icon": "🗺️",
    "title": "Spell words: s a t p i n m d g o c k",
-   "gen": "spellWord",
    "params": {
     "upTo": "s3"
    },
-   "intro": "spell",
+   "intro": "spell-s3",
    "prereq": [
     "en-blend2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "spellWord",
+    "missingSound",
+    "rightSpelling",
+    "spellWord",
+    "missingSound",
+    "rightSpelling"
+   ]
   },
   {
    "id": "en-spell2",
@@ -311,15 +346,22 @@
    "strand": "Spelling",
    "icon": "🚌",
    "title": "Spell words: all the sounds",
-   "gen": "spellWord",
    "params": {
     "upTo": "s6"
    },
-   "intro": "spell",
+   "intro": "spell-s6",
    "prereq": [
     "en-spell1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "spellWord",
+    "missingSound",
+    "rightSpelling",
+    "spellWord",
+    "missingSound",
+    "rightSpelling"
+   ]
   },
   {
    "id": "en-tricky1",
@@ -334,12 +376,19 @@
    "strand": "Sight words",
    "icon": "👀",
    "title": "Tricky words: I, the, to, no, go",
-   "gen": "tricky",
    "params": {
     "set": "t1"
    },
    "intro": "t1",
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "tricky",
+    "trickySpot",
+    "trickyBuild",
+    "tricky",
+    "trickySpot",
+    "trickyBuild"
+   ]
   },
   {
    "id": "en-tricky2",
@@ -354,7 +403,6 @@
    "strand": "Sight words",
    "icon": "💬",
    "title": "Tricky words: he, she, we, was, you",
-   "gen": "tricky",
    "params": {
     "set": "t2"
    },
@@ -362,7 +410,15 @@
    "prereq": [
     "en-tricky1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "tricky",
+    "trickySpot",
+    "trickyBuild",
+    "tricky",
+    "trickySpot",
+    "trickyBuild"
+   ]
   },
   {
    "id": "en-tricky3",
@@ -377,7 +433,6 @@
    "strand": "Sight words",
    "icon": "📚",
    "title": "Tricky words: they, said, have, like",
-   "gen": "tricky",
    "params": {
     "set": "t3"
    },
@@ -385,7 +440,15 @@
    "prereq": [
     "en-tricky2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "tricky",
+    "trickySpot",
+    "trickyBuild",
+    "tricky",
+    "trickySpot",
+    "trickyBuild"
+   ]
   },
   {
    "id": "en-rhyme1",
@@ -400,12 +463,19 @@
    "strand": "Rhyme",
    "icon": "🎩",
    "title": "Rhyming pictures",
-   "gen": "rhyme",
    "params": {
     "easy": true
    },
-   "intro": "rhyme",
-   "group": "ll"
+   "intro": "rhyme-easy",
+   "group": "ll",
+   "seq": [
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd",
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd"
+   ]
   },
   {
    "id": "en-rhyme2",
@@ -420,12 +490,19 @@
    "strand": "Rhyme",
    "icon": "🐝",
    "title": "More rhymes",
-   "gen": "rhyme",
    "intro": "rhyme",
    "prereq": [
     "en-rhyme1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd",
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd"
+   ]
   },
   {
    "id": "en-v-animals",
@@ -440,11 +517,19 @@
    "strand": "Vocabulary",
    "icon": "🦁",
    "title": "Animal words",
-   "gen": "vocab",
    "params": {
     "set": "animals"
    },
-   "group": "ll"
+   "group": "ll",
+   "intro": "v-animals",
+   "seq": [
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard"
+   ]
   },
   {
    "id": "en-v-food",
@@ -459,11 +544,19 @@
    "strand": "Vocabulary",
    "icon": "🍎",
    "title": "Food words",
-   "gen": "vocab",
    "params": {
     "set": "food"
    },
-   "group": "ll"
+   "group": "ll",
+   "intro": "v-food",
+   "seq": [
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard"
+   ]
   },
   {
    "id": "en-v-colours",
@@ -478,11 +571,19 @@
    "strand": "Vocabulary",
    "icon": "🎨",
    "title": "Colour words",
-   "gen": "vocab",
    "params": {
     "set": "colours"
    },
-   "group": "ll"
+   "group": "ll",
+   "intro": "v-colours",
+   "seq": [
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard"
+   ]
   },
   {
    "id": "en-v-body",
@@ -497,11 +598,19 @@
    "strand": "Vocabulary",
    "icon": "✋",
    "title": "My body",
-   "gen": "vocab",
    "params": {
     "set": "body"
    },
-   "group": "ll"
+   "group": "ll",
+   "intro": "v-body",
+   "seq": [
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard"
+   ]
   },
   {
    "id": "en-v-clothes",
@@ -516,11 +625,19 @@
    "strand": "Vocabulary",
    "icon": "👕",
    "title": "Clothes",
-   "gen": "vocab",
    "params": {
     "set": "clothes"
    },
-   "group": "ll"
+   "group": "ll",
+   "intro": "v-clothes",
+   "seq": [
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard"
+   ]
   },
   {
    "id": "en-v-home",
@@ -535,11 +652,19 @@
    "strand": "Vocabulary",
    "icon": "🏠",
    "title": "At home",
-   "gen": "vocab",
    "params": {
     "set": "home"
    },
-   "group": "ll"
+   "group": "ll",
+   "intro": "v-home",
+   "seq": [
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard",
+    "vocab",
+    "vocabBoard"
+   ]
   },
   {
    "id": "en-v-travel",
@@ -554,11 +679,19 @@
    "strand": "Vocabulary",
    "icon": "🚆",
    "title": "On the move",
-   "gen": "vocab",
    "params": {
     "set": "travel"
    },
-   "group": "ll"
+   "group": "ll",
+   "intro": "v-travel",
+   "seq": [
+    "vocab",
+    "vocabBoard",
+    "vocabName",
+    "vocab",
+    "vocabBoard",
+    "vocabName"
+   ]
   },
   {
    "id": "en-vr-animals",
@@ -573,7 +706,6 @@
    "strand": "Vocabulary",
    "icon": "🐘",
    "title": "Read animal words",
-   "gen": "vocab",
    "params": {
     "set": "animals",
     "read": true
@@ -581,7 +713,16 @@
    "prereq": [
     "en-v-animals"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "vr-animals",
+   "seq": [
+    "vocab",
+    "vocabPairs",
+    "vocabName",
+    "vocabBoard",
+    "vocabPairs",
+    "vocab"
+   ]
   },
   {
    "id": "en-vr-food",
@@ -596,7 +737,6 @@
    "strand": "Vocabulary",
    "icon": "🍌",
    "title": "Read food words",
-   "gen": "vocab",
    "params": {
     "set": "food",
     "read": true
@@ -604,7 +744,16 @@
    "prereq": [
     "en-v-food"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "vr-food",
+   "seq": [
+    "vocab",
+    "vocabPairs",
+    "vocabName",
+    "vocabBoard",
+    "vocabPairs",
+    "vocab"
+   ]
   },
   {
    "id": "en-vr-clothes",
@@ -619,7 +768,6 @@
    "strand": "Vocabulary",
    "icon": "🧦",
    "title": "Read clothes words",
-   "gen": "vocab",
    "params": {
     "set": "clothes",
     "read": true
@@ -627,7 +775,16 @@
    "prereq": [
     "en-v-clothes"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "vr-clothes",
+   "seq": [
+    "vocab",
+    "vocabPairs",
+    "vocabName",
+    "vocabBoard",
+    "vocabPairs",
+    "vocab"
+   ]
   },
   {
    "id": "en-story1",
@@ -642,7 +799,6 @@
    "strand": "Reading",
    "icon": "🐱",
    "title": "Story: Sam and the cat",
-   "gen": "story",
    "params": {
     "ids": [
      "cat"
@@ -652,7 +808,16 @@
    "prereq": [
     "en-blend1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "story-cat",
+   "seq": [
+    "story",
+    "story",
+    "storyOrder",
+    "story",
+    "story",
+    "story"
+   ]
   },
   {
    "id": "en-story2",
@@ -667,7 +832,6 @@
    "strand": "Reading",
    "icon": "🐔",
    "title": "Story: The red hen",
-   "gen": "story",
    "params": {
     "ids": [
      "hen"
@@ -677,7 +841,16 @@
    "prereq": [
     "en-story1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "story-hen",
+   "seq": [
+    "story",
+    "story",
+    "storyOrder",
+    "story",
+    "story",
+    "story"
+   ]
   },
   {
    "id": "en-story3",
@@ -692,7 +865,6 @@
    "strand": "Reading",
    "icon": "🚌",
    "title": "Story: Pip and the bus",
-   "gen": "story",
    "params": {
     "ids": [
      "bus"
@@ -702,7 +874,16 @@
    "prereq": [
     "en-story2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "story-bus",
+   "seq": [
+    "story",
+    "story",
+    "storyOrder",
+    "story",
+    "story",
+    "story"
+   ]
   },
   {
    "id": "en-story4",
@@ -717,7 +898,6 @@
    "strand": "Reading",
    "icon": "🦊",
    "title": "Story: The fox and the box",
-   "gen": "story",
    "params": {
     "ids": [
      "fox"
@@ -727,7 +907,16 @@
    "prereq": [
     "en-story3"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "story-fox",
+   "seq": [
+    "story",
+    "story",
+    "storyOrder",
+    "story",
+    "story",
+    "story"
+   ]
   },
   {
    "id": "en-story5",
@@ -742,7 +931,6 @@
    "strand": "Reading",
    "icon": "🪁",
    "title": "Story: Jen's red kite",
-   "gen": "story",
    "params": {
     "ids": [
      "kite"
@@ -752,7 +940,16 @@
    "prereq": [
     "en-story4"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "story-kite",
+   "seq": [
+    "story",
+    "story",
+    "storyOrder",
+    "story",
+    "story",
+    "story"
+   ]
   },
   {
    "id": "en-story6",
@@ -767,7 +964,6 @@
    "strand": "Reading",
    "icon": "🐛",
    "title": "Story: Ben and the bug",
-   "gen": "story",
    "params": {
     "ids": [
      "bug"
@@ -777,7 +973,16 @@
    "prereq": [
     "en-story5"
    ],
-   "group": "ll"
+   "group": "ll",
+   "intro": "story-bug",
+   "seq": [
+    "story",
+    "story",
+    "storyOrder",
+    "story",
+    "story",
+    "story"
+   ]
   },
   {
    "id": "en-sp-teams1",

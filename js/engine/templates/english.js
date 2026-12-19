@@ -52,7 +52,7 @@ export const blend = {
     host.innerHTML = `<div class="t-blend"><div class="tiles">${d.sounds.map((s, i) => `<button class="tile" data-i="${i}">${esc(s)}</button>`).join('')}</div>
       <div class="mouthbox" aria-live="polite"></div>${opts(d)}</div>`;
     const mb = host.querySelector('.mouthbox');
-    $$('.tile', host).forEach(b => b.onclick = () => { $$('.tile', host).forEach(x => x.classList.toggle('on', x === b)); b.classList.add('seen'); sfx.tap(); squash(b); mb.innerHTML = mouth(d.sounds[+b.dataset.i]); });
+    $$('.tile', host).forEach(b => b.onclick = () => { $$('.tile', host).forEach(x => x.classList.toggle('on', x === b)); b.classList.add('seen'); sfx.tap(); squash(b); mb.innerHTML = mouth(d.sounds[+b.dataset.i]); if ($$('.tile:not(.seen)', host).length === 0) setTimeout(() => host.querySelector('.tiles').classList.add('joined'), 400); });
     const g = optionsGrid(host, d, ctx, () => say(d.word, true));
     return { hint(l) {
       $$('.tile', host).forEach((b, i) => setTimeout(() => { b.classList.add('on'); squash(b); mb.innerHTML = mouth(d.sounds[i]); setTimeout(() => b.classList.remove('on'), 500); }, i * 650));
@@ -80,18 +80,44 @@ export const spell = {
   }
 };
 
+// A picture storybook: one page at a time, with page turns, tappable words and "Read to me" that reads on page by page.
+export function storybook(el, st, onCleanup) {
+  const pages = st.pages || [[st.pic, st.text]];
+  let k = 0, reading = false;
+  el.innerHTML = `<article class="storycard${st.pages ? ' book' : ''}"><div class="stop"><span class="pic">${st.pic}</span><h3>${esc(st.title)}</h3><button class="btn readme">${ICON.speak}<span>Read to me</span></button></div>
+    <div class="bpage"><div class="bpic" aria-hidden="true"></div><p class="stext"></p></div>
+    ${pages.length > 1 ? `<div class="bnav"><button class="btn bprev" aria-label="Previous page">◀</button><span class="bdots">${pages.map(() => '<i></i>').join('')}</span><button class="btn bnext" aria-label="Next page">▶</button></div>` : ''}</article>`;
+  const txt = el.querySelector('.stext'), pic = el.querySelector('.bpic'), rb = el.querySelector('.readme');
+  const draw = () => {
+    const [e, line] = pages[k];
+    pic.textContent = st.pages ? e : ''; pic.hidden = !st.pages;
+    txt.innerHTML = line.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<button class="wd" data-w="${esc(w.replace(/[^A-Za-z'-]/g, ''))}">${esc(w)}</button>`).join('');
+    el.querySelectorAll('.bdots i').forEach((d, j) => d.classList.toggle('on', j <= k));
+    const pv = el.querySelector('.bprev'), nx = el.querySelector('.bnext');
+    if (pv) { pv.disabled = k === 0; nx.disabled = k === pages.length - 1; }
+    el.querySelector('.bpage').animate?.([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+  };
+  const stop = () => { reading = false; rb.classList.remove('on'); readAlong([]); };
+  const readOn = () => { readAlong([...txt.querySelectorAll('.wd')], { onEnd: () => { if (!reading) return; if (k < pages.length - 1) { k++; draw(); setTimeout(() => reading && readOn(), 450); } else stop(); } }); };
+  const go = d => { stop(); k = Math.max(0, Math.min(pages.length - 1, k + d)); sfx.tap(); draw(); };
+  txt.addEventListener('click', e => { const b = e.target.closest('.wd'); if (b && b.dataset.w) { say(b.dataset.w); squash(b); } });
+  rb.onclick = () => { if (reading) return stop(); reading = true; rb.classList.add('on'); readOn(); };
+  el.querySelector('.bprev')?.addEventListener('click', () => go(-1));
+  el.querySelector('.bnext')?.addEventListener('click', () => go(1));
+  onCleanup?.(stop);
+  draw();
+}
+
 export const story = {
   render(host, act, ctx) {
     const d = act.data, st = d.story;
-    const words = st.text.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<button class="wd" data-w="${esc(w.replace(/[^A-Za-z'-]/g, ''))}">${esc(w)}</button>`).join('');
-    host.innerHTML = `<div class="t-story"><article class="storycard"><div class="stop"><span class="pic">${st.pic}</span><h3>${esc(st.title)}</h3><button class="btn readme">${ICON.speak}<span>Read to me</span></button></div><p class="stext">${words}</p></article>${opts(d)}</div>`;
-    host.querySelector('.stext').addEventListener('click', e => { const b = e.target.closest(".wd"); if (b && b.dataset.w) { say(b.dataset.w); squash(b); } });
-    host.querySelector('.readme').onclick = e => { const b = e.currentTarget; b.classList.add('on'); readAlong([...host.querySelectorAll('.stext .wd')], { onEnd: () => b.classList.remove('on') }); };
-    ctx.onCleanup(() => readAlong([]));
+    host.innerHTML = `<div class="t-story"><div class="sbook"></div>${opts(d)}</div>`;
+    storybook(host.querySelector('.sbook'), st, f => ctx.onCleanup(f));
     const g = optionsGrid(host, d, ctx);
     return { hint: l => g.hint(l, act.answer) };
   }
 };
+
 
 // Tap a word in a sentence (find the verb, the word that needs a capital…).
 export const tapword = {
@@ -114,7 +140,7 @@ export const order = {
     host.innerHTML = `<div class="t-order"><div class="oline" aria-live="polite"></div><div class="otiles">${d.tiles.map((w, i) => `<button class="ot" data-i="${i}">${esc(w)}</button>`).join('')}</div>
       <div class="row spellrow"><button class="btn oback">⌫</button><button class="btn primary ocheck" disabled>${t('ui.check')}</button></div></div>`;
     const ol = host.querySelector('.oline'), tiles = $$('.ot', host), chk = host.querySelector('.ocheck');
-    const draw = () => { ol.innerHTML = line.length ? line.map((i, k) => `<button class="ow" data-k="${k}">${esc(d.tiles[i])}</button>`).join(' ') : '<span class="ohint">Tap the words in order.</span>'; tiles.forEach((b, i) => { b.disabled = line.includes(i); }); chk.disabled = line.length !== d.n; };
+    const draw = () => { ol.innerHTML = line.length ? line.map((i, k) => `<button class="ow" data-k="${k}">${esc(d.tiles[i])}</button>`).join(' ') : `<span class="ohint">${d.sentences ? 'Tap what happened first.' : 'Tap the words in order.'}</span>`; tiles.forEach((b, i) => { b.disabled = line.includes(i); }); chk.disabled = line.length !== d.n; };
     tiles.forEach((b, i) => b.onclick = () => { line.push(i); sfx.pop(); draw(); });
     ol.addEventListener('click', e => { const b = e.target.closest('.ow'); if (b) { line.splice(+b.dataset.k); sfx.tap(); draw(); } });
     host.querySelector('.oback').onclick = () => { line.pop(); sfx.tap(); draw(); };
@@ -134,7 +160,7 @@ const finish = (ctx, slips) => ctx.submit('done', { assisted: slips > 0 });
 export const sortit = {
   render(host, act, ctx) {
     const d = act.data; let picked = null, slips = 0, left = d.words.length;
-    host.innerHTML = `<div class="t-esort${d.big ? ' big' : ''}"><div class="echips">${d.words.map((x, i) => `<button class="echip" data-i="${i}">${esc(x.w)}</button>`).join('')}</div>
+    host.innerHTML = `<div class="t-esort${d.big ? ' big' : ''}${d.cls ? ' ' + d.cls : ''}"><div class="echips">${d.words.map((x, i) => `<button class="echip" data-i="${i}">${esc(x.w)}</button>`).join('')}</div>
       <div class="boxes n${d.boxes.length}">${d.boxes.map(b => `<div class="sbox" role="button" tabindex="0" data-b="${esc(b)}"><b>${esc(b)}</b><div class="sin"></div></div>`).join('')}</div></div>`;
     const boxes = $$('.sbox', host), chips = $$('.echip', host);
     const place = (el, box) => {
@@ -155,7 +181,7 @@ export const pairs = {
   render(host, act, ctx) {
     const d = act.data; let sel = null, slips = 0, done = 0;
     const partner = Object.fromEntries(d.pairs);
-    host.innerHTML = `<div class="t-pairs"><div class="pcol">${d.left.map((w, i) => `<button class="pw L" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+    host.innerHTML = `<div class="t-pairs${d.pics ? ' pics' : ''}"><div class="pcol">${d.left.map((w, i) => `<button class="pw L" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
       <div class="pcol">${d.right.map(w => `<button class="pw R" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
     const L = $$('.pw.L', host), Rr = $$('.pw.R', host), colours = ['#ffd43b', '#74c0fc', '#8ce99a', '#ffa8a8'];
     L.forEach(b => b.onclick = () => { if (b.disabled) return; sel = b; L.forEach(x => x.classList.toggle('is-sel', x === b)); sfx.tap(); });
