@@ -214,7 +214,7 @@ def run(size):
             p.wait_for_selector(sel, timeout=6000)
             if track == 'reading' and 'Read' in name:
                 p.click('.t-blend .tile[data-i="0"]'); check(tag + 'blending: tapping a letter shows its mouth picture', p.locator('.mouthbox .mth').count() == 1)
-            if 'story' in sel: check(tag + 'story: US spelling and tappable words', p.locator('.stext .wd').count() > 10)
+            if 'story' in sel: check(tag + 'story: US spelling and tappable words', p.locator('.stext .wd').count() >= 3)
             before = p.evaluate("JSON.stringify(window.__act.data)"); answer_item(p)
             p.wait_for_function("(b) => JSON.stringify(window.__act.data) !== b || document.querySelector('.results')", arg=before, timeout=8000)
             check(tag + f'{name}: right answer accepted', True)

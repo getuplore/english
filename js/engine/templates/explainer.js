@@ -4,7 +4,8 @@ import { esc, squash, wiggle, popIn, RM, toast } from '../../core/ui.js';
 import { t } from '../../core/i18n.js';
 import { sfx, say, speechRate, voiceOn } from '../../core/audio.js';
 import { ICON, PIP, mouth } from '../../core/art.js';
-import { sortit, spell } from './english.js';
+import { sortit, spell, storybook } from './english.js';
+import { STORIES } from '../../content/words.js';
 
 const VOICE_OFF = 'Voice is turned off. Turn it on in Grown-ups on the Uplore home page.';
 // The pieces of a frame that appear one after another: lines, table rows, word chips, examples.
@@ -31,7 +32,7 @@ function stars(el) {
 
 export function explainer(host, ex) {
   return new Promise(resolve => {
-    let i = 0, timers = [];
+    let i = 0, timers = [], bookStop = null;
     const mode = document.documentElement.dataset.mode, guide = mode !== 'adult';
     // Classroom mode: the teacher sets the pace. Nothing moves or speaks until they click.
     const classMode = document.documentElement.classList.contains('classmode');
@@ -68,7 +69,7 @@ export function explainer(host, ex) {
     // In classroom mode, Next shows the next piece first, then the next screen.
     const revealNext = () => { const b = fr.querySelector('.beat:not(.in)'); if (!b) return false; b.classList.add('in'); sfx.tick(); return true; };
     const show = () => {
-      clear();
+      clear(); bookStop?.(); bookStop = null;
       fr.innerHTML = ex.frames[i].html; fr.animate?.([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
       build();
       // A "try it" frame: one question with Pip before practice. Next waits for a first answer.
@@ -107,9 +108,9 @@ export function explainer(host, ex) {
       const sl = ex.frames[i].slide;
       if (sl) {
         nx.disabled = !sl.done;
-        const box = document.createElement('div'); box.className = 'exslide';
+        const box = document.createElement('div'); box.className = 'exslide' + (sl.hide ? ' hide' : '');
         box.innerHTML = `<div class="sltiles">${sl.sounds.map((s, k) => `<button class="sltile" data-k="${k}"><b>${esc(s)}</b><i class="sldot"></i></button>`).join('')}</div>
-          <div class="slmouth" aria-hidden="true"></div><button class="btn primary slpush" disabled>👉 Push together 👈</button><div class="slpic" aria-live="polite"></div><p class="exfb" role="status"></p>`;
+          <div class="slmouth" aria-hidden="true"></div><button class="btn primary slpush" disabled${sl.hide ? ' hidden' : ''}>👉 Push together 👈</button><div class="slpic" aria-live="polite"></div><p class="exfb" role="status"></p>`;
         fr.append(box);
         const tiles = [...box.querySelectorAll('.sltile')], push = box.querySelector('.slpush'), mb = box.querySelector('.slmouth');
         let next = 0;
@@ -125,7 +126,7 @@ export function explainer(host, ex) {
           if (box.classList.contains('joined')) { say(sl.word); squash(box.querySelector('.sltiles')); return; }
           if (k !== next) { wiggle(tiles[next]); sfx.boing(); return; }
           b.classList.add('on'); squash(b); sfx.pop(); mb.innerHTML = mouth(sl.sounds[k]); next++;
-          if (next === tiles.length) { push.disabled = false; push.classList.add('glow'); }
+          if (next === tiles.length) { if (sl.hide) setTimeout(() => reveal(false), 350); else { push.disabled = false; push.classList.add('glow'); } }
         });
         push.onclick = () => { sfx.tap(); reveal(false); };
         if (sl.done) { tiles.forEach(b => b.classList.add('on')); reveal(true); }
@@ -145,12 +146,17 @@ export function explainer(host, ex) {
         });
         if (sp.done) win(true);
       }
+      // A storybook frame: read the story page by page.
+      if (ex.frames[i].book) {
+        const box = document.createElement('div'); box.className = 'exbook'; fr.append(box);
+        storybook(box, STORIES[ex.frames[i].book], f => { bookStop = f; });
+      }
       host.querySelectorAll('.exdots i').forEach((d, k) => d.classList.toggle('on', k <= i));
       host.querySelector('.exback').disabled = i === 0;
       host.querySelector('.exnext').textContent = i === ex.frames.length - 1 ? t('ex.start') : t('ui.next');
       if (!classMode) say(ex.frames[i].say);
     };
-    const finish = () => { clear(); resolve(); };
+    const finish = () => { clear(); bookStop?.(); resolve(); };
     host.querySelector('.exnext').onclick = () => { sfx.tap(); if (classMode && revealNext()) return; if (i < ex.frames.length - 1) { i++; show(); } else finish(); };
     host.querySelector('.exback').onclick = () => { if (i > 0) { i--; show(); } };
     host.querySelector('.exsay').onclick = () => { revealAll(); if (!voiceOn()) toast(VOICE_OFF); say(ex.frames[i].say); };

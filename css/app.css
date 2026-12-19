@@ -982,3 +982,19 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .lookc{border:3px solid var(--line)}
 .exspot .tapw{font:700 26px/1.5 var(--font);padding:2px 12px}
 .lword mark{background:#ffe066;border-radius:6px;padding:0 2px;color:inherit}
+/* Little-learner storybook: one page at a time. */
+.storycard.book .bpage{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px}
+.bpic{font-size:72px;line-height:1.1;text-align:center;letter-spacing:4px}
+.storycard.book .stext{text-align:center;min-height:2.4em}
+.bnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.bnav .btn{min-width:56px;font-size:20px}
+.bdots{display:flex;gap:6px}.bdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bdots i.on{background:var(--acc)}
+.t-ex .exbook .storycard{margin-bottom:6px}
+.exslide.hide .sltile:not(.on) b{visibility:hidden}
+.lwords.vw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto}
+.lwords.vw .lword .swatch{width:54px;height:54px;border-radius:50%;display:block;margin:0 auto}
+.swatch.big{width:120px;height:120px;border-radius:50%;display:block}
+.mword{font:800 48px/1 "Baloo 2",system-ui;letter-spacing:6px;text-align:center;margin-top:6px}.mword .gap{color:var(--acc)}
+.t-order .ot,.t-order .ow{white-space:normal}
+.t-choose .show:has(.mword){flex-direction:column}
+.mword{display:block;width:100%}.mword .gap{display:inline-block;width:.7em;border-bottom:5px solid var(--acc);color:transparent;background:none;min-width:0;padding:0}
