@@ -196,15 +196,22 @@
    "strand": "Blending",
    "icon": "📌",
    "title": "Read words: s a t p i n m d",
-   "gen": "blend",
    "params": {
     "upTo": "s2"
    },
-   "intro": "blend",
+   "intro": "blend-s2",
    "prereq": [
     "en-s2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend2",
@@ -219,15 +226,22 @@
    "strand": "Blending",
    "icon": "🐶",
    "title": "Read words: up to g o c k",
-   "gen": "blend",
    "params": {
     "upTo": "s3"
    },
-   "intro": "blend",
+   "intro": "blend-s3",
    "prereq": [
     "en-blend1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend3",
@@ -242,15 +256,22 @@
    "strand": "Blending",
    "icon": "🐔",
    "title": "Read words: up to e u r h",
-   "gen": "blend",
    "params": {
     "upTo": "s4"
    },
-   "intro": "blend",
+   "intro": "blend-s4",
    "prereq": [
     "en-blend2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend4",
@@ -265,15 +286,22 @@
    "strand": "Blending",
    "icon": "🦊",
    "title": "Read words: all the sounds",
-   "gen": "blend",
    "params": {
     "upTo": "s6"
    },
-   "intro": "blend",
+   "intro": "blend-s6",
    "prereq": [
     "en-blend3"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-spell1",
