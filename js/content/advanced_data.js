@@ -3,6 +3,56 @@
 // When a set has an ask, the item is shown on a card under it; otherwise the item itself is the question.
 
 export const MCQ = {
+  tion: { ask: 'Choose the correct spelling.', hint: 'A person from an -ic word: -cian. A word ending in d, de, se or ss: -sion. A word ending in t or te: -tion.', items: [
+    ['music → ?', 'musician', ['musition', 'musicion'], 'music ends in -ic and it is a person: -cian.'],
+    ['magic → ?', 'magician', ['magition', 'magicion'], 'A person from an -ic word: -cian.'],
+    ['electric → ?', 'electrician', ['electrition', 'electricion'], 'A person from an -ic word: -cian.'],
+    ['politics → ?', 'politician', ['politition', 'politicion'], 'A person from an -ic word: -cian.'],
+    ['decide → ?', 'decision', ['decition', 'decicion'], 'decide ends in -de: -sion.'],
+    ['explode → ?', 'explosion', ['explotion', 'explocion'], 'explode ends in -de: -sion.'],
+    ['confuse → ?', 'confusion', ['confution', 'confusian'], 'confuse ends in -se: -sion.'],
+    ['discuss → ?', 'discussion', ['discution', 'discusion'], 'discuss ends in -ss: -ssion.'],
+    ['extend → ?', 'extension', ['extention', 'extencion'], 'extend ends in d: -sion.'],
+    ['invent → ?', 'invention', ['invension', 'inventian'], 'invent ends in t: -tion.'],
+    ['educate → ?', 'education', ['educasion', 'educatian'], 'educate ends in -te: -tion.'],
+    ['complete → ?', 'completion', ['completian', 'complesion'], 'complete ends in -te: -tion.'],
+    ['act → ?', 'action', ['acsion', 'actian'], 'act ends in t: -tion.']] },
+  double: { ask: 'Add the ending. Which is spelt correctly?', hint: 'Say the word. If the stress is on the last part and it ends in one vowel + one consonant, double the last letter (be-GIN → beginning). If not, do not double (VIS-it → visited).', items: [
+    ['begin + ing', 'beginning', ['begining'], 'be-GIN: stress at the end, so double the n.'],
+    ['forget + ing', 'forgetting', ['forgeting'], 'for-GET: stress at the end, so double the t.'],
+    ['occur + ed', 'occurred', ['occured'], 'oc-CUR: stress at the end, so double the r.'],
+    ['prefer + ed', 'preferred', ['prefered'], 'pre-FER: stress at the end, so double the r.'],
+    ['permit + ed', 'permitted', ['permited'], 'per-MIT: stress at the end, so double the t.'],
+    ['admit + ed', 'admitted', ['admited'], 'ad-MIT: stress at the end, so double the t.'],
+    ['refer + ing', 'referring', ['refering'], 're-FER: stress at the end, so double the r.'],
+    ['visit + ed', 'visited', ['visitted'], 'VIS-it: stress at the start, so do not double.'],
+    ['open + ing', 'opening', ['openning'], 'O-pen: stress at the start, so do not double.'],
+    ['garden + er', 'gardener', ['gardenner'], 'GAR-den: stress at the start, so do not double.'],
+    ['offer + ed', 'offered', ['offerred'], 'OF-fer: stress at the start, so do not double.'],
+    ['limit + ed', 'limited', ['limitted'], 'LIM-it: stress at the start, so do not double.'],
+    ['happen + ing', 'happening', ['happenning'], 'HAP-pen: stress at the start, so do not double.']] },
+  fronted: { ask: 'Move the underlined words to the front. Which is punctuated correctly?', hint: 'When a time, place or "how" phrase starts the sentence, put a comma straight after it.', items: [
+    ['We went to the beach <u>after lunch</u>.', 'After lunch, we went to the beach.', ['After lunch we, went to the beach.', 'After, lunch we went to the beach.'], 'The comma comes right after the opening phrase.'],
+    ['The fox crept across the garden <u>silently</u>.', 'Silently, the fox crept across the garden.', ['Silently the fox, crept across the garden.', 'Silently, the fox crept, across the garden.'], 'The comma comes right after the opening word.'],
+    ['We played board games <u>during the storm</u>.', 'During the storm, we played board games.', ['During, the storm we played board games.', 'During the storm we, played board games.'], 'The comma comes right after the opening phrase.'],
+    ['The children waited <u>outside the hall</u>.', 'Outside the hall, the children waited.', ['Outside, the hall the children waited.', 'Outside the hall the children, waited.'], 'The comma comes right after the opening phrase.'],
+    ['She opened the letter <u>with shaking hands</u>.', 'With shaking hands, she opened the letter.', ['With shaking hands she, opened the letter.', 'With, shaking hands she opened the letter.'], 'The comma comes right after the opening phrase.'],
+    ['Everyone cheered <u>as the rocket took off</u>.', 'As the rocket took off, everyone cheered.', ['As the rocket, took off everyone cheered.', 'As the rocket took off everyone, cheered.'], 'The comma comes right after the opening clause.'],
+    ['I will tidy my room <u>tomorrow morning</u>.', 'Tomorrow morning, I will tidy my room.', ['Tomorrow, morning I will tidy my room.', 'Tomorrow morning I, will tidy my room.'], 'The comma comes right after the opening phrase.']] },
+  fragment: { ask: 'Which is a complete sentence?', hint: 'A complete sentence has someone or something doing an action, and it makes sense on its own.', items: [
+    ['', 'The dog barked all night.', ['Barking all night.', 'Because the dog barked all night.'], 'It says who (the dog) and what they did (barked), and it makes sense alone.'],
+    ['', 'We left early because it was raining.', ['Because it was raining.', 'Leaving early in the rain.'], '"Because it was raining" needs a main part to hang on.'],
+    ['', 'The girl who won the race was delighted.', ['The girl who won the race.', 'Who won the race and was delighted.'], 'We need to know what happened to the girl: she was delighted.'],
+    ['', 'After the film ended, we went home.', ['After the film ended.', 'After the film ended and going home.'], '"After the film ended" is only the opening part.'],
+    ['', 'My brother loves football.', ['Loves football.', 'My brother, who loves football.'], 'It has who (my brother) and the verb (loves).'],
+    ['', 'Although it was cold, we swam in the sea.', ['Although it was cold.', 'Although it was cold and swimming in the sea.'], '"Although it was cold" cannot stand alone.']] },
+  parenth: { ask: 'Which uses commas correctly to add extra detail?', hint: 'Extra detail goes between two commas. Take it out and the sentence still works.', items: [
+    ['', 'My grandmother, who is eighty, still swims every day.', ['My grandmother who is eighty, still swims every day.', 'My grandmother, who is eighty still swims every day.'], 'Commas on both sides of "who is eighty".'],
+    ['', 'Priya, our new captain, scored twice.', ['Priya our new captain, scored twice.', 'Priya, our new captain scored twice.'], 'Commas on both sides of "our new captain".'],
+    ['', 'The castle, built in 1450, is open to visitors.', ['The castle built in 1450, is open to visitors.', 'The castle, built in 1450 is open to visitors.'], 'Commas on both sides of "built in 1450".'],
+    ['', 'Our dog, a lively spaniel, chased the ball.', ['Our dog a lively spaniel, chased the ball.', 'Our dog, a lively spaniel chased the ball.'], 'Commas on both sides of "a lively spaniel".'],
+    ['', 'The river, swollen by the rain, burst its banks.', ['The river swollen by the rain, burst its banks.', 'The river, swollen by the rain burst its banks.'], 'Commas on both sides of "swollen by the rain".'],
+    ['', 'Jupiter, the largest planet, has many moons.', ['Jupiter the largest planet, has many moons.', 'Jupiter, the largest planet has many moons.'], 'Commas on both sides of "the largest planet".']] },
   // ================= Grammar, Grades 9–12 =================
   clause: { ask: 'Which part is the subordinate clause (it cannot stand alone)?', hint: 'A subordinate clause often starts with when, if, because, although, while, since or who.', items: [
     ['Although the road was icy, the bus arrived on time.', 'Although the road was icy', ['the bus arrived on time', 'on time'], '"Although the road was icy" does not make sense on its own.'],
