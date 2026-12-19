@@ -929,3 +929,7 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .t-esort.big .sbox>b::before{content:"🧺 ";font-size:34px;vertical-align:middle}
 .t-esort.big .echip{font-size:22px;padding:10px 14px}
 .lword.lchant{align-items:center}.lword.lchant .lw{display:inline-block;line-height:1.1}.lword.lchant mark{display:inline-block;line-height:1.1;padding:0 2px}
+/* Level chips on the home screen: jump to a level or open them all */
+.lvlbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.lvc{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 15px/1.2 "Baloo 2",system-ui;cursor:pointer;min-height:40px}
+.lvc.mine{border-color:var(--acc)}.lvc.on{background:var(--acc);border-color:var(--acc);color:#fff}
