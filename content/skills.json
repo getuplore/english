@@ -196,15 +196,22 @@
    "strand": "Blending",
    "icon": "📌",
    "title": "Read words: s a t p i n m d",
-   "gen": "blend",
    "params": {
     "upTo": "s2"
    },
-   "intro": "blend",
+   "intro": "blend-s2",
    "prereq": [
     "en-s2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend2",
@@ -219,15 +226,22 @@
    "strand": "Blending",
    "icon": "🐶",
    "title": "Read words: up to g o c k",
-   "gen": "blend",
    "params": {
     "upTo": "s3"
    },
-   "intro": "blend",
+   "intro": "blend-s3",
    "prereq": [
     "en-blend1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend3",
@@ -242,15 +256,22 @@
    "strand": "Blending",
    "icon": "🐔",
    "title": "Read words: up to e u r h",
-   "gen": "blend",
    "params": {
     "upTo": "s4"
    },
-   "intro": "blend",
+   "intro": "blend-s4",
    "prereq": [
     "en-blend2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-blend4",
@@ -265,15 +286,22 @@
    "strand": "Blending",
    "icon": "🦊",
    "title": "Read words: all the sounds",
-   "gen": "blend",
    "params": {
     "upTo": "s6"
    },
-   "intro": "blend",
+   "intro": "blend-s6",
    "prereq": [
     "en-blend3"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "blend",
+    "readPairs",
+    "blendBuild",
+    "blend",
+    "readPairs",
+    "blendBuild"
+   ]
   },
   {
    "id": "en-spell1",
@@ -334,12 +362,19 @@
    "strand": "Sight words",
    "icon": "👀",
    "title": "Tricky words: I, the, to, no, go",
-   "gen": "tricky",
    "params": {
     "set": "t1"
    },
    "intro": "t1",
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "tricky",
+    "trickySpot",
+    "trickyBuild",
+    "tricky",
+    "trickySpot",
+    "trickyBuild"
+   ]
   },
   {
    "id": "en-tricky2",
@@ -354,7 +389,6 @@
    "strand": "Sight words",
    "icon": "💬",
    "title": "Tricky words: he, she, we, was, you",
-   "gen": "tricky",
    "params": {
     "set": "t2"
    },
@@ -362,7 +396,15 @@
    "prereq": [
     "en-tricky1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "tricky",
+    "trickySpot",
+    "trickyBuild",
+    "tricky",
+    "trickySpot",
+    "trickyBuild"
+   ]
   },
   {
    "id": "en-tricky3",
@@ -377,7 +419,6 @@
    "strand": "Sight words",
    "icon": "📚",
    "title": "Tricky words: they, said, have, like",
-   "gen": "tricky",
    "params": {
     "set": "t3"
    },
@@ -385,7 +426,15 @@
    "prereq": [
     "en-tricky2"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "tricky",
+    "trickySpot",
+    "trickyBuild",
+    "tricky",
+    "trickySpot",
+    "trickyBuild"
+   ]
   },
   {
    "id": "en-rhyme1",
@@ -400,12 +449,19 @@
    "strand": "Rhyme",
    "icon": "🎩",
    "title": "Rhyming pictures",
-   "gen": "rhyme",
    "params": {
     "easy": true
    },
-   "intro": "rhyme",
-   "group": "ll"
+   "intro": "rhyme-easy",
+   "group": "ll",
+   "seq": [
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd",
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd"
+   ]
   },
   {
    "id": "en-rhyme2",
@@ -420,12 +476,19 @@
    "strand": "Rhyme",
    "icon": "🐝",
    "title": "More rhymes",
-   "gen": "rhyme",
    "intro": "rhyme",
    "prereq": [
     "en-rhyme1"
    ],
-   "group": "ll"
+   "group": "ll",
+   "seq": [
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd",
+    "rhyme",
+    "rhymeSort",
+    "rhymeOdd"
+   ]
   },
   {
    "id": "en-v-animals",

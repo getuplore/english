@@ -3,7 +3,7 @@
 import { esc, squash, wiggle, popIn, RM, toast } from '../../core/ui.js';
 import { t } from '../../core/i18n.js';
 import { sfx, say, speechRate, voiceOn } from '../../core/audio.js';
-import { ICON, PIP } from '../../core/art.js';
+import { ICON, PIP, mouth } from '../../core/art.js';
 import { sortit, spell } from './english.js';
 
 const VOICE_OFF = 'Voice is turned off. Turn it on in Grown-ups on the Uplore home page.';
@@ -92,7 +92,7 @@ export function explainer(host, ex) {
       if (so) {
         nx.disabled = !so.done;
         const box = document.createElement('div'); box.className = 'exsort'; fr.append(box);
-        sortit.render(box, { data: { boxes: so.boxes, words: so.words, big: true } }, { submit: () => { so.done = true; nx.disabled = false; cheer(); sfx.chime(); if (so.right) { box.insertAdjacentHTML('beforeend', `<p class="exfb ok" role="status">${esc(so.right)}</p>`); say(so.right); } return { ok: true }; } });
+        sortit.render(box, { data: { boxes: so.boxes, words: so.words, big: true, cls: so.cls } }, { submit: () => { so.done = true; nx.disabled = false; cheer(); sfx.chime(); if (so.right) { box.insertAdjacentHTML('beforeend', `<p class="exfb ok" role="status">${esc(so.right)}</p>`); say(so.right); } return { ok: true }; } });
       }
       // A "build it" frame: tap the letters in order to make the word.
       const bu = ex.frames[i].build;
@@ -102,6 +102,48 @@ export function explainer(host, ex) {
         spell.render(box, { answer: bu.word, data: { word: bu.word, pic: bu.pic, tiles: bu.tiles, n: bu.word.length } }, { submit: a => {
           if (a !== bu.word) { sfx.boing(); say(bu.wrong || 'Try again.'); return { ok: false }; }
           bu.done = true; nx.disabled = false; cheer(); sfx.chime(); stars(box.querySelector('.slots')); const ok = bu.right || `Yes! ${bu.word}!`; box.insertAdjacentHTML('beforeend', `<p class="exfb ok" role="status">${esc(ok)}</p>`); say(ok); return { ok: true }; } });
+      }
+      // A "push together" frame: tap each letter (say its sound), then push the sounds together to read the word.
+      const sl = ex.frames[i].slide;
+      if (sl) {
+        nx.disabled = !sl.done;
+        const box = document.createElement('div'); box.className = 'exslide';
+        box.innerHTML = `<div class="sltiles">${sl.sounds.map((s, k) => `<button class="sltile" data-k="${k}"><b>${esc(s)}</b><i class="sldot"></i></button>`).join('')}</div>
+          <div class="slmouth" aria-hidden="true"></div><button class="btn primary slpush" disabled>👉 Push together 👈</button><div class="slpic" aria-live="polite"></div><p class="exfb" role="status"></p>`;
+        fr.append(box);
+        const tiles = [...box.querySelectorAll('.sltile')], push = box.querySelector('.slpush'), mb = box.querySelector('.slmouth');
+        let next = 0;
+        const reveal = quiet => {
+          box.classList.add('joined'); push.hidden = true; mb.innerHTML = '';
+          box.querySelector('.slpic').innerHTML = `<span class="pic">${sl.pic}</span><b>${esc(sl.word)}</b>`;
+          const fb = box.querySelector('.exfb'); fb.textContent = sl.right; fb.className = 'exfb ok';
+          if (quiet) return;
+          sl.done = true; nx.disabled = false; cheer(); sfx.chime(); stars(box.querySelector('.slpic')); say(sl.right);
+        };
+        tiles.forEach(b => b.onclick = () => {
+          const k = +b.dataset.k;
+          if (box.classList.contains('joined')) { say(sl.word); squash(box.querySelector('.sltiles')); return; }
+          if (k !== next) { wiggle(tiles[next]); sfx.boing(); return; }
+          b.classList.add('on'); squash(b); sfx.pop(); mb.innerHTML = mouth(sl.sounds[k]); next++;
+          if (next === tiles.length) { push.disabled = false; push.classList.add('glow'); }
+        });
+        push.onclick = () => { sfx.tap(); reveal(false); };
+        if (sl.done) { tiles.forEach(b => b.classList.add('on')); reveal(true); }
+      }
+      // A "spot it" frame: tap the word in the sentence.
+      const sp = ex.frames[i].spot;
+      if (sp) {
+        nx.disabled = !sp.done;
+        const box = document.createElement('div'); box.className = 'exspot';
+        box.innerHTML = `<p class="tapsent">${sp.words.map((w, k) => `<button class="tapw" data-k="${k}">${esc(w)}</button>`).join(' ')}</p><p class="exfb" role="status"></p>`;
+        fr.append(box);
+        const fb = box.querySelector('.exfb');
+        const win = quiet => { box.querySelector(`[data-k="${sp.answer}"]`).classList.add('ok'); fb.textContent = sp.right; fb.className = 'exfb ok'; if (quiet) return; sp.done = true; nx.disabled = false; cheer(); sfx.chime(); stars(box.querySelector('.ok')); say(sp.right); };
+        box.querySelectorAll('.tapw').forEach(b => b.onclick = () => {
+          if (sp.done) return;
+          if (+b.dataset.k === sp.answer) { squash(b); win(false); } else { wiggle(b); sfx.boing(); b.classList.add('bad'); }
+        });
+        if (sp.done) win(true);
       }
       host.querySelectorAll('.exdots i').forEach((d, k) => d.classList.toggle('on', k <= i));
       host.querySelector('.exback').disabled = i === 0;

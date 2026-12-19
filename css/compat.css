@@ -228,6 +228,11 @@
 .noclamp .lbasket>b{font:800 44px/1 "Baloo 2",system-ui}
 .nogap .lbasket .lwords>*{margin:calc(6px / 2)}
 .noclamp .lbasket .lword .lw{font-size:24px}
+.nogap .exslide>*{margin:calc(12px / 2)}
+.nogap .sltiles>*{margin:calc(26px / 2)}
+.nogap .sltile>*{margin:calc(6px / 2)}
+.nogap .slpic>*{margin:calc(12px / 2)}
+.nogap .lwords.tw>*{margin:calc(10px / 2)}
 .noar .obj{height:calc(clamp(56px,10vw,86px) * 1 / 1)}
 .noar.noclamp .obj{height:calc(86px * 1 / 1)}
 .noar .sil{height:calc(clamp(130px,30vmin,230px) * 1 / 1)}

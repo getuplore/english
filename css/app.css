@@ -946,3 +946,39 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .lbasket .lword{min-width:0;width:100%;flex-direction:row;justify-content:center;gap:6px;padding:6px}
 .lbasket .lword .pic{font-size:30px}.lbasket .lword .lw{font-size:clamp(18px,3vw,24px)}
 .t-ex .exsort{width:min(620px,100%)}
+/* Learn first: tap each letter, then push the sounds together to read the word. */
+.exslide{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+.sltiles{display:flex;justify-content:center;gap:26px;transition:gap .6s cubic-bezier(.3,1.4,.5,1)}
+.sltile{width:84px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);transition:background .2s,border-radius .6s}
+.sltile b{font:800 54px/1 "Baloo 2",system-ui}
+.sltile .sldot{width:14px;height:14px;border-radius:50%;background:#ff6b4a;opacity:.35;transition:opacity .2s,transform .2s}
+.sltile.on{background:#fff4c2;border-color:#ffd23f}.sltile.on .sldot{opacity:1;transform:scale(1.25)}
+.exslide.joined .sltiles{gap:0}
+.exslide.joined .sltile{border-radius:0;border-left-width:0;border-right-width:0;background:#e6fcf5;border-color:#5cc96b}
+.exslide.joined .sltile:first-child{border-radius:18px 0 0 18px;border-left-width:3px}.exslide.joined .sltile:last-child{border-radius:0 18px 18px 0;border-right-width:3px}
+.exslide.joined .sldot{opacity:0}
+.slmouth{min-height:70px}.slmouth svg{width:70px;height:70px}
+.slpush.glow{animation:slglow 1.2s ease-in-out infinite}
+@keyframes slglow{50%{box-shadow:0 0 0 8px #ffd23f88}}
+.slpic:empty{display:none}.slpic{display:flex;align-items:center;gap:12px;font:800 34px/1 "Baloo 2",system-ui;animation:popin .5s cubic-bezier(.3,1.6,.5,1) both}.slpic .pic{font-size:64px}
+@keyframes popin{from{transform:scale(.3);opacity:0}}
+.exblend.rd span{color:var(--ink)}
+.t-pairs.pics .pw.R{font-size:44px;line-height:1;padding:8px}
+/* Practice: after every letter is tapped, the tiles slide together. */
+.t-blend .tiles{transition:gap .6s cubic-bezier(.3,1.4,.5,1)}.t-blend .tiles.joined{gap:0}.t-blend .tiles.joined .tile{border-radius:0;background:#e6fcf5}
+.t-blend .tiles.joined .tile:first-child{border-radius:16px 0 0 16px}.t-blend .tiles.joined .tile:last-child{border-radius:0 16px 16px 0}
+@media (prefers-reduced-motion:reduce){.sltiles,.t-blend .tiles{transition:none}.slpush.glow,.slpic{animation:none}}
+.t-pairs.pics .pw.L{font:800 30px/1.1 "Baloo 2",system-ui}
+/* Tricky words: word cards, look-cover-check, spot it in a sentence. */
+.lwords.tw{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lword.tword .lw{font:800 34px/1 "Baloo 2",system-ui;padding:8px 14px}
+.lookc{position:relative;display:grid;place-items:center;height:110px;margin:6px auto;width:min(260px,80%);background:#fff;border-radius:20px;box-shadow:var(--shadow)}
+.lookc>span{grid-area:1/1;font:800 60px/1 "Baloo 2",system-ui}
+.lookw{animation:lookhide .5s 3s both}.lookq{color:var(--muted);animation:lookshow .5s 3s both}
+@keyframes lookhide{to{opacity:0;transform:scale(.6)}}@keyframes lookshow{from{opacity:0;transform:scale(.6)}}
+.exspot .tapsent{font-size:30px}
+.t-esort.rh .sbox>b{font-size:26px}.t-esort.rh .sbox>b::before{content:"🧺";display:block}
+@media (prefers-reduced-motion:reduce){.lookw{animation:none;opacity:0}.lookq{animation:none}}
+.lookc{border:3px solid var(--line)}
+.exspot .tapw{font:700 26px/1.5 var(--font);padding:2px 12px}
+.lword mark{background:#ffe066;border-radius:6px;padding:0 2px;color:inherit}

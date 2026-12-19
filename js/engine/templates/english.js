@@ -52,7 +52,7 @@ export const blend = {
     host.innerHTML = `<div class="t-blend"><div class="tiles">${d.sounds.map((s, i) => `<button class="tile" data-i="${i}">${esc(s)}</button>`).join('')}</div>
       <div class="mouthbox" aria-live="polite"></div>${opts(d)}</div>`;
     const mb = host.querySelector('.mouthbox');
-    $$('.tile', host).forEach(b => b.onclick = () => { $$('.tile', host).forEach(x => x.classList.toggle('on', x === b)); b.classList.add('seen'); sfx.tap(); squash(b); mb.innerHTML = mouth(d.sounds[+b.dataset.i]); });
+    $$('.tile', host).forEach(b => b.onclick = () => { $$('.tile', host).forEach(x => x.classList.toggle('on', x === b)); b.classList.add('seen'); sfx.tap(); squash(b); mb.innerHTML = mouth(d.sounds[+b.dataset.i]); if ($$('.tile:not(.seen)', host).length === 0) setTimeout(() => host.querySelector('.tiles').classList.add('joined'), 400); });
     const g = optionsGrid(host, d, ctx, () => say(d.word, true));
     return { hint(l) {
       $$('.tile', host).forEach((b, i) => setTimeout(() => { b.classList.add('on'); squash(b); mb.innerHTML = mouth(d.sounds[i]); setTimeout(() => b.classList.remove('on'), 500); }, i * 650));
@@ -134,7 +134,7 @@ const finish = (ctx, slips) => ctx.submit('done', { assisted: slips > 0 });
 export const sortit = {
   render(host, act, ctx) {
     const d = act.data; let picked = null, slips = 0, left = d.words.length;
-    host.innerHTML = `<div class="t-esort${d.big ? ' big' : ''}"><div class="echips">${d.words.map((x, i) => `<button class="echip" data-i="${i}">${esc(x.w)}</button>`).join('')}</div>
+    host.innerHTML = `<div class="t-esort${d.big ? ' big' : ''}${d.cls ? ' ' + d.cls : ''}"><div class="echips">${d.words.map((x, i) => `<button class="echip" data-i="${i}">${esc(x.w)}</button>`).join('')}</div>
       <div class="boxes n${d.boxes.length}">${d.boxes.map(b => `<div class="sbox" role="button" tabindex="0" data-b="${esc(b)}"><b>${esc(b)}</b><div class="sin"></div></div>`).join('')}</div></div>`;
     const boxes = $$('.sbox', host), chips = $$('.echip', host);
     const place = (el, box) => {
@@ -155,7 +155,7 @@ export const pairs = {
   render(host, act, ctx) {
     const d = act.data; let sel = null, slips = 0, done = 0;
     const partner = Object.fromEntries(d.pairs);
-    host.innerHTML = `<div class="t-pairs"><div class="pcol">${d.left.map((w, i) => `<button class="pw L" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+    host.innerHTML = `<div class="t-pairs${d.pics ? ' pics' : ''}"><div class="pcol">${d.left.map((w, i) => `<button class="pw L" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
       <div class="pcol">${d.right.map(w => `<button class="pw R" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
     const L = $$('.pw.L', host), Rr = $$('.pw.R', host), colours = ['#ffd43b', '#74c0fc', '#8ce99a', '#ffa8a8'];
     L.forEach(b => b.onclick = () => { if (b.disabled) return; sel = b; L.forEach(x => x.classList.toggle('is-sel', x === b)); sfx.tap(); });
