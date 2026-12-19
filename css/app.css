@@ -945,3 +945,4 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .lbasket .lwords{display:flex;flex-direction:column;gap:6px;width:100%}
 .lbasket .lword{min-width:0;width:100%;flex-direction:row;justify-content:center;gap:6px;padding:6px}
 .lbasket .lword .pic{font-size:30px}.lbasket .lword .lw{font-size:clamp(18px,3vw,24px)}
+.t-ex .exsort{width:min(620px,100%)}
