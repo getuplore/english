@@ -2,6 +2,7 @@
 import { GROUPS, START, ENDS, TRICKY, CVC, sounds } from './words.js';
 import { mouth, MOUTH_TIP, mouthShape } from '../core/art.js';
 import { SOUND_INTROS } from './sounds.js';
+import { BLEND_INTROS } from './blending.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const row = ws => `<div class="exwords">${ws.map(([w, e]) => `<span><span class="pic">${e}</span><b>${esc(w)}</b></span>`).join('')}</div>`;
@@ -35,6 +36,6 @@ const rhymeIntro = { title: 'Rhyming words', frames: [
     try: { options: ['<span class="pic">🐸</span> frog', '<span class="pic">🐱</span> cat'], answer: 0, right: 'Yes! Dog and frog rhyme.', wrong: 'Listen: dog, frog. They end the same.' } }] };
 
 export const EXPLAINERS = {
-  ...SOUND_INTROS,
+  ...SOUND_INTROS, ...BLEND_INTROS,
   blend: blendIntro, spell: spellIntro, t1: trickyIntro('t1'), t2: trickyIntro('t2'), t3: trickyIntro('t3'), rhyme: rhymeIntro
 };

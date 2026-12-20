@@ -4,6 +4,7 @@ import { mouth, MOUTH_TIP, mouthShape } from '../core/art.js';
 import { GEN_EX } from './explore.js';
 import { GEN_ADV } from './advanced.js';
 import { GEN_SOUNDS } from './sounds.js';
+import { GEN_BLEND } from './blending.js';
 import { GROUPS, lettersUpTo, START, ENDS, CVC, sounds, decodable, TRICKY, RHYMES, RHYMES_EASY, VOCAB, COLOURS, STORIES } from './words.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -41,7 +42,7 @@ function blend({ upTo }) {
   const wrong = take(CVC.filter(([x]) => x !== w && x[0] !== w[0]), 2);
   const { options, answer } = placeAnswer([w, e], wrong);
   const s = sounds(w);
-  return { template: 'blend', prompt: 'Say each sound, blend them, then find the picture.', answer,
+  return { template: 'blend', prompt: 'Tap each letter and say its sound. Push them together. Which picture is it?', answer,
     data: { sounds: s, word: w, options: options.map(o => picOpt(o, false)) },
     hint: `Tap each letter and say its sound, then say them faster and faster: ${s.join(' - ')}.`, solution: [`${s.map(esc).join(' - ')} makes <b>${esc(w)}</b>.`] };
 }
@@ -90,6 +91,6 @@ function story({ ids }) {
     hint: 'Read the story again. Tap any word to hear it.', solution: [`The answer is <b>${esc(right)}</b>.`] };
 }
 
-export const GEN = { soundPic, firstLetter, blend, spellWord, tricky, rhyme, vocab, story, ...GEN_EX, ...GEN_ADV, ...GEN_SOUNDS };
+export const GEN = { soundPic, firstLetter, blend, spellWord, tricky, rhyme, vocab, story, ...GEN_EX, ...GEN_ADV, ...GEN_SOUNDS, ...GEN_BLEND };
 // Practice test: each question comes from a random part of the paper. parts: [[question maker, its settings], …]
 GEN.paper = ({ parts }) => { const [g, params] = pick(parts); return GEN[g](params || {}); };
