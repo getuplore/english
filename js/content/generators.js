@@ -23,11 +23,13 @@ function soundPic({ group, upTo }) {
   const seen = new Set([w]), uniq = others.filter(([, [ow]]) => !seen.has(ow) && seen.add(ow));
   const wrong = take(uniq, 2).map(([, x]) => x);
   const { options, answer } = placeAnswer([w, e], wrong);
-  const end = ENDS.has(l);
-  return { template: 'choose', prompt: `Which picture ${end ? 'ends' : 'starts'} with this sound?`, answer,
+  const end = ENDS.has(l), how = end ? 'ends' : 'starts';
+  // A clue word with the same sound, so the child can hear it (the voice can't say a sound on its own).
+  const [cw, ce] = pick(START[l].filter(x => x[0] !== w));
+  return { template: 'choose', prompt: `Which picture ${how} like <span class="pic">${ce}</span> <b>${esc(cw)}</b>?`, answer,
     data: { show: letterBig(l), options: options.map(o => picOpt(o)), speak: true },
-    hint: `${MOUTH_TIP[mouthShape(l)]} Say each picture's name and listen to the ${end ? 'end' : 'start'}.`,
-    solution: [`<b>${esc(w)}</b> ${end ? 'ends' : 'starts'} with <b>${esc(l)}</b>.`] };
+    hint: `Say "${cw}" slowly. Now say each picture's name. Which one ${how} the same way?`,
+    solution: [`<b>${esc(w)}</b> and <b>${esc(cw)}</b> both ${end ? 'end' : 'start'} with <b>${esc(l)}</b>.`] };
 }
 // Which sound does this word start with?
 function firstLetter({ group, upTo }) {

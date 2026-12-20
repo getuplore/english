@@ -30,7 +30,7 @@ function intro(g) {
   const frames = [];
   // 1. Meet the sounds: each letter, its sound and one picture word. Tap a letter or a picture to hear it.
   frames.push({
-    html: `<p class="extip">Meet the sounds. Tap a letter to hear words that start with it.</p><div class="lmeet">${letters.map(l => `<div class="lmeetc"><button class="lbig" data-sound="${words(l).join(', ')}">${esc(l)}</button>${card(l, START[l][0])}</div>`).join('')}</div>`,
+    html: `<p class="extip">Meet the sounds. Tap a letter to hear words that start with it.</p><div class="lmeet">${letters.map(l => `<div class="lmeetc"><button class="lbig" data-sound="${words(l).join(', ')}">${esc(l)}</button><div class="lmeetw">${START[l].map(x => card(l, x)).join('')}</div></div>`).join('')}</div>`,
     say: letters.map(l => `${cap(list(words(l)))} ${ENDS.has(l) ? 'end' : 'start'} the same way.`).join(' ')
   });
   // 2. Mystery box: what pops out, and which sound does it start with?

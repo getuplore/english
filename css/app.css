@@ -998,3 +998,9 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .t-order .ot,.t-order .ow{white-space:normal}
 .t-choose .show:has(.mword){flex-direction:column}
 .mword{display:block;width:100%}.mword .gap{display:inline-block;width:.7em;border-bottom:5px solid var(--acc);color:transparent;background:none;min-width:0;padding:0}
+/* Meet the sounds: each letter with all its picture words in a row. */
+.lmeet{grid-template-columns:1fr;gap:8px}
+.lmeetc{flex-direction:row;align-items:stretch;gap:8px}
+.lmeetc .lbig{flex:none;width:64px;padding:0}
+.lmeetw{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lmeetw .lword{padding:6px 4px}.lmeetw .lword .pic{font-size:clamp(30px,5vw,40px)}.lmeetw .lword .lw{font-size:clamp(15px,2.4vw,20px)}

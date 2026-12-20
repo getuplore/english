@@ -6,12 +6,12 @@ export const lettersUpTo = g => ORDER.slice(0, ORDER.indexOf(g) + 1).flatMap(k =
 
 // Words that start with each sound ("x" is heard at the end: box, fox, six).
 export const START = {
-  s: [['sun', '☀️'], ['sock', '🧦'], ['snake', '🐍']], a: [['apple', '🍎'], ['ant', '🐜'], ['alligator', '🐊']], t: [['tiger', '🐯'], ['tent', '⛺'], ['tap', '🚰']], p: [['pig', '🐷'], ['pen', '🖊️'], ['panda', '🐼']],
-  i: [['insect', '🐛'], ['ink', '🖋️'], ['iguana', '🦎']], n: [['nose', '👃'], ['nut', '🥜'], ['net', '🥅']], m: [['moon', '🌙'], ['mouse', '🐭'], ['milk', '🥛']], d: [['dog', '🐶'], ['duck', '🦆'], ['drum', '🥁']],
-  g: [['goat', '🐐'], ['gift', '🎁'], ['grapes', '🍇']], o: [['octopus', '🐙'], ['ox', '🐂'], ['orange', '🍊']], c: [['cat', '🐱'], ['cup', '☕'], ['cake', '🍰']], k: [['kite', '🪁'], ['key', '🔑'], ['kangaroo', '🦘']],
-  e: [['egg', '🥚'], ['elephant', '🐘'], ['elf', '🧝']], u: [['umbrella', '☂️'], ['up', '⬆️']], r: [['rabbit', '🐰'], ['rocket', '🚀'], ['ring', '💍']], h: [['hat', '🎩'], ['horse', '🐴'], ['hen', '🐔']],
+  s: [['sun', '☀️'], ['sock', '🧦'], ['snake', '🐍']], a: [['apple', '🍎'], ['ant', '🐜'], ['axe', '🪓']], t: [['tiger', '🐯'], ['tent', '⛺'], ['tomato', '🍅']], p: [['pig', '🐷'], ['pen', '🖊️'], ['panda', '🐼']],
+  i: [['insect', '🐞'], ['injection', '💉']], n: [['nose', '👃'], ['nut', '🥜'], ['nine', '9️⃣']], m: [['moon', '🌙'], ['mouse', '🐭'], ['milk', '🥛']], d: [['dog', '🐶'], ['duck', '🦆'], ['drum', '🥁']],
+  g: [['goat', '🐐'], ['guitar', '🎸'], ['grapes', '🍇']], o: [['octopus', '🐙'], ['otter', '🦦'], ['olive', '🫒']], c: [['cat', '🐱'], ['carrot', '🥕'], ['cake', '🍰']], k: [['kite', '🪁'], ['key', '🔑'], ['kangaroo', '🦘']],
+  e: [['egg', '🥚'], ['elephant', '🐘'], ['envelope', '✉️']], u: [['umbrella', '☂️'], ['upside down', '🙃']], r: [['rabbit', '🐰'], ['rocket', '🚀'], ['ring', '💍']], h: [['hat', '🎩'], ['horse', '🐴'], ['house', '🏠']],
   ck: [['duck', '🦆'], ['sock', '🧦'], ['clock', '⏰']],
-  b: [['ball', '⚽'], ['bus', '🚌'], ['banana', '🍌']], f: [['fish', '🐟'], ['fox', '🦊'], ['frog', '🐸']], l: [['lion', '🦁'], ['leaf', '🍃'], ['lemon', '🍋']], j: [['juice', '🧃'], ['jeans', '👖'], ['jacket', '🧥']],
+  b: [['bee', '🐝'], ['bus', '🚌'], ['banana', '🍌']], f: [['fish', '🐟'], ['fox', '🦊'], ['frog', '🐸']], l: [['lion', '🦁'], ['leaf', '🍃'], ['lemon', '🍋']], j: [['juice', '🧃'], ['jeans', '👖']],
   v: [['van', '🚐'], ['violin', '🎻'], ['volcano', '🌋']], w: [['watch', '⌚'], ['web', '🕸️'], ['wave', '🌊']], x: [['box', '📦'], ['fox', '🦊'], ['six', '6️⃣']], y: [['yo-yo', '🪀'], ['yawn', '🥱']],
   z: [['zebra', '🦓'], ['zero', '0️⃣']], qu: [['queen', '👸'], ['question', '❓']]
 };
@@ -39,7 +39,7 @@ export const TRICKY = {
 // Rhyming families (each word with its picture).
 export const RHYMES = [
   [['cat', '🐱'], ['hat', '🎩'], ['bat', '🦇'], ['rat', '🐀']], [['hen', '🐔'], ['pen', '🖊️'], ['ten', '🔟']], [['dog', '🐶'], ['frog', '🐸']], [['fox', '🦊'], ['box', '📦']],
-  [['jet', '✈️'], ['net', '🥅']], [['cake', '🍰'], ['snake', '🐍']], [['king', '👑'], ['ring', '💍']], [['moon', '🌙'], ['spoon', '🥄']], [['bee', '🐝'], ['tree', '🌳'], ['three', '3️⃣']],
+  [['jet', '✈️'], ['nine', '9️⃣']], [['cake', '🍰'], ['snake', '🐍']], [['king', '👑'], ['ring', '💍']], [['moon', '🌙'], ['spoon', '🥄']], [['bee', '🐝'], ['tree', '🌳'], ['three', '3️⃣']],
   [['car', '🚗'], ['star', '⭐']], [['goat', '🐐'], ['boat', '⛵'], ['coat', '🧥']], [['mouse', '🐭'], ['house', '🏠']], [['bear', '🐻'], ['pear', '🍐'], ['chair', '🪑']],
   [['snail', '🐌'], ['whale', '🐋']], [['light', '💡'], ['kite', '🪁']], [['clock', '⏰'], ['sock', '🧦']], [['fish', '🐟'], ['dish', '🍽️']], [['bell', '🔔'], ['shell', '🐚']],
   [['tie', '👔'], ['pie', '🥧']], [['nose', '👃'], ['rose', '🌹']], [['hand', '✋'], ['sand', '🏖️']], [['bug', '🐛'], ['mug', '☕']]
