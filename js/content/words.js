@@ -61,16 +61,37 @@ export const COLOURS = [['red', '#e03131'], ['blue', '#1c7ed6'], ['green', '#2f9
 
 // Short original stories, each with questions. Words are mostly ones the learner can sound out.
 export const STORIES = {
-  cat: { title: 'Sam and the cat', pic: '🐱', text: 'Sam has a cat. The cat is on a mat. The cat naps on the mat. Sam pats the cat.',
-    qs: [['Who has a cat?', ['Sam', 'Pip', 'Tim']], ['Where does the cat nap?', ['on the mat', 'in a box', 'on a bus']], ['What does Sam do?', ['pats the cat', 'runs to the shop', 'gets a hat']]] },
-  hen: { title: 'The red hen', pic: '🐔', text: 'A red hen is in a pen. The hen has ten eggs. A big dog sits by the pen. The dog is kind to the hen.',
-    qs: [['What colour is the hen?', ['red', 'blue', 'pink']], ['How many eggs does the hen have?', ['ten', 'six', 'two']], ['Who sits by the pen?', ['a dog', 'a cat', 'a fox']]] },
-  bus: { title: 'Pip and the bus', pic: '🚌', text: 'Pip got on the bus with Mum. The bus went up the hill. Pip had a bun in a bag. At the top, Pip and Mum got off and sat in the sun.',
-    qs: [['Who did Pip go with?', ['Mum', 'Dad', 'Sam']], ['Where did the bus go?', ['up the hill', 'to the sea', 'into a tunnel']], ['What was in the bag?', ['a bun', 'a cup', 'a hat']]] },
-  fox: { title: 'The fox and the box', pic: '🦊', text: 'A fox saw a big box. "What is in the box?" said the fox. The fox put his nose in. It was a pup! The pup and the fox ran off to play.',
-    qs: [['What did the fox see?', ['a big box', 'a bus', 'a hen']], ['What was in the box?', ['a pup', 'a cat', 'a rock']], ['What did they do next?', ['ran off to play', 'went to bed', 'had a cake']]] },
-  kite: { title: "Jen's red kite", pic: '🪁', text: 'Jen has a red kite. It is windy, so Jen runs up the hill. The kite goes up, up, up! Then it lands in a tree. Dad gets it down.',
-    qs: [['What colour is the kite?', ['red', 'green', 'yellow']], ['Where does the kite land?', ['in a tree', 'in a pond', 'on a bus']], ['Who gets the kite down?', ['Dad', 'Jen', 'a dog']]] },
-  bug: { title: 'Ben and the bug', pic: '🐛', text: 'Ben has a cup. In the cup is a bug. The bug is green and it has six legs. Ben lets the bug go on a leaf.',
-    qs: [['What is in the cup?', ['a bug', 'a nut', 'a sock']], ['How many legs does the bug have?', ['six', 'ten', 'two']], ['Where does Ben let the bug go?', ['on a leaf', 'in the bin', 'on the bed']]] }
+  cat: { title: 'Sam and the cat', pic: '🐱', words: [['cat', '🐱'], ['mat', '🟫'], ['nap', '😴']],
+    pages: [['👦🐱', 'Sam has a cat.'], ['🐱🟫', 'The cat is on a mat.'], ['😴', 'The cat naps on the mat.'], ['🤚🐱', 'Sam pats the cat.']],
+    qs: [['Who has a cat?', ['Sam', 'Pip', 'Tim']], ['Where does the cat nap?', ['on the mat', 'in a box', 'on a bus']], ['What does Sam do?', ['pats the cat', 'runs to the shop', 'gets a hat']],
+      ['What does the cat do on the mat?', ['naps', 'runs', 'eats']], ['What pet does Sam have?', ['a cat', 'a dog', 'a hen']], ['How does the cat feel?', ['sleepy', 'cross', 'wet']]],
+    order: ['Sam has a cat.', 'The cat naps on the mat.', 'Sam pats the cat.'] },
+  hen: { title: 'The red hen', pic: '🐔', words: [['hen', '🐔'], ['pen', '🪵'], ['ten', '🔟'], ['egg', '🥚']],
+    pages: [['🐔', 'A red hen is in a pen.'], ['🥚🔟', 'The hen has ten eggs.'], ['🐶', 'A big dog sits by the pen.'], ['🐶❤️🐔', 'The dog is kind to the hen.']],
+    qs: [['What colour is the hen?', ['red', 'blue', 'pink']], ['How many eggs does the hen have?', ['ten', 'six', 'two']], ['Who sits by the pen?', ['a dog', 'a cat', 'a fox']],
+      ['Where is the hen?', ['in a pen', 'on a bus', 'in a tree']], ['Is the dog kind or cross?', ['kind', 'cross', 'sad']], ['How big is the dog?', ['big', 'small', 'tiny']]],
+    order: ['A red hen is in a pen.', 'A big dog sits by the pen.', 'The dog is kind to the hen.'] },
+  bus: { title: 'Pip and the bus', pic: '🚌', words: [['bus', '🚌'], ['hill', '⛰️'], ['bun', '🥯'], ['sun', '☀️']],
+    pages: [['👧🚌', 'Pip got on the bus with Mum.'], ['🚌⛰️', 'The bus went up the hill.'], ['🥯👜', 'Pip had a bun in a bag.'], ['☀️', 'At the top, Pip and Mum got off and sat in the sun.']],
+    qs: [['Who did Pip go with?', ['Mum', 'Dad', 'Sam']], ['Where did the bus go?', ['up the hill', 'to the sea', 'into a tunnel']], ['What was in the bag?', ['a bun', 'a cup', 'a hat']],
+      ['What did Pip get on?', ['a bus', 'a bike', 'a boat']], ['Where did they sit at the top?', ['in the sun', 'in the bus', 'on a log']], ['What was the bun in?', ['a bag', 'a box', 'a cup']]],
+    order: ['Pip got on the bus with Mum.', 'The bus went up the hill.', 'Pip and Mum sat in the sun.'] },
+  fox: { title: 'The fox and the box', pic: '🦊', words: [['fox', '🦊'], ['box', '📦'], ['nose', '👃'], ['pup', '🐶']],
+    pages: [['🦊📦', 'A fox saw a big box.'], ['🦊❓', '"What is in the box?" said the fox.'], ['👃📦', 'The fox put his nose in. It was a pup!'], ['🦊🐶', 'The pup and the fox ran off to play.']],
+    qs: [['What did the fox see?', ['a big box', 'a bus', 'a hen']], ['What was in the box?', ['a pup', 'a cat', 'a rock']], ['What did they do next?', ['ran off to play', 'went to bed', 'had a cake']],
+      ['What did the fox put in the box?', ['his nose', 'his tail', 'a hat']], ['How big was the box?', ['big', 'small', 'tiny']], ['Who said "What is in the box?"', ['the fox', 'the pup', 'Mum']]],
+    order: ['A fox saw a big box.', 'The fox put his nose in.', 'The pup and the fox ran off to play.'] },
+  kite: { title: "Jen's red kite", pic: '🪁', words: [['kite', '🪁'], ['hill', '⛰️'], ['tree', '🌳'], ['wind', '🌬️']],
+    pages: [['👧🪁', 'Jen has a red kite.'], ['🌬️⛰️', 'It is windy, so Jen runs up the hill.'], ['🪁⬆️', 'The kite goes up, up, up!'], ['🌳', 'Then it lands in a tree.'], ['👨🪜', 'Dad gets it down.']],
+    qs: [['What colour is the kite?', ['red', 'green', 'yellow']], ['Where does the kite land?', ['in a tree', 'in a pond', 'on a bus']], ['Who gets the kite down?', ['Dad', 'Jen', 'a dog']],
+      ['What is the weather like?', ['windy', 'snowy', 'rainy']], ['Where does Jen run?', ['up the hill', 'to the shop', 'into the sea']], ['Which way does the kite go?', ['up, up, up', 'down a hole', 'into a box']]],
+    order: ['Jen runs up the hill.', 'The kite lands in a tree.', 'Dad gets it down.'] },
+  bug: { title: 'Ben and the bug', pic: '🐛', words: [['cup', '☕'], ['bug', '🐛'], ['legs', '🦵'], ['leaf', '🍃']],
+    pages: [['👦☕', 'Ben has a cup.'], ['☕🐛', 'In the cup is a bug.'], ['🐛6️⃣', 'The bug is green and it has six legs.'], ['🍃', 'Ben lets the bug go on a leaf.']],
+    qs: [['What is in the cup?', ['a bug', 'a nut', 'a sock']], ['How many legs does the bug have?', ['six', 'ten', 'two']], ['Where does Ben let the bug go?', ['on a leaf', 'in the bin', 'on the bed']],
+      ['What colour is the bug?', ['green', 'red', 'blue']], ['What does Ben have?', ['a cup', 'a hat', 'a kite']], ['Is Ben kind to the bug?', ['yes', 'no']]],
+    order: ['Ben has a cup.', 'Ben sees a bug in the cup.', 'Ben lets the bug go on a leaf.'] }
 };
+// Each story's full text, for read-along and older templates.
+Object.values(STORIES).forEach(st => { st.text = st.pages.map(p => p[1]).join(' '); });
+
