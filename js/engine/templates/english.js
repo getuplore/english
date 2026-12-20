@@ -134,7 +134,7 @@ const finish = (ctx, slips) => ctx.submit('done', { assisted: slips > 0 });
 export const sortit = {
   render(host, act, ctx) {
     const d = act.data; let picked = null, slips = 0, left = d.words.length;
-    host.innerHTML = `<div class="t-esort${d.big ? ' big' : ''}"><div class="echips">${d.words.map((x, i) => `<button class="echip" data-i="${i}">${esc(x.w)}</button>`).join('')}</div>
+    host.innerHTML = `<div class="t-esort${d.big ? ' big' : ''}${d.cls ? ' ' + d.cls : ''}"><div class="echips">${d.words.map((x, i) => `<button class="echip" data-i="${i}">${esc(x.w)}</button>`).join('')}</div>
       <div class="boxes n${d.boxes.length}">${d.boxes.map(b => `<div class="sbox" role="button" tabindex="0" data-b="${esc(b)}"><b>${esc(b)}</b><div class="sin"></div></div>`).join('')}</div></div>`;
     const boxes = $$('.sbox', host), chips = $$('.echip', host);
     const place = (el, box) => {

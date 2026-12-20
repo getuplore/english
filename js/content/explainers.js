@@ -3,6 +3,7 @@ import { GROUPS, START, ENDS, TRICKY, CVC, sounds } from './words.js';
 import { mouth, MOUTH_TIP, mouthShape } from '../core/art.js';
 import { SOUND_INTROS } from './sounds.js';
 import { BLEND_INTROS } from './blending.js';
+import { LITTLE_INTROS } from './littlewords.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const row = ws => `<div class="exwords">${ws.map(([w, e]) => `<span><span class="pic">${e}</span><b>${esc(w)}</b></span>`).join('')}</div>`;
@@ -27,15 +28,7 @@ const blendIntro = { title: 'Blending sounds', frames: [
 const spellIntro = { title: 'Spelling words', frames: [
   { html: '<div class="exwords"><span><span class="pic">☀️</span><b>sun</b></span></div><p class="extip">Say the word slowly: s… u… n.</p>', say: 'To spell a word, say it slowly and listen for each sound. Sun.' },
   { html: '<div class="exblend"><span>s</span><span>u</span><span>n</span></div><p class="extip">Write a letter for each sound, in order.</p>', say: 'Then write a letter for each sound, in order.' }] };
-const trickyIntro = set => ({ title: 'Tricky words', frames: [
-  { html: `<div class="exwords tw">${TRICKY[set].map(w => `<span><b>${esc(w)}</b></span>`).join('')}</div><p class="extip">These words don't follow the sound rules, so we learn them by sight.</p>`, say: 'Some words do not follow the sound rules. We learn them by looking at the whole word.' },
-  { html: `<div class="exwords tw"><span><b>${esc(TRICKY[set][1])}</b></span></div><p class="extip">Look, say it, then look again.</p>`, say: `This word is ${TRICKY[set][1]}.` }] });
-const rhymeIntro = { title: 'Rhyming words', frames: [
-  { html: '<div class="exwords"><span><span class="pic">🐱</span><b>cat</b></span><span><span class="pic">🎩</span><b>hat</b></span><span><span class="pic">🦇</span><b>bat</b></span></div><p class="extip">They all end with the same sound: <b>-at</b>.</p>', say: 'Cat, hat, bat. They rhyme: they end with the same sound.' },
-  { html: '<div class="exwords"><span><span class="pic">🐶</span><b>dog</b></span></div><p class="extip">Which one rhymes with dog?</p>', say: 'Your turn. Which one rhymes with dog?',
-    try: { options: ['<span class="pic">🐸</span> frog', '<span class="pic">🐱</span> cat'], answer: 0, right: 'Yes! Dog and frog rhyme.', wrong: 'Listen: dog, frog. They end the same.' } }] };
-
 export const EXPLAINERS = {
   ...SOUND_INTROS, ...BLEND_INTROS,
-  blend: blendIntro, spell: spellIntro, t1: trickyIntro('t1'), t2: trickyIntro('t2'), t3: trickyIntro('t3'), rhyme: rhymeIntro
+  blend: blendIntro, spell: spellIntro, ...LITTLE_INTROS
 };

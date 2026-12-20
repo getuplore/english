@@ -969,3 +969,16 @@ details.lvl[open] > .skills { padding: 12px 4px 4px; }
 .t-blend .tiles.joined .tile:first-child{border-radius:16px 0 0 16px}.t-blend .tiles.joined .tile:last-child{border-radius:0 16px 16px 0}
 @media (prefers-reduced-motion:reduce){.sltiles,.t-blend .tiles{transition:none}.slpush.glow,.slpic{animation:none}}
 .t-pairs.pics .pw.L{font:800 30px/1.1 "Baloo 2",system-ui}
+/* Tricky words: word cards, look-cover-check, spot it in a sentence. */
+.lwords.tw{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lword.tword .lw{font:800 34px/1 "Baloo 2",system-ui;padding:8px 14px}
+.lookc{position:relative;display:grid;place-items:center;height:110px;margin:6px auto;width:min(260px,80%);background:#fff;border-radius:20px;box-shadow:var(--shadow)}
+.lookc>span{grid-area:1/1;font:800 60px/1 "Baloo 2",system-ui}
+.lookw{animation:lookhide .5s 3s both}.lookq{color:var(--muted);animation:lookshow .5s 3s both}
+@keyframes lookhide{to{opacity:0;transform:scale(.6)}}@keyframes lookshow{from{opacity:0;transform:scale(.6)}}
+.exspot .tapsent{font-size:30px}
+.t-esort.rh .sbox>b{font-size:26px}.t-esort.rh .sbox>b::before{content:"🧺";display:block}
+@media (prefers-reduced-motion:reduce){.lookw{animation:none;opacity:0}.lookq{animation:none}}
+.lookc{border:3px solid var(--line)}
+.exspot .tapw{font:700 26px/1.5 var(--font);padding:2px 12px}
+.lword mark{background:#ffe066;border-radius:6px;padding:0 2px;color:inherit}

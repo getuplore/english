@@ -92,7 +92,7 @@ export function explainer(host, ex) {
       if (so) {
         nx.disabled = !so.done;
         const box = document.createElement('div'); box.className = 'exsort'; fr.append(box);
-        sortit.render(box, { data: { boxes: so.boxes, words: so.words, big: true } }, { submit: () => { so.done = true; nx.disabled = false; cheer(); sfx.chime(); if (so.right) { box.insertAdjacentHTML('beforeend', `<p class="exfb ok" role="status">${esc(so.right)}</p>`); say(so.right); } return { ok: true }; } });
+        sortit.render(box, { data: { boxes: so.boxes, words: so.words, big: true, cls: so.cls } }, { submit: () => { so.done = true; nx.disabled = false; cheer(); sfx.chime(); if (so.right) { box.insertAdjacentHTML('beforeend', `<p class="exfb ok" role="status">${esc(so.right)}</p>`); say(so.right); } return { ok: true }; } });
       }
       // A "build it" frame: tap the letters in order to make the word.
       const bu = ex.frames[i].build;
@@ -129,6 +129,21 @@ export function explainer(host, ex) {
         });
         push.onclick = () => { sfx.tap(); reveal(false); };
         if (sl.done) { tiles.forEach(b => b.classList.add('on')); reveal(true); }
+      }
+      // A "spot it" frame: tap the word in the sentence.
+      const sp = ex.frames[i].spot;
+      if (sp) {
+        nx.disabled = !sp.done;
+        const box = document.createElement('div'); box.className = 'exspot';
+        box.innerHTML = `<p class="tapsent">${sp.words.map((w, k) => `<button class="tapw" data-k="${k}">${esc(w)}</button>`).join(' ')}</p><p class="exfb" role="status"></p>`;
+        fr.append(box);
+        const fb = box.querySelector('.exfb');
+        const win = quiet => { box.querySelector(`[data-k="${sp.answer}"]`).classList.add('ok'); fb.textContent = sp.right; fb.className = 'exfb ok'; if (quiet) return; sp.done = true; nx.disabled = false; cheer(); sfx.chime(); stars(box.querySelector('.ok')); say(sp.right); };
+        box.querySelectorAll('.tapw').forEach(b => b.onclick = () => {
+          if (sp.done) return;
+          if (+b.dataset.k === sp.answer) { squash(b); win(false); } else { wiggle(b); sfx.boing(); b.classList.add('bad'); }
+        });
+        if (sp.done) win(true);
       }
       host.querySelectorAll('.exdots i').forEach((d, k) => d.classList.toggle('on', k <= i));
       host.querySelector('.exback').disabled = i === 0;
